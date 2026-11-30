@@ -802,6 +802,9 @@ html.fsmode, html.fsmode body { overflow: hidden; }
 .svmark{background:#fff1b8;color:inherit;border-radius:4px;padding:0 3px;font-weight:700}
 .svmark small{font-weight:500;opacity:.7;margin-left:4px;font-size:.78em}
 .svoff{display:block;margin-top:6px}
+/* 바로 만들기 (AI 없이 몇 초) */
+.quickbtn { display: flex; flex-direction: column; align-items: center; gap: 1px; width: 100%; margin-top: 8px; }
+.quickbtn small { font-weight: 500; opacity: .8; font-size: .8em; }
 </style>
 <div class="app" id="app">
   <section class="screen home" id="home" aria-label="미션 목록"></section>
@@ -4271,14 +4274,15 @@ function mkReviewHTML() {
     <p class="mkcount">${n}단어${n < MK_MIN ? ` · ${MK_MIN}단어 이상 필요해요` : n > MK_MAX ? ` · ${MK_MAX}단어까지만 만들 수 있어요` : ` · 에피소드 약 ${Math.max(1, Math.round(n / 6))}개`}</p>
     ${mkGateHTML()}
     <button type="button" class="startbtn" data-mk="make"${ok && !MK.aiWhy ? '' : ' disabled'}>${ICON.play}${MK.redo ? '이 단어장 이야기 새로 만들기' : 'AI 이야기로 게임 만들기'}</button>
+    ${MK.redo ? '' : `<button type="button" class="btn good quickbtn" data-mk="quick"${ok ? '' : ' disabled'}>⚡ 바로 만들기 <small>AI 없이 몇 초 · 앱이 쓴 간단한 이야기</small></button>`}
     ${mkAiHTML()}
     ${svReviewHTML()}
     <button type="button" class="linkbtn" data-mk="restart">처음으로</button>${buildLabel() ? `<p class="mksmall">${buildLabel()}</p>` : ''}`;
 }
 // 새 단어장은 이 기기의 이야기 AI가 이야기를 써야 만들어요: 누가 쓰는지와 필요한 것 (홈 카드·만들기 화면)
-const mkNeedText = () => `이 기기의 이야기 AI(Gemma 4)가 이야기를 써서 새 단어장을 만들어요. 이야기 AI가 돌아가는 크롬과, 처음 한 번 와이파이로 받을 이야기 AI(${aiSize()})가 필요해요. 기본 단어장은 어느 기기에서나 할 수 있어요.`;
+const mkNeedText = () => `‘바로 만들기’는 어느 기기에서나 몇 초 만에 앱이 쓴 간단한 이야기로 게임을 만들어요. 더 좋은 이야기는 이 기기의 이야기 AI(Gemma 4, 크롬·처음 한 번 와이파이로 ${aiSize()})가 써요.`;
 // 이야기 AI를 못 돌리는 기기(aiWhyNot의 까닭)와 할 일
-const mkNoAiText = why => `이 기기(브라우저)에서는 이야기 AI가 돌아가지 않아서 새 단어장을 만들 수 없어요. ${why} 이야기 AI가 돌아가는 휴대폰·컴퓨터의 크롬에서 만들어 주세요. 입력한 단어는 이 화면에 그대로 있어요.`;
+const mkNoAiText = why => `이 기기(브라우저)에서는 이야기 AI가 돌아가지 않아서 AI 이야기로는 만들 수 없어요. ${why} AI 이야기는 이야기 AI가 돌아가는 휴대폰·컴퓨터의 크롬에서 만들어 주세요. 입력한 단어는 이 화면에 그대로 있어요.`;
 // 아직 안 받았는데 모바일 데이터(데이터 절약 모드)면: 3GB를 저절로 받지 않고, 와이파이에서 준비하기 단추로 받으라고 해요
 const mkDataText = () => `지금은 모바일 데이터로 연결돼 있고 이야기 AI(${aiSize()})를 아직 받지 않았어요. 와이파이에서 ‘인터넷 없이 쓰게 준비하기’ 단추로 이야기 AI를 먼저 받아야 단어장을 만들 수 있어요. 입력한 단어는 이 화면에 그대로 있어요.`;
 // 지금 단어장을 만들 수 없으면 그 까닭과 할 일 ('' = 만들 수 있어요. 이야기 AI를 쓸 수 있는지 아직 확인 중이어도 '': mkMake가 다시 확인해요)
@@ -4290,7 +4294,8 @@ function mkGate() {
 // 확인 화면의 만들기 단추 위 안내 (같은 말이 맨 위 오류 칸에 이미 있으면 숨겨요)
 function mkGateHTML() {
   const t = mkGate();
-  return t && t !== MK.err ? `<p class="mknote mkgate" id="mkgate" role="status">⚠ ${esc(t)}</p>` : '<p class="mkgate" id="mkgate" hidden></p>';
+  // 2026-11-30: 이야기 AI가 없어도 '바로 만들기'(앱이 쓴 간단한 이야기)는 돼요
+  return t && t !== MK.err ? `<p class="mknote mkgate" id="mkgate" role="status">⚠ ${esc(t)}${MK.redo ? '' : ' <b>‘바로 만들기’</b>는 AI 없이 바로 돼요.'}</p>` : '<p class="mkgate" id="mkgate" hidden></p>';
 }
 // 인터넷 없이 쓰게 준비하기 (사진 고르기·확인 화면에 보여 줘요)
 // 1) 이야기 AI를 이 브라우저에서 쓸 수 있는지. 못 쓰면 까닭과 크롬으로 여는 방법
@@ -8950,7 +8955,9 @@ async function mkMake() {
   }
   // 새 단어장은 이 기기의 이야기 AI(Gemma 4)가 이야기를 써야 만들어요 (local. Claude가 쓰는 화면은 예전 그대로).
   // 이야기 AI를 못 돌리는 기기이거나, 아직 안 받았는데 모바일 데이터면 만들지 않고 까닭과 할 일을 보여 줘요 (입력한 단어·이름은 그대로)
-  const local = !(MK.useAI && mkCanAI()), gate = local ? mkGate() : '';
+  // 바로 만들기 (2026-11-30, 면접에서 바로 보여 줄 수 있게): 이야기 AI 없이 줄거리 틀(mkStory) 그대로 몇 초 만에. 이야기 AI가 없는 기기에서도 돼요
+  const quick = !!MK.quick; MK.quick = false;
+  const local = !quick && !(MK.useAI && mkCanAI()), gate = local ? mkGate() : '';
   if (gate) { MK.err = gate; renderMake(); return; }
   MK.err = ''; MK.log = []; MK.step = 'making'; MK.saveNote = ''; MK.aiNote = ''; MK.aiDiag = null; MK.aiEnv = ''; MK.bg = 0; MK.bgNew = false; AI.diag = []; mkPicN = 0;
   const storySeed = Math.floor(Math.random() * SF.length);
@@ -9103,7 +9110,7 @@ ${typeof GEN_SPEC_DOC === 'string' ? GEN_SPEC_DOC : ''}
     if (!deck.scenes.length) throw { code: 'empty_completion' };
     const saved = await DeckStore.put(deck);
     // 이야기 AI가 단어 줄을 몇 줄 썼는지 (그래픽 칩을 한 번 잃고 다시 썼으면 그 일도)
-    MK.aiNote = !local ? '' : `이야기 AI(Gemma 4)가 이 기기에서 단어 문장 ${wordN}줄 가운데 ${aiLines}줄을 썼어요.` + (aiReloaded ? ' 쓰는 중에 그래픽 칩 연결이 한 번 끊겨서(휴대폰이 AI의 그래픽 작업을 멈췄어요), AI를 다시 준비해 그 에피소드를 다시 썼어요.' : '');
+    MK.aiNote = quick ? '앱이 바로 쓴 간단한 이야기로 만들었어요 (AI 없이). AI 이야기로 바꾸려면 단어장 목록에서 ‘새 이야기’를 눌러요.' : !local ? '' : `이야기 AI(Gemma 4)가 이 기기에서 단어 문장 ${wordN}줄 가운데 ${aiLines}줄을 썼어요.` + (aiReloaded ? ' 쓰는 중에 그래픽 칩 연결이 한 번 끊겨서(휴대폰이 AI의 그래픽 작업을 멈췄어요), AI를 다시 준비해 그 에피소드를 다시 썼어요.' : '');
     if (MK.aiNote && MK.bg) MK.aiNote += ' ' + MK_BG.replace('다 만들 때까지', '다음에는 다 만들 때까지');
     // 'AI가 쓴 글 보기': AI를 준비하거나 쓴 기록이 있으면 (기기 정보도 한 줄)
     MK.aiDiag = (AI.diag || []).length ? AI.diag.slice() : null;
@@ -9179,6 +9186,7 @@ function bindMake() {
     else if (a === 'rmrow') { MK.rows.splice(+b.dataset.i, 1); renderMake(); }
     else if (a === 'addrow') { MK.rows.push({ en: '', ko: '', pos: 'x' }); renderMake(); const ins = document.querySelectorAll('#make .mken'); if (ins.length) ins[ins.length - 1].focus(); }
     else if ((a === 'make' || a === 'makeai' || a === 'retry' || a === 'aidl' || a === 'bench') && MK.benchCtl) toast('AI 진단 중이에요. 끝난 뒤에 해 주세요');
+    else if (a === 'quick') { const nm = $('#mkname'); if (nm) MK.name = nm.value; MK.useAI = false; MK.quick = true; mkMake(); }
     else if (a === 'make' || a === 'makeai' || a === 'retry') { const nm = $('#mkname'); if (nm) MK.name = nm.value; if (a !== 'retry') MK.useAI = a === 'makeai'; mkMake(); } // 다시 해 보기: 같은 단어로 처음부터
     else if (a === 'bench') {
       // 아직 AI를 안 받았으면 진단하면서 받아요: 모바일 데이터면 한 번 더 물어요
@@ -11290,6 +11298,7 @@ function renderSlots() {
 function fillCard(id) {
   const w = WORDS[id], en = SAVE.dir === 'en';
   $('#pos').textContent = $('#pos2').textContent = POS[w.pos] || '';
+  $('#pos').hidden = $('#pos2').hidden = !POS[w.pos]; // 직접 넣은 단어는 품사를 몰라요 (빈 칸을 보이지 않게)
   $('#cscene').textContent = sceneOf(w.scene).title;
   czShow(id);
   const q = $('#q'); q.className = 'q' + (en ? '' : ' ko'); q.innerHTML = en ? esc(id) : mHTML(w.m);

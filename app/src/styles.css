@@ -795,3 +795,6 @@ html.fsmode, html.fsmode body { overflow: hidden; }
 .svmark{background:#fff1b8;color:inherit;border-radius:4px;padding:0 3px;font-weight:700}
 .svmark small{font-weight:500;opacity:.7;margin-left:4px;font-size:.78em}
 .svoff{display:block;margin-top:6px}
+/* 바로 만들기 (AI 없이 몇 초) */
+.quickbtn { display: flex; flex-direction: column; align-items: center; gap: 1px; width: 100%; margin-top: 8px; }
+.quickbtn small { font-weight: 500; opacity: .8; font-size: .8em; }

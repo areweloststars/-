@@ -535,6 +535,27 @@ test('mission: the story line shows under the picture with the word left blank, 
   } finally { p.close(); }
 });
 
+test('make: quick make builds a playable deck in seconds without any story AI (2026-11-30)', async () => {
+  const p = bootPage();
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  try {
+    // 이야기 AI가 없는 기기: AI를 물어보면 바로 실패하게 (바로 만들기는 AI를 부르지 않아야 해요). 일반 낱말만
+    p.run(`aiWhyNot = async () => '이 브라우저는 WebGPU가 없어요.'; mkAiReady = async () => { throw new Error('AI를 부르면 안 돼요'); };
+      MK.rows = [['cat','고양이','n'],['run','달리다','v'],['happy','행복한','a'],['book','책','n'],['jump','뛰다','v'],['river','강','n']].map(([en, ko, pos]) => ({ en, ko, pos }));
+      MK.step = 'review'; MK.name = '바로 시험'; MK.quick = true; mkMake();`);
+    const t0 = Date.now();
+    while (Date.now() - t0 < 5000 && p.json('MK.step') !== 'done') await wait(50);
+    assert.equal(p.json('MK.step'), 'done', p.json('MK.err'));
+    const d = p.json(`({ n: MK.deck.scenes.length, words: Object.keys(MK.deck.words).sort(), lines: MK.deck.scenes.flatMap(s => s.lines), note: MK.aiNote })`);
+    assert.ok(d.n >= 1);
+    assert.deepEqual(d.words, ['book', 'cat', 'happy', 'jump', 'river', 'run']);
+    for (const w of d.words) assert.ok(d.lines.some(l => l.includes('{' + w + '|')), w);
+    assert.match(d.note, /앱이 바로 쓴 간단한 이야기/);
+    assert.equal(p.json('MK.quick'), false);
+    assert.deepEqual(p.errors, []);
+  } finally { p.close(); }
+});
+
 test('deck runtime: a word listed in two episodes stays in the first one only', () => {
   const p = bootPage();
   try {
