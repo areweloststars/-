@@ -284,6 +284,7 @@ function renderSlots() {
 function fillCard(id) {
   const w = WORDS[id], en = SAVE.dir === 'en';
   $('#pos').textContent = $('#pos2').textContent = POS[w.pos] || '';
+  $('#pos').hidden = $('#pos2').hidden = !POS[w.pos]; // 직접 넣은 단어는 품사를 몰라요 (빈 칸을 보이지 않게)
   $('#cscene').textContent = sceneOf(w.scene).title;
   czShow(id);
   const q = $('#q'); q.className = 'q' + (en ? '' : ' ko'); q.innerHTML = en ? esc(id) : mHTML(w.m);

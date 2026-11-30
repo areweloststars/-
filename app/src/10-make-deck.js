@@ -194,7 +194,9 @@ async function mkMake() {
   }
   // 새 단어장은 이 기기의 이야기 AI(Gemma 4)가 이야기를 써야 만들어요 (local. Claude가 쓰는 화면은 예전 그대로).
   // 이야기 AI를 못 돌리는 기기이거나, 아직 안 받았는데 모바일 데이터면 만들지 않고 까닭과 할 일을 보여 줘요 (입력한 단어·이름은 그대로)
-  const local = !(MK.useAI && mkCanAI()), gate = local ? mkGate() : '';
+  // 바로 만들기 (2026-11-30, 면접에서 바로 보여 줄 수 있게): 이야기 AI 없이 줄거리 틀(mkStory) 그대로 몇 초 만에. 이야기 AI가 없는 기기에서도 돼요
+  const quick = !!MK.quick; MK.quick = false;
+  const local = !quick && !(MK.useAI && mkCanAI()), gate = local ? mkGate() : '';
   if (gate) { MK.err = gate; renderMake(); return; }
   MK.err = ''; MK.log = []; MK.step = 'making'; MK.saveNote = ''; MK.aiNote = ''; MK.aiDiag = null; MK.aiEnv = ''; MK.bg = 0; MK.bgNew = false; AI.diag = []; mkPicN = 0;
   const storySeed = Math.floor(Math.random() * SF.length);
@@ -347,7 +349,7 @@ ${typeof GEN_SPEC_DOC === 'string' ? GEN_SPEC_DOC : ''}
     if (!deck.scenes.length) throw { code: 'empty_completion' };
     const saved = await DeckStore.put(deck);
     // 이야기 AI가 단어 줄을 몇 줄 썼는지 (그래픽 칩을 한 번 잃고 다시 썼으면 그 일도)
-    MK.aiNote = !local ? '' : `이야기 AI(Gemma 4)가 이 기기에서 단어 문장 ${wordN}줄 가운데 ${aiLines}줄을 썼어요.` + (aiReloaded ? ' 쓰는 중에 그래픽 칩 연결이 한 번 끊겨서(휴대폰이 AI의 그래픽 작업을 멈췄어요), AI를 다시 준비해 그 에피소드를 다시 썼어요.' : '');
+    MK.aiNote = quick ? '앱이 바로 쓴 간단한 이야기로 만들었어요 (AI 없이). AI 이야기로 바꾸려면 단어장 목록에서 ‘새 이야기’를 눌러요.' : !local ? '' : `이야기 AI(Gemma 4)가 이 기기에서 단어 문장 ${wordN}줄 가운데 ${aiLines}줄을 썼어요.` + (aiReloaded ? ' 쓰는 중에 그래픽 칩 연결이 한 번 끊겨서(휴대폰이 AI의 그래픽 작업을 멈췄어요), AI를 다시 준비해 그 에피소드를 다시 썼어요.' : '');
     if (MK.aiNote && MK.bg) MK.aiNote += ' ' + MK_BG.replace('다 만들 때까지', '다음에는 다 만들 때까지');
     // 'AI가 쓴 글 보기': AI를 준비하거나 쓴 기록이 있으면 (기기 정보도 한 줄)
     MK.aiDiag = (AI.diag || []).length ? AI.diag.slice() : null;
@@ -423,6 +425,7 @@ function bindMake() {
     else if (a === 'rmrow') { MK.rows.splice(+b.dataset.i, 1); renderMake(); }
     else if (a === 'addrow') { MK.rows.push({ en: '', ko: '', pos: 'x' }); renderMake(); const ins = document.querySelectorAll('#make .mken'); if (ins.length) ins[ins.length - 1].focus(); }
     else if ((a === 'make' || a === 'makeai' || a === 'retry' || a === 'aidl' || a === 'bench') && MK.benchCtl) toast('AI 진단 중이에요. 끝난 뒤에 해 주세요');
+    else if (a === 'quick') { const nm = $('#mkname'); if (nm) MK.name = nm.value; MK.useAI = false; MK.quick = true; mkMake(); }
     else if (a === 'make' || a === 'makeai' || a === 'retry') { const nm = $('#mkname'); if (nm) MK.name = nm.value; if (a !== 'retry') MK.useAI = a === 'makeai'; mkMake(); } // 다시 해 보기: 같은 단어로 처음부터
     else if (a === 'bench') {
       // 아직 AI를 안 받았으면 진단하면서 받아요: 모바일 데이터면 한 번 더 물어요

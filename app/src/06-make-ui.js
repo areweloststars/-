@@ -100,14 +100,15 @@ function mkReviewHTML() {
     <p class="mkcount">${n}단어${n < MK_MIN ? ` · ${MK_MIN}단어 이상 필요해요` : n > MK_MAX ? ` · ${MK_MAX}단어까지만 만들 수 있어요` : ` · 에피소드 약 ${Math.max(1, Math.round(n / 6))}개`}</p>
     ${mkGateHTML()}
     <button type="button" class="startbtn" data-mk="make"${ok && !MK.aiWhy ? '' : ' disabled'}>${ICON.play}${MK.redo ? '이 단어장 이야기 새로 만들기' : 'AI 이야기로 게임 만들기'}</button>
+    ${MK.redo ? '' : `<button type="button" class="btn good quickbtn" data-mk="quick"${ok ? '' : ' disabled'}>⚡ 바로 만들기 <small>AI 없이 몇 초 · 앱이 쓴 간단한 이야기</small></button>`}
     ${mkAiHTML()}
     ${svReviewHTML()}
     <button type="button" class="linkbtn" data-mk="restart">처음으로</button>${buildLabel() ? `<p class="mksmall">${buildLabel()}</p>` : ''}`;
 }
 // 새 단어장은 이 기기의 이야기 AI가 이야기를 써야 만들어요: 누가 쓰는지와 필요한 것 (홈 카드·만들기 화면)
-const mkNeedText = () => `이 기기의 이야기 AI(Gemma 4)가 이야기를 써서 새 단어장을 만들어요. 이야기 AI가 돌아가는 크롬과, 처음 한 번 와이파이로 받을 이야기 AI(${aiSize()})가 필요해요. 기본 단어장은 어느 기기에서나 할 수 있어요.`;
+const mkNeedText = () => `‘바로 만들기’는 어느 기기에서나 몇 초 만에 앱이 쓴 간단한 이야기로 게임을 만들어요. 더 좋은 이야기는 이 기기의 이야기 AI(Gemma 4, 크롬·처음 한 번 와이파이로 ${aiSize()})가 써요.`;
 // 이야기 AI를 못 돌리는 기기(aiWhyNot의 까닭)와 할 일
-const mkNoAiText = why => `이 기기(브라우저)에서는 이야기 AI가 돌아가지 않아서 새 단어장을 만들 수 없어요. ${why} 이야기 AI가 돌아가는 휴대폰·컴퓨터의 크롬에서 만들어 주세요. 입력한 단어는 이 화면에 그대로 있어요.`;
+const mkNoAiText = why => `이 기기(브라우저)에서는 이야기 AI가 돌아가지 않아서 AI 이야기로는 만들 수 없어요. ${why} AI 이야기는 이야기 AI가 돌아가는 휴대폰·컴퓨터의 크롬에서 만들어 주세요. 입력한 단어는 이 화면에 그대로 있어요.`;
 // 아직 안 받았는데 모바일 데이터(데이터 절약 모드)면: 3GB를 저절로 받지 않고, 와이파이에서 준비하기 단추로 받으라고 해요
 const mkDataText = () => `지금은 모바일 데이터로 연결돼 있고 이야기 AI(${aiSize()})를 아직 받지 않았어요. 와이파이에서 ‘인터넷 없이 쓰게 준비하기’ 단추로 이야기 AI를 먼저 받아야 단어장을 만들 수 있어요. 입력한 단어는 이 화면에 그대로 있어요.`;
 // 지금 단어장을 만들 수 없으면 그 까닭과 할 일 ('' = 만들 수 있어요. 이야기 AI를 쓸 수 있는지 아직 확인 중이어도 '': mkMake가 다시 확인해요)
@@ -119,7 +120,8 @@ function mkGate() {
 // 확인 화면의 만들기 단추 위 안내 (같은 말이 맨 위 오류 칸에 이미 있으면 숨겨요)
 function mkGateHTML() {
   const t = mkGate();
-  return t && t !== MK.err ? `<p class="mknote mkgate" id="mkgate" role="status">⚠ ${esc(t)}</p>` : '<p class="mkgate" id="mkgate" hidden></p>';
+  // 2026-11-30: 이야기 AI가 없어도 '바로 만들기'(앱이 쓴 간단한 이야기)는 돼요
+  return t && t !== MK.err ? `<p class="mknote mkgate" id="mkgate" role="status">⚠ ${esc(t)}${MK.redo ? '' : ' <b>‘바로 만들기’</b>는 AI 없이 바로 돼요.'}</p>` : '<p class="mkgate" id="mkgate" hidden></p>';
 }
 // 인터넷 없이 쓰게 준비하기 (사진 고르기·확인 화면에 보여 줘요)
 // 1) 이야기 AI를 이 브라우저에서 쓸 수 있는지. 못 쓰면 까닭과 크롬으로 여는 방법
