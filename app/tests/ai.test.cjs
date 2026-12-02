@@ -373,7 +373,7 @@ test('deck list: a made deck can get new stories and pictures, keeping its words
     await until(() => !!p.json('MK.aiWhy || ""'));
     const off = p.json('({ step: MK.step, rows: MK.rows.length, redo: !!MK.redo, dis: document.querySelector("#make [data-mk=make]").disabled, gate: document.getElementById("mkgate").textContent })');
     assert.deepEqual([off.step, off.rows, off.redo, off.dis], ['review', ROWS.length, true, true]);
-    assert.match(off.gate, /이야기 AI가 돌아가지 않아서 새 단어장을 만들 수 없어요.*WebGPU/);
+    assert.match(off.gate, /이야기 AI가 돌아가지 않아서 AI 이야기로는 만들 수 없어요.*WebGPU/);
     await p.run('mkMake()');
     const kept = p.json(`({ step: MK.step, err: MK.err, redo: !!MK.redo, rows: MK.rows.length, updated: DeckStore.get(${JSON.stringify(before.id)}).updated, n: DeckStore.list().length })`);
     assert.deepEqual([kept.step, kept.redo, kept.rows, kept.updated, kept.n], ['review', true, ROWS.length, after.updated, before.n]);
@@ -595,13 +595,13 @@ test('no story AI on this device: no deck is made; the make button is off with t
     await p.run('mkMake()');
     const a = p.json('({ step: MK.step, err: MK.err, fail: MK.fail, deck: MK.deck, saved: DeckStore.list().length, rows: MK.rows.length, name: MK.name })');
     assert.deepEqual([a.step, a.deck, a.saved, a.rows, a.name, a.fail], ['review', null, 0, ROWS.length, '시험 단어', false]);
-    assert.match(a.err, /^이 기기\(브라우저\)에서는 이야기 AI가 돌아가지 않아서 새 단어장을 만들 수 없어요\. 이 브라우저에는 AI 계산 기능\(WebGPU\)이 없어요\..*이야기 AI가 돌아가는 휴대폰·컴퓨터의 크롬에서 만들어 주세요\. 입력한 단어는 이 화면에 그대로 있어요\.$/);
+    assert.match(a.err, /^이 기기\(브라우저\)에서는 이야기 AI가 돌아가지 않아서 AI 이야기로는 만들 수 없어요\. 이 브라우저에는 AI 계산 기능\(WebGPU\)이 없어요\..*AI 이야기는 이야기 AI가 돌아가는 휴대폰·컴퓨터의 크롬에서 만들어 주세요\. 입력한 단어는 이 화면에 그대로 있어요\.$/);
     assert.equal(p.document.querySelector('#make [data-mk="retry"]'), null, '다시 해 보기 대신 할 일');
     // 확인 화면: 만들기 단추는 꺼지고 까닭이 보여요. 단어를 고쳐도 다시 켜지지 않아요
     p.run('MK.err = ""; renderMake()');
     const btn = () => p.document.querySelector('#make [data-mk="make"]');
     assert.equal(btn().disabled, true);
-    assert.match(p.document.getElementById('mkgate').textContent, /이야기 AI가 돌아가지 않아서 새 단어장을 만들 수 없어요.*WebGPU.*크롬.*입력한 단어는 이 화면에 그대로 있어요/);
+    assert.match(p.document.getElementById('mkgate').textContent, /이야기 AI가 돌아가지 않아서 AI 이야기로는 만들 수 없어요.*WebGPU.*크롬.*입력한 단어는 이 화면에 그대로 있어요/);
     const inp = p.document.querySelector('#make .mkko');
     inp.value = '빌리다, 꾸다'; inp.dispatchEvent(new p.window.Event('input', { bubbles: true }));
     assert.equal(btn().disabled, true);
