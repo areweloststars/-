@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking medium, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 24 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 25 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -567,6 +567,21 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.equal(calls.length, 1);
   assert.equal(calls[0].input.stream, undefined);
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
+});
+
+// 25판 (2026-12-04): 사용자 판정 메모(23판 3/13)로 더 고친 이야기 규칙 — 규칙 글에는 여전히 시험 단어가 없어요 (24판 시험이 같이 봐요)
+test('story server v25: one storyline, no sentence squeezed in for a word, facts kept, real-life causes, natural Korean', async () => {
+  const w = await load();
+  const g = w._.grouper(4, true);
+  assert.match(g, /단어 하나를 쓰려고 이야기와 상관없는 장면이나 문장을 갑자기 끼우지 않아요/);
+  assert.match(g, /그 단어를 다른 묶음\(또는 leftover\)으로 보내요/);
+  assert.match(g, /앞에서 정한 사실\(누가·왜·무엇을\)을 뒤에서 바꾸지 않아요/);
+  assert.match(g, /아이에게 실제로 일어날 법한 일과 까닭만/);
+  assert.match(g, /주어와 서술어가 맞는 자연스러운 한국어/);
+  assert.match(g, /나오는 사람은 주인공과 꼭 필요한 한 사람까지만/);
+  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
+  assert.match(check, /5\. 모든 문장이 한 줄거리 안에 있어요/);
+  assert.match(check, /앞에서 정한 사실과 어긋나는 문장이 없어요/);
 });
 
 // 24판 (2026-11-28): 사용자 판정 메모(11-27)로 고친 이야기 규칙 — 규칙 글에도 시험 단어를 쓰지 않아요
