@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking medium, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 25 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 26 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -567,6 +567,20 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.equal(calls.length, 1);
   assert.equal(calls[0].input.stream, undefined);
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
+});
+
+// 26판 (2026-12-08): 사용자 판정 메모(25판 14/21) — 어울리는 짝·실생활 장면·아이들이 쓰는 말 (규칙 글에 시험 단어가 없는지는 24판 시험이 같이 봐요)
+test('story server v26: meaning words with fitting partners and tools, everyday scenes, words children really use', async () => {
+  const w = await load();
+  const g = w._.grouper(4, true);
+  assert.match(g, /뜻 낱말은 실제로 어울리는 짝\(대상·도구\)과 써요/);
+  assert.match(g, /그 반대말도 쓸 수 있는 대상에 써요/);
+  assert.match(g, /'시끄러운 책상'처럼 쓰지 않아요/);
+  assert.match(g, /도구는 그 일에 실제로 쓰는 것이어야 해요/);
+  assert.match(g, /실생활에서 자주 일어나는 장면을 골라요/);
+  assert.match(g, /아이들이 실제로 쓰는 말로 써요/);
+  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
+  assert.match(check, /7\. 뜻 낱말이 실제로 어울리는 짝\(대상·도구\)과 쓰였고, 실생활에서 자주 일어나는 장면이에요/);
 });
 
 // 25판 (2026-12-04): 사용자 판정 메모(23판 3/13)로 더 고친 이야기 규칙 — 규칙 글에는 여전히 시험 단어가 없어요 (24판 시험이 같이 봐요)
