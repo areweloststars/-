@@ -7870,7 +7870,8 @@ function aiKeys(w, ko) {
       .replace(/[^가-힣\s]/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean);
   for (const s of senses) {
     add(s);
-    if (/다$/.test(s)) add(s.replace(/다$/, ''), /^(?:[고며면니는던지자게기려라도]|었|았|어서|아서|어요|아요)/);
+    // 끝만 바꾼 꼴: '맛보더니'·'모으느라'도 (2026-12-11: AI는 받은 꼴 그대로, 끝만 바꿔 써요)
+    if (/다$/.test(s)) add(s.replace(/다$/, ''), /^(?:[고며면니는던더느지자게기려라도]|었|았|어서|아서|어요|아요)/);
     const root = s.replace(/(하다|되다|시키다|하는|한|된|스럽다|스러운|롭다|로운|적인|이다|다)$/, '');
     if (!/\s/.test(s) && root !== s.replace(/다$/, '')) add(root, /적인$/.test(s) ? /^적/ : /^(?:[하했한해할함합히되된됐돼될서요]|스럽|스러|롭|로)/);
   }
@@ -7889,6 +7890,8 @@ function aiKeys(w, ko) {
     // 한 글자 줄기('가다'의 '가', '자다'의 '자'): 바로 뒤가 활용 글자일 때만
     const st1 = (F.ki || '').slice(0, -1);
     if (st1.length === 1 && !koSplit(st1)[2]) add(st1, /^(?:었|았|어서|아서|어요|아요|[고며면는던자](?![가-힣])|지\s*(?:않|못))/, 1);
+    // 끝만 바꾼 '-더니'·'-느라' (한 글자 줄기도: 먹더니·가느라, ㄹ 줄기는 '-는'처럼 떠느라)
+    if (st1 && F.neun) { add(st1 + '더니', null, 1); add(F.neun.slice(0, -1) + '느라', null, 1); }
   }
   if (w && w.forms && /게$/.test(w.forms.ge || '')) add(w.forms.ge.slice(0, -1));
   // 한 글자 이름씨('꿈', '힘'): 조사가 붙거나 낱말이 끝날 때만

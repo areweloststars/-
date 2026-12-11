@@ -78,6 +78,38 @@ test('AI lines: the meaning is found in the sentence and marked, other sentences
   } finally { p.close(); }
 });
 
+// 2026-12-11 사용자가 정함: AI는 뜻 낱말을 받은 꼴 그대로(딱딱해도) 끝만 바꿔 써요 (서버 29판).
+// 끝만 바꾼 꼴('-더니'·'-느라', 한 글자 줄기·ㄹ 줄기도)은 찾고, 사이에 말을 끼우거나 '-어지다'·'-아 오다'를 붙이거나
+// '~의'를 빼거나 품사를 바꾼 꼴은 찾지 않아요 (그런 후보는 게임에 넣지 않아요)
+test('AI lines: only the ending of the given meaning may change; inserted words, added verbs, a dropped ~의 or another word class are not found', () => {
+  const p = bootPage();
+  try {
+    const cases = [
+      ['taste', '맛보다', '민지는 수프를 맛보더니 소금을 더 넣었어요.', '맛보더니'],
+      ['collect', '모으다', '민지는 용돈을 모으느라 과자를 사지 않았어요.', '모으느라'],
+      ['wait', '기다리다', '민지는 버스를 기다리느라 늦었어요.', '기다리느라'],
+      ['eat', '먹다', '동생은 과자를 먹더니 잠이 들었어요.', '먹더니'],
+      ['go', '가다', '민지는 학교에 가느라 바빴어요.', '가느라'],
+      ['shake', '떨다', '민지는 추워서 몸을 떠느라 말을 못 했어요.', '떠느라'],
+      ['reduce', '줄이다', '민지는 간식을 줄이느라 힘들었어요.', '줄이느라'],
+      ['temporary', '임시의', '민지네 반은 임시의 교실에서 공부했어요.', '임시의'],
+      ['previous', '이전의', '민지는 이전의 일을 떠올렸어요.', '이전의'],
+      ['taste', '맛보다', '민지는 수프의 맛을 봤어요.', null],
+      ['attend', '참석하다', '민지는 생일 파티에 참석 못 해요.', null],
+      ['hesitate', '망설이다', '민지는 대답하기가 망설여졌어요.', null],
+      ['collect', '모으다', '민지는 일 년 동안 동전을 모아왔어요.', null],
+      ['temporary', '임시의', '민지네 반은 임시 교실에서 공부했어요.', null],
+      ['temporary', '임시의', '민지는 우산을 임시로 썼어요.', null],
+      ['previous', '이전의', '민지는 이전에 와 본 곳이었어요.', null],
+      ['reduce', '줄이다', '줄이 더 길어졌어요.', null],
+      ['go', '가다', '가지가 부러졌어요.', null]
+    ];
+    const got = p.json(`(() => { const f = SF[0]; const mk = (id, ko, line) => aiMark(line, id, stLex(id, { ko }, f), ko);
+      return ${JSON.stringify(cases)}.map(([id, ko, line]) => mk(id, ko, line)); })()`);
+    cases.forEach(([id, , line, word], i) => assert.equal(got[i], word ? line.replace(word, `{${id}|${word}}`) : null, line));
+  } finally { p.close(); }
+});
+
 // 요청 글의 번호 줄('N. ★가 든 앱 문장 (★ = 뜻)')을 읽는 가짜 AI의 공통 부분: list는 [번호, ★ 줄, 뜻]
 const STAR_LINES = `req => req.messages[0].content.split('\\n').map(l => l.match(/^(\\d+)\\. (.+) \\(★ = ([^)]+)\\)$/)).filter(Boolean)`;
 // 홀수 번째는 ★를 두고 앞에 까닭을 붙여 고쳐 쓰고, 짝수 번째는 앱 문장을 그대로 베껴요(고친 게 아니니 앱 문장이 남아요)

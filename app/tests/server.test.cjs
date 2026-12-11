@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking medium, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 28 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 29 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -567,6 +567,21 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.equal(calls.length, 1);
   assert.equal(calls[0].input.stream, undefined);
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
+});
+
+// 29판 (2026-12-11): 사용자가 정함 — 뜻 낱말은 받은 꼴 그대로(딱딱해도), 끝만 바꿔요. 조사·'못' 끼우기, '-어지다'·'-어 오다', '~의' 빼기, 품사 바꾸기 없이
+// (앱이 그 꼴을 못 찾아 후보가 빠지면 Neuron이 헛돌아요. 규칙 글에 시험 단어가 없는지는 24판 시험이 같이 봐요)
+test('story server v29: meaning words keep the given form even when stiff, only the ending changes', async () => {
+  const w = await load();
+  const g = w._.grouper(4, true);
+  assert.match(g, /뜻 낱말은 받은 꼴 그대로 써요\. 말이 조금 딱딱해져도 괜찮아요/);
+  assert.match(g, /바꿀 수 있는 것은 끝\(어미\)뿐이에요/);
+  assert.match(g, /낱말 사이에 조사나 '못'을 끼우지 않아요/);
+  assert.match(g, /'-어지다'·'-어 오다'를 붙여 다른 꼴로 만들지 않아요/);
+  assert.match(g, /'~의'를 그대로 두고 뒤에 이름 낱말을 써요/);
+  assert.match(g, /품사도 바꾸지 않아요/);
+  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
+  assert.match(check, /2\. 단어 문장에는 받은 뜻 낱말을 그대로 써요[^\n]*\n {3}딱딱해도 받은 꼴 그대로예요: 사이에 조사나 '못'을 끼우거나, '-어지다'를 붙이거나, '~의'를 빼거나, 품사를 바꾸지 않았어요/);
 });
 
 // 28판 (2026-12-11): 사용자 판정 메모(27판 2/3) — 대사는 작은따옴표로·할 법한 말로, 한 문장에 한 가지 일만·35자 안 (규칙 글에 시험 단어가 없는지는 24판 시험이 같이 봐요)
