@@ -5,6 +5,11 @@
 const PRICES = { '@cf/nvidia/nemotron-3-120b-a12b': [45455, 136364], '@cf/openai/gpt-oss-120b': [31818, 68182], '@cf/qwen/qwq-32b': [60000, 90909], '@cf/meta/llama-3.3-70b-instruct-fp8-fast': [26668, 204805], '@cf/qwen/qwen3.8-27b': [40909, 290909] };
 // 흘려 받기 끝 조각의 usage에 Cloudflare가 센 Neuron이 와요 (2026-11-08 확인: 토큰으로 센 값과 같아요). 있으면 그것을 써요
 const neurons = steps => steps.reduce((a, s) => { if (s.neurons != null) return a + s.neurons; const p = PRICES[s.model]; return p && s.in != null ? a + (s.in * p[0] + (s.out || 0) * p[1]) / 1e6 : a; }, 0);
+// 한 번 묻기가 쓸 수 있는 큰 값(어림): 입력 토큰 + 출력 토큰. 요금표에 없는 모델은 0 (한도 지키기를 하지 않아요)
+const worst = (model, inTok, outTok) => { const p = PRICES[model]; return p ? (inTok * p[0] + outTok * p[1]) / 1e6 : 0; };
+// 2026-12-11: 27판 한 판이 9,220 (묶기·이어 생각 두 번·다시 쓰기). 이어 생각 둘째가 5분에 끊겨 값이 0이었을 뿐, 끝까지 갔으면 1만을 넘었어요.
+// → budget(이번 실행에 쓸 수 있는 Neuron)을 받으면, 이어 생각은 끝까지(1만 2천 토큰) 가도 budget 안일 때만, 다시 쓰기는 5천 토큰 어림으로 안일 때만 해요
+const CONT_OUT = 12000, RESCUE_OUT = 5000;
 
 // 흘려 받기 글: 답 글(content)과 생각 글(reasoning_content)을 따로 모아요. 쓴 토큰은 마지막 조각(usage)에
 function readSSE(raw) {
@@ -27,8 +32,11 @@ function readSSE(raw) {
 // keepThinking (2026-11-11 사용자가 정함, '이어 생각하기'): 120초에서 끊기면 그때까지의 생각 글을 메모로 보내고 생각을 켠 채(같은 effort)
 // 다시 물어요 → 요청마다 2분씩 더 생각해요 (2번까지 = 6분까지). 그래도 끊기면 마지막에만 생각 끔으로 써요.
 // (생각 끔으로 바로 다시 쓴 이야기는 3편 가운데 1편만 좋았고, 생각을 마친 이야기는 4편 모두 좋았어요)
-function client({ api, token, W, rescue = true, keepThinking = 2 }) {
+function client({ api, token, W, rescue = true, keepThinking = 2, budget = Infinity }) {
   let lastIn = 1345; // 끊겨서 usage가 없을 때 쓰는 어림 (쓰기 요청 입력 토큰)
+  let spent = 0; // 이 실행에서 쓴 Neuron (모든 묻기)
+  const over = (model, inTok, outTok) => spent + worst(model, inTok, outTok) > budget;
+  const stopBudget = (what, extra) => Object.assign(new Error(`하루 무료 한도를 지키려고 ${what} (이번 실행 ${Math.round(spent)} Neuron, 쓸 수 있는 것 ${Math.round(budget)})`), { stop: true, budget: true }, extra);
   // 답 글이 쓸모없는지: 이야기는 서버의 broken, 묶음은 JSON에 groups가 없으면
   const useless = (route, t) => (route === '/group' ? !((W.parseJSON(t) || {}).groups || []).length : W.broken(t));
   async function postOnce(route, body) {
@@ -41,6 +49,7 @@ function client({ api, token, W, rescue = true, keepThinking = 2 }) {
       if (u.prompt_tokens && !body.notes) lastIn = u.prompt_tokens;
       const step = { step: route === '/group' ? (body.draft ? 'review' : 'group') : route === '/fix' ? 'fix' : 'write', model: body.model || W.MODELS[0], effort: body.effort, ms: Date.now() - t0, think: s.think, ...(u.neurons != null ? { neurons: u.neurons } : {}),
         in: u.prompt_tokens ?? (body.notes ? lastIn + Math.round(body.notes.length / 3.2) : lastIn), out: u.completion_tokens ?? Math.round(s.think / 3.2 + s.text.length / 1.5), ...(s.usage ? {} : { est: true }) };
+      spent += neurons([step]);
       if (!s.text.trim()) throw Object.assign(new Error(`흘려 받은 답이 비었어요${s.err ? ': ' + s.err : ''} (생각 글 ${s.think}자, ${(step.ms / 1000).toFixed(0)}초)`), { server: true, cut: true, reasoning: s.reasoning, step });
       return { text: route === '/group' ? s.text.trim() : W.clean(s.text), stream: true, reasoning: s.reasoning, steps: [step] };
     }
@@ -56,9 +65,11 @@ function client({ api, token, W, rescue = true, keepThinking = 2 }) {
   async function again(route, body, reasoning, before) {
     let notes = String(reasoning || '').trim().slice(-W.MAX_NOTES).trim(), steps = before.slice();
     if (!notes) throw Object.assign(new Error('끊긴 흘려 받기에 생각 글도 없어요'), { server: true, steps });
+    const model = body.model || W.MODELS[0], inOf = () => lastIn + Math.round(notes.length / 3.2);
     // 이어 생각하기: 생각을 켠 채 메모를 주고 다시 (끊기면 새 생각 글을 메모 뒤에 이어 붙여요)
     if (body.effort && body.effort !== 'none') {
       for (let k = 1; k <= keepThinking; k++) {
+        if (over(model, inOf(), CONT_OUT)) break; // 끝까지 가면 한도를 넘을 수 있어요 → 바로 다시 쓰기로
         try {
           const x = await post(route, { ...body, notes });
           if (!useless(route, x.text)) return { ...x, rescued: true, continued: k, notes, steps: [...steps, ...x.steps.map(s => ({ ...s, step: 'continue' + k }))] };
@@ -72,6 +83,7 @@ function client({ api, token, W, rescue = true, keepThinking = 2 }) {
       }
     }
     // 마지막: 생각 끔으로 메모대로 써요 (답이 꼭 오게)
+    if (over(model, inOf(), RESCUE_OUT)) throw stopBudget('메모로 다시 쓰기를 하지 않았어요', { steps, notes });
     try {
       const x = await post(route, { ...body, effort: 'none', notes });
       return { ...x, rescued: true, continued: 0, notes, steps: [...steps, ...x.steps.map(s => ({ ...s, step: 'rescue' }))] };
@@ -81,6 +93,7 @@ function client({ api, token, W, rescue = true, keepThinking = 2 }) {
   }
   // 묻기: 120초에서 끊기거나(답 없음) 답이 쓸모없으면, rescue면 모은 생각 글로 생각 끔 다시 쓰기 / 아니면 한 번 더
   async function ask(route, body) {
+    if (over(body.model || W.MODELS[0], lastIn, CONT_OUT)) throw stopBudget('묻지 않았어요');
     let r;
     try { r = await post(route, body); } catch (e) {
       if (!(rescue && e.cut && route !== '/fix')) throw e;
@@ -94,4 +107,4 @@ function client({ api, token, W, rescue = true, keepThinking = 2 }) {
   return { ask, post };
 }
 
-module.exports = { readSSE, client, neurons, PRICES };
+module.exports = { readSSE, client, neurons, worst, PRICES };

@@ -81,7 +81,8 @@ const sceneText = g => `장면: ${g.scene}\n` + g.words.map(x => `- ${x.word}: $
 
 async function main() {
   const W = (await import(pathToFileURL(path.join(REPO, 'server', 'story-worker', 'worker.mjs')).href)).default._;
-  const c = client({ api: API, token: process.env.WG_TOKEN || '', W, rescue: true });
+  // WG_BUDGET: 이번 실행에 쓸 수 있는 Neuron (하루 무료 한도 1만에서 그날 쓴 것을 뺀 값). 없으면 한도 지키기를 하지 않아요
+  const c = client({ api: API, token: process.env.WG_TOKEN || '', W, rescue: true, budget: +process.env.WG_BUDGET || Infinity });
   const p = bootPage(), txt = [], res = { name: NAME, ...(TITLE ? { title: TITLE } : {}), sets: SETS, model: MODEL, effort: EFFORT, style: STYLE, words: WORDS.map(w => [w[0], w[1]]), passes: [], stories: [], steps: [] };
   const say = s => { console.log(s); txt.push(s); fs.writeFileSync(OUT + '.txt', txt.join('\n') + '\n'); };
   const save = () => { res.neurons = Math.round(neurons(res.steps)); fs.writeFileSync(OUT + '.json', JSON.stringify(res, null, 1)); };

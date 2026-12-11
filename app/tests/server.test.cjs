@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking medium, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 27 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 28 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -567,6 +567,22 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.equal(calls.length, 1);
   assert.equal(calls[0].input.stream, undefined);
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
+});
+
+// 28판 (2026-12-11): 사용자 판정 메모(27판 2/3) — 대사는 작은따옴표로·할 법한 말로, 한 문장에 한 가지 일만·35자 안 (규칙 글에 시험 단어가 없는지는 24판 시험이 같이 봐요)
+test('story server v28: spoken words in single quotes, one thing per sentence, sentences within 35 characters', async () => {
+  const w = await load();
+  const g = w._.grouper(4, true);
+  assert.match(g, /사람이 한 말을 그대로 옮길 때는 작은따옴표로 묶어요/);
+  assert.match(g, /큰따옴표 대신 작은따옴표를 써요/);
+  assert.match(g, /따옴표 없이 '동생이 나도 같이 갈래 하고 졸랐어요'처럼 쓰지 않아요/);
+  assert.match(g, /그 사람이 그 상황에서 실제로 할 법한 짧고 분명한 말/);
+  assert.match(g, /한 문장에는 한 가지 일만 써요/);
+  assert.match(g, /한 문장은 35자 안이에요/);
+  assert.ok(!g.includes('45자'), '한 문장 길이는 35자로 바뀌었어요');
+  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
+  assert.match(check, /9\. 사람이 한 말은 작은따옴표로 묶었고/);
+  assert.match(check, /문장마다 한 가지 일만 있고 35자 안이에요/);
 });
 
 // 27판 (2026-12-11): 사용자 판정 메모(26판 3/5) — 결과 앞에 그렇게 되게 한 일, 영어가 아닌 한국어 짝 (규칙 글에 시험 단어가 없는지는 24판 시험이 같이 봐요)
