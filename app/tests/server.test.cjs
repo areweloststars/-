@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking medium, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 26 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 27 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -567,6 +567,20 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.equal(calls.length, 1);
   assert.equal(calls[0].input.stream, undefined);
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
+});
+
+// 27판 (2026-12-11): 사용자 판정 메모(26판 3/5) — 결과 앞에 그렇게 되게 한 일, 영어가 아닌 한국어 짝 (규칙 글에 시험 단어가 없는지는 24판 시험이 같이 봐요)
+test('story server v27: a change of state comes after what caused it, partners follow Korean usage rather than English', async () => {
+  const w = await load();
+  const g = w._.grouper(4, true);
+  assert.match(g, /그렇게 되게 한 일을 바로 앞 줄에 먼저 써요/);
+  assert.match(g, /결과만 갑자기 말하지 않아요/);
+  assert.match(g, /무엇이 문제였는지 앞에서 눈에 보이게 보여 준 뒤/);
+  assert.match(g, /뜻 낱말의 짝은 영어가 아니라 한국어에서 실제로 쓰는 짝을 따라요/);
+  assert.match(g, /날짜와 짝짓지 말고 물건·도구·교통이 나오는 장면으로 써요/);
+  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
+  assert.match(check, /8\. 낫거나 풀리거나 고쳐지는 결과 바로 앞 줄에 그렇게 되게 한 일이 있어요/);
+  assert.match(check, /영어를 옮긴 짝이 아니라 한국어에서 실제로 쓰는 짝이에요/);
 });
 
 // 26판 (2026-12-08): 사용자 판정 메모(25판 14/21) — 어울리는 짝·실생활 장면·아이들이 쓰는 말 (규칙 글에 시험 단어가 없는지는 24판 시험이 같이 봐요)
