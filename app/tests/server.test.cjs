@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking medium, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 29 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 30 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -567,6 +567,25 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.equal(calls.length, 1);
   assert.equal(calls[0].input.stream, undefined);
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
+});
+
+// 30판 (2026-12-14): 사용자 판정 메모(29판 3/7) — 반응은 부른 말 뒤에, 곳·때가 바뀌면 먼저 쓰기, 새 물건·꾸미는 뜻 낱말은 까닭 뒤에,
+// 성질을 나타내는 뜻 낱말로 날짜·날·요일·시간을 꾸미지 않기 (규칙 글에 시험 단어가 없는지는 24판 시험이 같이 봐요)
+test('story server v30: reactions after what caused them, place changes stated, new things and describing words come with a reason, no describing words on dates', async () => {
+  const w = await load();
+  const g = w._.grouper(4, true);
+  assert.match(g, /그렇게 하게 만든 말이나 일 바로 뒤에 써요/);
+  assert.match(g, /묻기 전에 대답이나 반응을 쓰지 않아요/);
+  assert.match(g, /곳이나 때가 바뀌면 바뀐 것을 먼저 한 문장으로 써요/);
+  assert.match(g, /그 사이에 잇는 문장을 넣어요/);
+  assert.match(g, /새 물건이 나올 때는 그 물건이 왜 필요한지 먼저 써요/);
+  assert.match(g, /까닭 없이 갑자기 물건을 꺼내거나 꾸미는 말을 붙이지 않아요/);
+  assert.match(g, /성질을 나타내는 뜻 낱말\(~한·~운·~인\)로 날짜·날·요일·시간을 꾸미지 않아요/);
+  const rules = g.slice(g.indexOf('story 쓰는 법'), g.indexOf('- 좋은 이야기'));
+  assert.ok(rules.indexOf('묻기 전에 대답이나 반응을') > rules.indexOf('한 문장에는 한 가지 일만'), '30판 규칙은 좋은 이야기 바로 앞에');
+  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
+  assert.match(check, /10\. 대답·반응 앞에 그것을 부른 말이나 일이 있어요/);
+  assert.match(check, /성질을 나타내는 뜻 낱말이 날짜·날·요일·시간을 꾸미지 않아요\.\n답:$/);
 });
 
 // 29판 (2026-12-11): 사용자가 정함 — 뜻 낱말은 받은 꼴 그대로(딱딱해도), 끝만 바꿔요. 조사·'못' 끼우기, '-어지다'·'-어 오다', '~의' 빼기, 품사 바꾸기 없이
