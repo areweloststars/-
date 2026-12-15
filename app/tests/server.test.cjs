@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking medium, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 30 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 31 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -569,6 +569,22 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
 });
 
+// 31판 (2026-12-15): 사용자 판정 30판 5/6, 별로 1편 메모 '상황이 어색' — 아이가 가게에서 이미 파는 물건을 처음 만든 것처럼 쓰고 친구들이 사겠다고 했어요.
+// 아이가 새로 만드는 것은 집·학교에서 실제로 만들 수 있는 작은 것, 무엇으로 어떻게 만들었는지 한 문장, 장사로 끝내지 않기 (보기 말: 장갑·우산·종이컵 전화기·빨대 바람개비)
+test('story server v31: what a child makes is something small a child can really make, not a shop item, and shown how', async () => {
+  const w = await load();
+  const g = w._.grouper(4, true);
+  assert.match(g, /가게에서 이미 파는 물건\(장갑·우산\)을 아이가 처음 만든 것처럼 쓰지 않아요/);
+  assert.match(g, /집이나 학교에서 실제로 만들 수 있는 작은 것\(종이컵 전화기·빨대 바람개비\)으로 쓰고/);
+  assert.match(g, /무엇으로 어떻게 만들었는지 한 문장 보여 줘요/);
+  assert.match(g, /어른이 하는 장사로 끝내지 않아요/);
+  const rules = g.slice(g.indexOf('story 쓰는 법'), g.indexOf('- 좋은 이야기'));
+  assert.ok(rules.indexOf('가게에서 이미 파는 물건') > rules.indexOf('날짜·날·요일·시간을 꾸미지 않아요'), '31판 규칙은 30판 규칙 뒤, 좋은 이야기 바로 앞에');
+  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
+  assert.match(check, /11\. 아이가 새로 만든 것은 집이나 학교에서 실제로 만들 수 있는 작은 것이고, 무엇으로 어떻게 만들었는지 나와요/);
+  assert.match(check, /이미 가게에서 파는 물건을 처음 만든 것처럼 쓰지 않았어요\.\n답:$/);
+});
+
 // 30판 (2026-12-14): 사용자 판정 메모(29판 3/7) — 반응은 부른 말 뒤에, 곳·때가 바뀌면 먼저 쓰기, 새 물건·꾸미는 뜻 낱말은 까닭 뒤에,
 // 성질을 나타내는 뜻 낱말로 날짜·날·요일·시간을 꾸미지 않기 (규칙 글에 시험 단어가 없는지는 24판 시험이 같이 봐요)
 test('story server v30: reactions after what caused them, place changes stated, new things and describing words come with a reason, no describing words on dates', async () => {
@@ -585,7 +601,7 @@ test('story server v30: reactions after what caused them, place changes stated, 
   assert.ok(rules.indexOf('묻기 전에 대답이나 반응을') > rules.indexOf('한 문장에는 한 가지 일만'), '30판 규칙은 좋은 이야기 바로 앞에');
   const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
   assert.match(check, /10\. 대답·반응 앞에 그것을 부른 말이나 일이 있어요/);
-  assert.match(check, /성질을 나타내는 뜻 낱말이 날짜·날·요일·시간을 꾸미지 않아요\.\n답:$/);
+  assert.match(check, /성질을 나타내는 뜻 낱말이 날짜·날·요일·시간을 꾸미지 않아요\.\n11\. /);
 });
 
 // 29판 (2026-12-11): 사용자가 정함 — 뜻 낱말은 받은 꼴 그대로(딱딱해도), 끝만 바꿔요. 조사·'못' 끼우기, '-어지다'·'-어 오다', '~의' 빼기, 품사 바꾸기 없이
