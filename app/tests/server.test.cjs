@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking medium, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 32 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 33 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -547,7 +547,7 @@ test('story server v22: /group story adds a checklist before the answer (only wi
   const { env, calls } = fakeEnv({ choices: [{ message: { content: '{"groups":[],"leftover":[]}' } }] });
   const url = 'https://s.example/group';
   await w.fetch(req({ words: DECK, effort: 'medium', size: 4, story: true }, { url }), env);
-  assert.match(usr(calls[0]), /답하기 전에 묶음마다 점검해요[\s\S]*story 문장 수 = 단어 수 \+ 1~3[\s\S]*"~어요"로 끝나요[\s\S]*\n답:$/);
+  assert.match(usr(calls[0]), /답하기 전에 묶음마다 점검해요[\s\S]*story 문장 수 = 단어 수 \+ 2~5[\s\S]*"~어요"로 끝나요[\s\S]*\n답:$/);
   await w.fetch(req({ words: DECK, effort: 'medium', size: 4 }, { url }), env);
   assert.ok(!usr(calls[1]).includes('답하기 전에 묶음마다 점검해요'));
   const { TEST_SETS } = require('../../tools/finetune/v3/check.cjs');
@@ -567,6 +567,24 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.equal(calls.length, 1);
   assert.equal(calls[0].input.stream, undefined);
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
+});
+
+// 33판 (2026-12-16): 사용자 판정 32판 1/7 메모 — 단어 문장 앞뒤가 이어지지 않고, 앞 문장으로 뜻을 짐작할 수 없고, 덧붙인 문장·맞지 않는 대답.
+// 단어 4개면 잇는 문장을 하나밖에 못 넣던 문장 수(단어 수 + 1~3)를 2~5로 (앱은 10줄까지), 단어 문장은 앞 문장이 까닭·두 문장으로 뜻 짐작 (보기 말: 칭찬하다·낡은·꼼꼼한)
+test('story server v33: room for linking lines, each word line follows from the line before and its meaning can be guessed, no stray lines', async () => {
+  const w = await load();
+  const g = w._.grouper(4, true);
+  assert.match(g, /- 6~10문장이에요\. 첫 문장은/);
+  assert.match(g, /단어 문장은 바로 앞 문장 때문에 일어나는 일이에요\. 그리고 앞 문장과 그 문장만 읽어도 뜻 낱말이 무슨 뜻인지 짐작할 수 있게 써요/);
+  assert.match(g, /앞 단어 문장이 뒤 단어 문장의 까닭이어야 해요\. 아니면 그 사이에 까닭이 되는 문장을 하나 넣어요/);
+  assert.match(g, /아무 일로도 이어지지 않는 모습\('손이 하얗게 되었어요'처럼 그냥 덧붙인 문장\)은 쓰지 않아요/);
+  assert.match(g, /그 성격이 정말 그 행동을 하게 만드는지 봐요/);
+  assert.match(g, /바로 앞에서 한 말에 맞는 대답을 해요\. 앞에서 이미 정한 것을 다시 묻거나/);
+  const rules = g.slice(g.indexOf('story 쓰는 법'), g.indexOf('- 좋은 이야기'));
+  assert.ok(rules.indexOf('뜻 낱말이 무슨 뜻인지 짐작할 수 있게') > rules.indexOf('가장 중요한 것') && rules.indexOf('뜻 낱말이 무슨 뜻인지 짐작할 수 있게') < rules.indexOf('잇는 말(그래서'), '33판 규칙은 가장 중요한 것 바로 뒤에');
+  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
+  assert.match(check, /1\. story 문장 수 = 단어 수 \+ 2~5예요/);
+  assert.match(check, /5\. 모든 문장이 한 줄거리 안에 있어요[^\n]*\n {3}단어 문장마다 바로 앞 문장이 그 까닭이고, 앞 문장과 그 문장만 읽어도 뜻 낱말의 뜻을 짐작할 수 있어요\.\n {3}다음 일로 이어지지 않는 문장, 성격과 상관없는 '~한 편이라', 앞의 말과 맞지 않는 대답이 없어요\.\n6\. /);
 });
 
 // 32판 (2026-12-16): 사용자 판정 31판 2/7 메모 — 앞 문장이 까닭이 아닌 꾸미는 말, 어색한 짐작, 흐릿한 까닭.
