@@ -1,0 +1,39 @@
+#!/bin/bash
+# 저장소의 이야기 서버(지금 판)를 시험 서버(wg-story-lab)에 올려 Qwen 3.8 27B 생각 보통으로 한 판만 받고, 시험 서버를 지워요.
+# (2026-12-17: 예전 scratch의 runone.sh를 저장소로 옮겼어요. 컨테이너가 바뀌면 scratch가 사라져요)
+# 쓰기: HOURS=<오늘 오전 9시부터 지난 시간> bash tools/story-lab/runone.sh <이름>   (예: v34-1, 백그라운드로 45분까지)
+# - 쓴 양(지난 HOURS 시간)이 MAXUSED(기본 8,000, 2026-12-16 사용자가 정함)를 넘으면 하지 않아요.
+#   WG_BUDGET = 9,500 − 쓴 양: 남은 양을 넘을 수 있으면 시험 도구가 묻지 않고 멈춰요.
+# - Cloudflare API 열쇠는 클라우드 세션에서는 프록시가 넣어 줘요 (다른 곳에서는 CF_API_TOKEN). 저장소에 적지 않아요.
+# - 시험 서버 열쇠(WG_TOKEN)는 그때마다 새로 만들어 저장소 밖 임시 폴더에만 두고, 끝나면 지워요.
+# - 결과: tools/story-lab/grp-<이름>.json·.txt (eval-group.cjs), 실행 글: tools/story-lab/<이름>.log (모두 .gitignore)
+set -u
+NAME=${1:?이름을 주세요 (예: v34-1)}
+cd "$(dirname "$0")/../.."
+T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
+export NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=${NODE_EXTRA_CA_CERTS:-/root/.ccr/ca-bundle.crt} NODE_NO_WARNINGS=1
+API=https://api.cloudflare.com/client/v4; AUTH="Authorization: Bearer ${CF_API_TOKEN:-proxy-injected}"
+V=$(sed -n 's/^const VERSION = \([0-9]*\);.*/\1/p' server/story-worker/worker.mjs); echo "worker v$V"
+u=$(bash tools/finetune/v3/cf-usage.sh "${HOURS:-26}" 2>/dev/null | sed -n 's/.*합: 약 \([0-9,]*\).*/\1/p' | tr -d ',')
+echo "지난 ${HOURS:-26}시간 사용: ${u:-?} Neuron (한도를 넘기지 않은 다음 날은 오전 9시부터 센 시간을 HOURS로)"
+LIMIT=${MAXUSED:-8000}
+{ [ -n "$u" ] && [ "$u" -le "$LIMIT" ]; } || { echo "STOP: 쓴 양이 $LIMIT을 넘었거나 알 수 없어서 이번에는 하지 않아요"; echo DONE; exit 0; }
+export WG_BUDGET=$(( 9500 - u )); echo "이번 실행에 쓸 수 있는 것: $WG_BUDGET Neuron (하루 1만에서 여유 500을 두고)"
+umask 077; python3 -c "import secrets;print(secrets.token_urlsafe(32),end='')" > "$T/lab.token"
+WORKER_NAME=wg-story-lab bash server/story-worker/deploy.sh
+ACC=$(curl -sS --max-time 30 -H "$AUTH" "$API/accounts" | python3 -c "import sys,json;r=json.load(sys.stdin).get('result') or [];print(r[0]['id'] if len(r)==1 else '')")
+python3 -c "import json,sys;print(json.dumps({'name':'WG_TOKEN','text':open(sys.argv[1]).read(),'type':'secret_text'}))" "$T/lab.token" > "$T/lab.secret.json"
+curl -sS --max-time 30 -X PUT -H "$AUTH" -H "Content-Type: application/json" --data @"$T/lab.secret.json" "$API/accounts/$ACC/workers/scripts/wg-story-lab/secrets" | python3 -c "import sys,json;j=json.load(sys.stdin);print('열쇠:', j.get('success'), j.get('errors') or '')"
+rm -f "$T/lab.secret.json"
+curl -sS --max-time 30 -X POST -H "$AUTH" -H "Content-Type: application/json" --data '{"enabled":true}' "$API/accounts/$ACC/workers/scripts/wg-story-lab/subdomain" | python3 -c "import sys,json;j=json.load(sys.stdin);print('주소 켜기:', j.get('success'), j.get('errors') or '')"
+SUB=$(curl -sS --max-time 30 -H "$AUTH" "$API/accounts/$ACC/workers/subdomain" | python3 -c "import sys,json;print((json.load(sys.stdin).get('result') or {}).get('subdomain',''))")
+LAB="https://wg-story-lab.$SUB.workers.dev"
+ok=0; for i in $(seq 1 15); do sleep 10; R=$(curl -sS --max-time 20 "$LAB/?t=$RANDOM" 2>/dev/null); case "$R" in *"\"v\":$V"*) echo "시험 서버: $R"; ok=1; break;; esac; done
+if [ $ok = 1 ]; then
+  t0=$(date +%s); echo "== $NAME start $(date -u +%H:%M:%S)"
+  WG_STORY="$LAB" WG_TOKEN="$(cat "$T/lab.token")" node tools/finetune/v3/eval-group.cjs "$NAME" --sets=6,7,8,9,10 --size=4 --model=@cf/qwen/qwen3.8-27b --effort=medium --story --stories=0 \
+    --title="단어장 B (시험 묶음 6~10, 31단어) · $NAME (서버 ${V}판, Qwen 3.8 27B 생각 보통)" > "tools/story-lab/$NAME.log" 2>&1
+  echo "== $NAME end $(( $(date +%s) - t0 ))s: $(tail -1 "tools/story-lab/grp-$NAME.txt" 2>/dev/null)"
+else echo "시험 서버가 안 떠요"; fi
+curl -sS --max-time 30 -X DELETE -H "$AUTH" "$API/accounts/$ACC/workers/scripts/wg-story-lab" | python3 -c "import sys,json;j=json.load(sys.stdin);print('시험 서버 지움:', j.get('success'), j.get('errors') or '')"
+echo DONE

@@ -5,3 +5,4 @@ app/.decks/
 # 이야기 AI 실험 결과(단어 목록이 들어 있어요)
 tools/story-lab/*.json
 tools/story-lab/*.txt
+tools/story-lab/*.log

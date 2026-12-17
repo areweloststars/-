@@ -1,0 +1,216 @@
+<!-- 이야기 후보 판정 페이지 틀 (tools/story-lab/judge-page.cjs가 __SUB__·__HOW__·__DATA__·__KEY__를 채워요). Artifact로 올리면 문서 뼈대는 플랫폼이 붙여요 -->
+<title>이야기 후보 판정</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f3f1fb;--ink:#24264a;--muted:#5f6286;--card:#ffffff;--line:rgba(40,44,90,.2);--mark:#fff1b8;--good:#17803f;--good-bg:rgba(124,242,156,.2);--good-line:#3dbb6c;--bad:#b3352f;--bad-bg:rgba(255,120,110,.14);--bad-line:#dd6a62;--chip:#e7e4f6;--accent:#4b4bc8;--warn-bg:#fff4d6;--warn-ink:#6b4c00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15162a;--ink:#ecebff;--muted:#a6a9cf;--card:#20223f;--line:rgba(200,200,255,.18);--mark:#5c4c10;--good:#7ee2a2;--good-bg:rgba(124,242,156,.12);--good-line:#4fcf80;--bad:#ff9a93;--bad-bg:rgba(255,120,110,.12);--bad-line:#e0726b;--chip:#2c2e52;--accent:#a9a9ff;--warn-bg:#3a3014;--warn-ink:#f3dc9a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15162a;--ink:#ecebff;--muted:#a6a9cf;--card:#20223f;--line:rgba(200,200,255,.18);--mark:#5c4c10;--good:#7ee2a2;--good-bg:rgba(124,242,156,.12);--good-line:#4fcf80;--bad:#ff9a93;--bad-bg:rgba(255,120,110,.12);--bad-line:#e0726b;--chip:#2c2e52;--accent:#a9a9ff;--warn-bg:#3a3014;--warn-ink:#f3dc9a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 120px max(16px,env(safe-area-inset-left))}
+h1{font-size:1.45rem;margin:4px 0 2px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 12px;font-size:.92rem}
+.how{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:.95rem}
+.how p{margin:0 0 6px}.how p:last-child{margin:0}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:.92rem}
+.list{display:grid;gap:14px}
+.svcand{display:block;width:100%;text-align:left;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:inherit}
+.svcand.good{border-color:var(--good-line);background:linear-gradient(var(--good-bg),var(--good-bg)),var(--card)}
+.svcand.bad{border-color:var(--bad-line);background:linear-gradient(var(--bad-bg),var(--bad-bg)),var(--card)}
+.svcand.hidden{border-style:dashed}
+.head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:1.9em;height:1.9em;padding:0 6px;border-radius:999px;background:var(--chip);font-weight:700;font-size:.85rem}
+.svscene{font-weight:700;font-size:1.05rem}
+.tag{font-size:.78rem;color:var(--muted);background:var(--chip);border-radius:999px;padding:1px 8px}
+.tag.lab{color:var(--accent);font-weight:700}
+.sect{font-size:1.05rem;margin:18px 0 2px}
+.svstory{display:grid;gap:4px;margin-top:10px;line-height:1.6}
+.svstory>span{display:block}
+.svmark{background:var(--mark);color:inherit;border-radius:4px;padding:0 3px;font-weight:700}
+.svmark small{font-weight:500;opacity:.72;margin-left:4px;font-size:.78em}
+.note{margin:10px 0 0;font-size:.85rem;color:var(--muted)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.vb{font:inherit;font-weight:700;padding:11px 8px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:46px}
+.vb.g[aria-pressed="true"]{background:var(--good-line);border-color:var(--good-line);color:#06210f}
+.vb.b[aria-pressed="true"]{background:var(--bad-line);border-color:var(--bad-line);color:#2a0705}
+.vb:focus-visible,.memo:focus-visible,.copy:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.memo{display:block;width:100%;margin-top:8px;font:inherit;font-size:.95rem;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);resize:vertical;min-height:42px}
+.memo::placeholder{color:var(--muted)}
+.st{display:block;min-height:1.2em;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.st.err{color:var(--bad)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.bar-in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.count{flex:1 1 200px;font-size:.95rem}
+.count b{font-variant-numeric:tabular-nums}
+.copy{font:inherit;font-weight:700;padding:10px 14px;border-radius:12px;border:0;background:var(--accent);color:var(--bg);cursor:pointer;min-height:44px}
+.out{display:none;width:100%;margin-top:8px;font:inherit;font-size:.9rem;padding:8px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.out.on{display:block}
+</style>
+<div class="wrap">
+  <h1>이야기 후보 판정</h1>
+  <p class="sub">__SUB__</p>
+  <div class="how">
+    __HOW__
+    <p>끝까지 읽고, 이야기가 앞뒤로 이어지고 재미있으면 <b>좋아</b>, 아니면 <b>별로</b>를 눌러 주세요. 메모는 안 써도 돼요.</p>
+    <p>누르면 바로 저장돼요. 다 하면 채팅에 <b>“다 했어”</b>라고만 보내 주세요.</p>
+  </div>
+  <div class="warn" id="warn" hidden></div>
+  <div class="list" id="list"></div>
+</div>
+<div class="bar"><div class="bar-in">
+  <span class="count" id="count"></span>
+  <button type="button" class="copy" id="copy">판정 글 복사</button>
+  <textarea class="out" id="out" rows="4" readonly aria-label="판정 글"></textarea>
+</div></div>
+<script>
+const DATA = __DATA__;
+const S = {}; // id → {verdict, memo}
+const UI = {}; // id → {card, g, b, memo, st}
+let db = null, col = null, readOnly = false;
+const TAG = /\{([^{|}]+)\|([^{|}]+)\}/g;
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function lineNode(line) {
+  const span = el('span'); let last = 0;
+  for (const m of line.matchAll(TAG)) {
+    if (m.index > last) span.appendChild(document.createTextNode(line.slice(last, m.index)));
+    const mk = el('mark', 'svmark', m[2]); mk.appendChild(el('small', null, m[1])); span.appendChild(mk);
+    last = m.index + m[0].length;
+  }
+  if (last < line.length) span.appendChild(document.createTextNode(line.slice(last)));
+  return span;
+}
+function loadDraft() { try { const t = localStorage.getItem(__KEY__); return t ? JSON.parse(t) : {}; } catch (e) { return {}; } }
+function saveDraft() { try { localStorage.setItem(__KEY__, JSON.stringify(S)); } catch (e) {} }
+const draft = loadDraft();
+for (const c of DATA) S[c.id] = { verdict: (draft[c.id] && draft[c.id].verdict) || '', memo: (draft[c.id] && draft[c.id].memo) || '' };
+function render() {
+  const list = document.getElementById('list');
+  let sect = '';
+  for (const c of DATA) {
+    if (c.section !== sect) { sect = c.section; list.appendChild(el('h2', 'sect', sect)); }
+    const card = el('article', 'svcand' + (c.shown ? '' : ' hidden'));
+    const head = el('div', 'head');
+    head.appendChild(el('span', 'num', String(c.n)));
+    head.appendChild(el('b', 'svscene', c.title));
+    head.appendChild(el('span', 'tag lab', c.label));
+    if (!c.shown) head.appendChild(el('span', 'tag', '게임에는 안 나와요'));
+    card.appendChild(head);
+    const story = el('span', 'svstory');
+    for (const l of c.lines) story.appendChild(lineNode(l));
+    card.appendChild(story);
+    if (!c.shown) {
+      const miss = c.words.filter(w => c.missing.includes(w.en)).map(w => w.en + '(' + w.ko + ')').join(', ');
+      card.appendChild(el('p', 'note', '앱이 ' + miss + ' 자리를 못 찾아서 게임 고르기 화면에는 안 나와요. 이야기만 보고 판정해 주세요.'));
+    }
+    const acts = el('div', 'acts');
+    const g = el('button', 'vb g', '좋아'), b = el('button', 'vb b', '별로');
+    g.type = b.type = 'button';
+    g.addEventListener('click', () => setVerdict(c.id, 'good'));
+    b.addEventListener('click', () => setVerdict(c.id, 'bad'));
+    acts.appendChild(g); acts.appendChild(b); card.appendChild(acts);
+    const memo = el('textarea', 'memo'); memo.rows = 1; memo.placeholder = '한 줄 메모 (안 써도 돼요)'; memo.setAttribute('aria-label', c.n + '번 메모');
+    memo.value = S[c.id].memo;
+    let tm = 0;
+    memo.addEventListener('input', () => { S[c.id].memo = memo.value; saveDraft(); updateCount(); clearTimeout(tm); tm = setTimeout(() => save(c.id), 900); });
+    memo.addEventListener('blur', () => { clearTimeout(tm); save(c.id); });
+    card.appendChild(memo);
+    const st = el('small', 'st'); card.appendChild(st);
+    list.appendChild(card);
+    UI[c.id] = { card, g, b, memo, st };
+    paint(c.id);
+  }
+  updateCount();
+}
+function paint(id) {
+  const u = UI[id], v = S[id].verdict;
+  u.card.classList.toggle('good', v === 'good'); u.card.classList.toggle('bad', v === 'bad');
+  u.g.setAttribute('aria-pressed', String(v === 'good')); u.b.setAttribute('aria-pressed', String(v === 'bad'));
+}
+function setVerdict(id, v) {
+  S[id].verdict = S[id].verdict === v ? '' : v;
+  paint(id); saveDraft(); updateCount(); save(id);
+}
+function summary() {
+  const pick = v => DATA.filter(c => S[c.id].verdict === v).map(c => c.n);
+  const good = pick('good'), bad = pick('bad'), left = pick('');
+  let t = '좋아 ' + (good.join(',') || '없음') + ' / 별로 ' + (bad.join(',') || '없음');
+  if (left.length) t += ' / 아직 ' + left.join(',');
+  const memos = DATA.filter(c => S[c.id].memo.trim()).map(c => c.n + ': ' + S[c.id].memo.trim());
+  if (memos.length) t += '\n' + memos.join('\n');
+  return { t, good, bad, left };
+}
+function updateCount() {
+  const s = summary(), c = document.getElementById('count');
+  c.textContent = '';
+  const add = (label, n) => { c.appendChild(document.createTextNode(label + ' ')); c.appendChild(el('b', null, String(n))); };
+  add('좋아', s.good.length); c.appendChild(document.createTextNode(' · ')); add('별로', s.bad.length); c.appendChild(document.createTextNode(' · ')); add('남음', s.left.length);
+}
+// 저장: 한 문서에 한 번에 하나씩, 마지막 상태만 써요
+const busy = {}, again = {}, sent = {};
+async function save(id) {
+  if (!col || readOnly) return;
+  const now = JSON.stringify(S[id]);
+  if (sent[id] === now && !busy[id]) return;
+  if (busy[id]) { again[id] = true; return; }
+  busy[id] = true;
+  const u = UI[id];
+  u.st.classList.remove('err'); u.st.textContent = '저장 중…';
+  try {
+    for (;;) {
+      again[id] = false;
+      const body = { verdict: S[id].verdict, memo: S[id].memo.slice(0, 500), at: Date.now() };
+      const key = JSON.stringify({ verdict: body.verdict, memo: S[id].memo });
+      if (sent[id] !== key) {
+        try { await col.doc(id).set(body); }
+        catch (e) {
+          if (e && e.code === 'unavailable') { await new Promise(r => setTimeout(r, 400 + Math.random() * 600)); await col.doc(id).set(body); }
+          else throw e;
+        }
+        sent[id] = key;
+      }
+      if (!again[id]) break;
+    }
+    u.st.textContent = '저장됐어요';
+  } catch (e) {
+    u.st.classList.add('err');
+    if (e && (e.code === 'invalid_argument' || e.code === 'revoked' || e.code === 'not_granted')) { readOnly = true; showWarn('이 화면에서는 저장할 수 없어요. 다 고른 뒤 아래 \'판정 글 복사\'를 눌러 채팅에 붙여 넣어 주세요.'); }
+    u.st.textContent = '저장 못 했어요 — 아래 \'판정 글 복사\'로 보내 주세요';
+  } finally { busy[id] = false; }
+}
+function showWarn(t) { const w = document.getElementById('warn'); w.textContent = t; w.hidden = false; }
+document.getElementById('copy').addEventListener('click', async () => {
+  const t = summary().t, out = document.getElementById('out'), btn = document.getElementById('copy');
+  out.value = t;
+  try { await navigator.clipboard.writeText(t); btn.textContent = '복사했어요'; setTimeout(() => { btn.textContent = '판정 글 복사'; }, 1800); }
+  catch (e) { out.classList.add('on'); out.focus(); out.select(); btn.textContent = '글을 길게 눌러 복사해요'; }
+});
+render();
+// 아래 막대가 커져도(복사 칸) 마지막 이야기가 가려지지 않게
+try { const bar = document.querySelector('.bar'), wrap = document.querySelector('.wrap'); new ResizeObserver(() => { wrap.style.paddingBottom = (bar.offsetHeight + 24) + 'px'; }).observe(bar); } catch (e) {}
+(async () => {
+  try { db = await window.claude.use('db'); } catch (e) { db = null; }
+  if (!db) { showWarn('이 화면에서는 판정이 저장되지 않아요. 다 고른 뒤 아래 \'판정 글 복사\'를 눌러 채팅에 붙여 넣어 주세요.'); return; }
+  try {
+    const user = await window.claude.use('user');
+    if (user && typeof user.can === 'function') { const ok = await user.can('data.write'); if (ok === false) { readOnly = true; showWarn('이 화면은 읽기만 돼요. 판정은 아래 \'판정 글 복사\'로 보내 주세요.'); } }
+  } catch (e) {}
+  col = db.collection('verdicts');
+  col.onSnapshot(snap => {
+    for (const d of snap.docs) {
+      if (!S[d.id] || !d.exists) continue;
+      const v = d.data() || {}, u = UI[d.id];
+      if (busy[d.id]) continue;
+      const verdict = v.verdict === 'good' || v.verdict === 'bad' ? v.verdict : '';
+      const memo = typeof v.memo === 'string' ? v.memo : '';
+      S[d.id].verdict = verdict;
+      if (document.activeElement !== u.memo) { S[d.id].memo = memo; u.memo.value = memo; }
+      sent[d.id] = JSON.stringify({ verdict, memo });
+      paint(d.id);
+    }
+    saveDraft(); updateCount();
+    // 이 기기에만 있던 판정(서버 저장 전)이 있으면 올려요
+    for (const c of DATA) { const k = JSON.stringify(S[c.id]); if ((S[c.id].verdict || S[c.id].memo) && sent[c.id] !== k && !snap.docs.some(d => d.id === c.id && d.exists)) save(c.id); }
+  }, e => { showWarn('저장한 판정을 불러오지 못했어요. 누른 판정은 이 기기에 남아 있어요. 아래 \'판정 글 복사\'로도 보낼 수 있어요.'); });
+})();
+</script>
