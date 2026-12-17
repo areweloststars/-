@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking medium, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 33 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 34 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -569,6 +569,26 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
 });
 
+// 34판 (2026-12-17): 사용자 판정 33판 4/7 메모 — 까닭이 불분명한 성격('~한 편이라 가기 싫었어요'), 설정 없이 갑자기 정한 일.
+// 단어 문장마다 '왜?'의 답이 바로 앞 문장에, 정하는 일은 정하게 된 문제를 먼저, 성격 뜻 낱말은 드러날 일을 바로 앞에, 대사는 말한 사람과 함께 (보기 말: 수줍은·약속하다)
+test('story server v34: every word line answers "why" in the line before, agreements come after the problem, traits after the situation, speakers named', async () => {
+  const w = await load();
+  const g = w._.grouper(4, true);
+  assert.match(g, /단어 문장마다 '왜 이 일이 일어났지\?' 하고 물어봐요\. 그 답이 바로 앞 문장에 없으면/);
+  assert.match(g, /약속·계획처럼 사람들이 정하는 일은 그것을 정하게 된 문제를 앞 문장에 먼저 써요/);
+  assert.match(g, /그 성격이 드러날 일\(귀찮은 일·무서운 일·처음 해 보는 일\)을 바로 앞 문장에 먼저 써요/);
+  assert.match(g, /말한 사람을 꼭 써요: 선생님이 '다음 주에 가자' 하고 말씀하셨어요\./);
+  assert.match(g, /날짜·날·요일·시간을 꾸미지 않아요\. 사람이 한 말 안에서도 같아요\./);
+  const rules = g.slice(g.indexOf('story 쓰는 법'), g.indexOf('- 좋은 이야기'));
+  const why = rules.indexOf("'왜 이 일이 일어났지?'");
+  assert.ok(why > rules.indexOf('뜻 낱말이 무슨 뜻인지 짐작할 수 있게') && why < rules.indexOf('아무 일로도 이어지지 않는 모습'), '34판 왜 묻기는 33판 단어 문장 규칙 바로 뒤에');
+  assert.ok(rules.indexOf('그 성격이 드러날 일') > rules.indexOf('그 성격이 정말 그 행동을 하게 만드는지') && rules.indexOf('그 성격이 드러날 일') < rules.indexOf('사람들이 말을 주고받을 때'), '성격 규칙 안에');
+  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
+  assert.match(check, /앞의 말과 맞지 않는 대답이 없어요\.\n {3}단어 문장마다 '왜\?'의 답이 바로 앞 문장에 있어요\. 성격 뜻 낱말 앞에는 그 성격이 드러날 일이, 약속·계획처럼 정하는 일 앞에는 그것을 정하게 된 문제가 있어요\.\n6\. /);
+  assert.match(check, /9\. 사람이 한 말은 작은따옴표로 묶었고, 누가 말했는지 나와요\./);
+  assert.match(check, /꾸미지 않아요\. 대사 안에서도요\. story에서/);
+});
+
 // 33판 (2026-12-16): 사용자 판정 32판 1/7 메모 — 단어 문장 앞뒤가 이어지지 않고, 앞 문장으로 뜻을 짐작할 수 없고, 덧붙인 문장·맞지 않는 대답.
 // 단어 4개면 잇는 문장을 하나밖에 못 넣던 문장 수(단어 수 + 1~3)를 2~5로 (앱은 10줄까지), 단어 문장은 앞 문장이 까닭·두 문장으로 뜻 짐작 (보기 말: 칭찬하다·낡은·꼼꼼한)
 test('story server v33: room for linking lines, each word line follows from the line before and its meaning can be guessed, no stray lines', async () => {
@@ -584,7 +604,7 @@ test('story server v33: room for linking lines, each word line follows from the 
   assert.ok(rules.indexOf('뜻 낱말이 무슨 뜻인지 짐작할 수 있게') > rules.indexOf('가장 중요한 것') && rules.indexOf('뜻 낱말이 무슨 뜻인지 짐작할 수 있게') < rules.indexOf('잇는 말(그래서'), '33판 규칙은 가장 중요한 것 바로 뒤에');
   const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
   assert.match(check, /1\. story 문장 수 = 단어 수 \+ 2~5예요/);
-  assert.match(check, /5\. 모든 문장이 한 줄거리 안에 있어요[^\n]*\n {3}단어 문장마다 바로 앞 문장이 그 까닭이고, 앞 문장과 그 문장만 읽어도 뜻 낱말의 뜻을 짐작할 수 있어요\.\n {3}다음 일로 이어지지 않는 문장, 성격과 상관없는 '~한 편이라', 앞의 말과 맞지 않는 대답이 없어요\.\n6\. /);
+  assert.match(check, /5\. 모든 문장이 한 줄거리 안에 있어요[^\n]*\n {3}단어 문장마다 바로 앞 문장이 그 까닭이고, 앞 문장과 그 문장만 읽어도 뜻 낱말의 뜻을 짐작할 수 있어요\.\n {3}다음 일로 이어지지 않는 문장, 성격과 상관없는 '~한 편이라', 앞의 말과 맞지 않는 대답이 없어요\.\n/);
 });
 
 // 32판 (2026-12-16): 사용자 판정 31판 2/7 메모 — 앞 문장이 까닭이 아닌 꾸미는 말, 어색한 짐작, 흐릿한 까닭.
@@ -601,7 +621,7 @@ test('story server v32: a describing word needs its cause in the line before, gu
   const rules = g.slice(g.indexOf('story 쓰는 법'), g.indexOf('- 좋은 이야기'));
   assert.ok(rules.indexOf('그렇게 된 까닭이 바로 앞 문장에') > rules.indexOf('어른이 하는 장사로 끝내지 않아요'), '32판 규칙은 31판 규칙 뒤, 좋은 이야기 바로 앞에');
   const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
-  assert.match(check, /꾸미지 않아요\. story에서 '날짜'·'날'·'요일'·'시간' 바로 앞 낱말을 하나씩 찾아봤어요\.\n11\. /);
+  assert.match(check, /꾸미지 않아요\. (?:대사 안에서도요\. )?story에서 '날짜'·'날'·'요일'·'시간' 바로 앞 낱말을 하나씩 찾아봤어요\.\n11\. /);
   assert.match(check, /12\. 꾸미는 뜻 낱말이 말하는 모습은 바로 앞 문장의 일 때문이에요\. 짐작한 것은 '~ㄹ 거라고' 꼴이고 뒤에서 맞았는지 나와요/);
   assert.match(check, /까닭을 '어떤 이유'·'사정'처럼 흐릿하게 쓰지 않았어요\.\n답:$/);
 });
