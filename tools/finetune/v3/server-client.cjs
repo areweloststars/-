@@ -69,7 +69,9 @@ function client({ api, token, W, rescue = true, keepThinking = 2, budget = Infin
     // 이어 생각하기: 생각을 켠 채 메모를 주고 다시 (끊기면 새 생각 글을 메모 뒤에 이어 붙여요)
     if (body.effort && body.effort !== 'none') {
       for (let k = 1; k <= keepThinking; k++) {
-        if (over(model, inOf(), CONT_OUT)) break; // 끝까지 가면 한도를 넘을 수 있어요 → 바로 다시 쓰기로
+        // 이어 생각을 끝까지 가고 그 뒤 다시 쓰기까지 해도 budget 안일 때만 해요. 아니면 바로 다시 쓰기로
+        // (2026-12-18: 34판 시험에서 묶기와 이어 생각이 둘 다 1만 2천 토큰을 생각에만 쓰고, 다시 쓰기는 한도 때문에 못 해서 0편이었어요)
+        if (over(model, inOf(), CONT_OUT) || spent + worst(model, inOf(), CONT_OUT) + worst(model, inOf(), RESCUE_OUT) > budget) break;
         try {
           const x = await post(route, { ...body, notes });
           if (!useless(route, x.text)) return { ...x, rescued: true, continued: k, notes, steps: [...steps, ...x.steps.map(s => ({ ...s, step: 'continue' + k }))] };
