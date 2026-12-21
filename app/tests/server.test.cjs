@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking medium, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 35 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 36 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -567,6 +567,17 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.equal(calls.length, 1);
   assert.equal(calls[0].input.stream, undefined);
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
+});
+
+// 36판 (2026-12-22): 사용자 판정 35판 6/7, 메모 — 일기에 ''친구가 잘못했어' 하고 자기 의견을 썼어요'가 어색해요 (보기 말: 제안하다·일기)
+test('story server v36: words for stating views go where people really exchange views; written words take 라고', async () => {
+  const w = await load();
+  const g = w._.grouper(4, true);
+  const rules = g.slice(g.indexOf('story 쓰는 법'), g.indexOf('- 좋은 이야기'));
+  assert.match(rules, /글로 적은 말은 '하고'가 아니라 '라고'로 받아요/);
+  assert.match(rules, /생각을 밝히는 뜻 낱말은 여럿이 무엇을 정하거나 물을 때처럼 정말로 생각을 주고받는 자리에 써요/);
+  assert.match(rules, /혼자 쓰는 일기나 혼잣말에는 쓰지 않아요/);
+  assert.ok(rules.indexOf('생각을 밝히는 뜻 낱말') > rules.indexOf('사람이 한 말은 작은따옴표로'), '대사 규칙 바로 뒤에');
 });
 
 // 35판 (2026-12-21): 34판이 두 번 다 0편(생각만 하다 끊김)이라 사용자가 '규칙 줄인 35판'을 골랐어요.
