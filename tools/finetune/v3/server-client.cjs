@@ -9,7 +9,9 @@ const neurons = steps => steps.reduce((a, s) => { if (s.neurons != null) return 
 const worst = (model, inTok, outTok) => { const p = PRICES[model]; return p ? (inTok * p[0] + outTok * p[1]) / 1e6 : 0; };
 // 2026-12-11: 27판 한 판이 9,220 (묶기·이어 생각 두 번·다시 쓰기). 이어 생각 둘째가 5분에 끊겨 값이 0이었을 뿐, 끝까지 갔으면 1만을 넘었어요.
 // → budget(이번 실행에 쓸 수 있는 Neuron)을 받으면, 이어 생각은 끝까지(1만 2천 토큰) 가도 budget 안일 때만, 다시 쓰기는 5천 토큰 어림으로 안일 때만 해요
-const CONT_OUT = 12000, RESCUE_OUT = 5000;
+// 2026-12-21: 다시 쓰기도 Qwen은 생각을 끌 수 없어서(low) 1만 1천~1만 2천 토큰을 썼어요 (32판 11,189, 35판 11,741).
+// 5천으로 어림해서 그날 합이 1만을 넘었어요 (약 11,100) → 다시 쓰기도 1만 2천으로 어림해요
+const CONT_OUT = 12000, RESCUE_OUT = 12000;
 
 // 흘려 받기 글: 답 글(content)과 생각 글(reasoning_content)을 따로 모아요. 쓴 토큰은 마지막 조각(usage)에
 function readSSE(raw) {
@@ -95,7 +97,9 @@ function client({ api, token, W, rescue = true, keepThinking = 2, budget = Infin
   }
   // 묻기: 120초에서 끊기거나(답 없음) 답이 쓸모없으면, rescue면 모은 생각 글로 생각 끔 다시 쓰기 / 아니면 한 번 더
   async function ask(route, body) {
-    if (over(body.model || W.MODELS[0], lastIn, CONT_OUT)) throw stopBudget('묻지 않았어요');
+    // 2026-12-21: 묶기가 답 없이 끝나면 다시 쓰기가 있어야 답이 와요 → 둘 다 budget 안일 때만 시작해요 (아니면 Neuron만 쓰고 0편)
+    const m0 = body.model || W.MODELS[0];
+    if (spent + worst(m0, lastIn, CONT_OUT) + (rescue && route !== '/fix' ? worst(m0, lastIn, RESCUE_OUT) : 0) > budget) throw stopBudget('묻지 않았어요');
     let r;
     try { r = await post(route, body); } catch (e) {
       if (!(rescue && e.cut && route !== '/fix')) throw e;
