@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking medium, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 34 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 35 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -569,184 +569,44 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
 });
 
-// 34판 (2026-12-17): 사용자 판정 33판 4/7 메모 — 까닭이 불분명한 성격('~한 편이라 가기 싫었어요'), 설정 없이 갑자기 정한 일.
-// 단어 문장마다 '왜?'의 답이 바로 앞 문장에, 정하는 일은 정하게 된 문제를 먼저, 성격 뜻 낱말은 드러날 일을 바로 앞에, 대사는 말한 사람과 함께 (보기 말: 수줍은·약속하다)
-test('story server v34: every word line answers "why" in the line before, agreements come after the problem, traits after the situation, speakers named', async () => {
+// 35판 (2026-12-21): 34판이 두 번 다 0편(생각만 하다 끊김)이라 사용자가 '규칙 줄인 35판'을 골랐어요.
+// 23~34판 규칙을 합쳐 짧게 다시 썼어요 (메모로 정한 내용은 그대로). 25~34판 시험의 옛 문구 대신, 메모마다 그 뜻이 남았는지와 길이를 봐요.
+test('story server v35: short rules keep every rule the user set by memo, and stay short', async () => {
   const w = await load();
   const g = w._.grouper(4, true);
-  assert.match(g, /단어 문장마다 '왜 이 일이 일어났지\?' 하고 물어봐요\. 그 답이 바로 앞 문장에 없으면/);
-  assert.match(g, /약속·계획처럼 사람들이 정하는 일은 그것을 정하게 된 문제를 앞 문장에 먼저 써요/);
-  assert.match(g, /그 성격이 드러날 일\(귀찮은 일·무서운 일·처음 해 보는 일\)을 바로 앞 문장에 먼저 써요/);
-  assert.match(g, /말한 사람을 꼭 써요: 선생님이 '다음 주에 가자' 하고 말씀하셨어요\./);
-  assert.match(g, /날짜·날·요일·시간을 꾸미지 않아요\. 사람이 한 말 안에서도 같아요\./);
   const rules = g.slice(g.indexOf('story 쓰는 법'), g.indexOf('- 좋은 이야기'));
-  const why = rules.indexOf("'왜 이 일이 일어났지?'");
-  assert.ok(why > rules.indexOf('뜻 낱말이 무슨 뜻인지 짐작할 수 있게') && why < rules.indexOf('아무 일로도 이어지지 않는 모습'), '34판 왜 묻기는 33판 단어 문장 규칙 바로 뒤에');
-  assert.ok(rules.indexOf('그 성격이 드러날 일') > rules.indexOf('그 성격이 정말 그 행동을 하게 만드는지') && rules.indexOf('그 성격이 드러날 일') < rules.indexOf('사람들이 말을 주고받을 때'), '성격 규칙 안에');
+  for (const re of [
+    /- 6~10문장이에요\. 첫 문장은 짧고 단순하게/, /첫 문장과 끝 문장에는 단어를 쓰지 않아요/, // 32·33판, 25판
+    /단어 문장마다 "왜\?"의 답이 바로 앞 문장에 있어야 하고, 없으면 그 사이에 까닭 문장을 넣어요/, // 33·34판
+    /앞 문장과 그 문장만 읽어도 뜻 낱말의 뜻을 짐작할 수 있게 말이나 행동으로 보여 줘요/, // 33판
+    /낫거나 풀리는 결과 앞에는 그렇게 되게 한 일/, /대답·반응 앞에는 그것을 부른 말/, /새 물건과 꾸미는 뜻 낱말\(깨끗한·따뜻한\) 앞에는 그렇게 된 까닭/, // 27·30·32판
+    /약속·계획처럼 정하는 일 앞에는 정하게 된 문제, 성격 뜻 낱말 앞에는 그 성격이 드러날 일/, /곳·때가 바뀌면 바뀐 것을 먼저 써요/, // 34·30판
+    /성격 뜻 낱말은 그 성격이 정말 그 행동을 하게 만들 때만/, /짐작은 '~ㄹ 거라고'로 쓰고 뒤에서 맞았는지/, /까닭을 '어떤 이유로'처럼 흐릿하게 넘기지 않아요/, // 33·32판
+    /단어를 쓰려고 끼운 문장, 아무 일로도 이어지지 않는 모습, 앞에서 정한 사실과 어긋나는 문장은 쓰지 않아요/, // 25·33판
+    /아이에게 실제로 자주 일어나는 일만/, /집·학교에서 만들 수 있는 작은 것/, /가게에서 이미 파는 물건을 처음 만든 것처럼 쓰지 않아요/, // 25·26·31판
+    /받은 뜻 낱말 그대로 넣어요/, /끝\(어미\)만 바꿔요/, /조사나 '못'을 끼우거나, '-어지다'를 붙이거나, '~의'를 빼거나\('최초의 비행기'\), 품사를 바꾸지 않아요/, // 29판
+    /한국어에서 실제로 쓰는 짝과 써요/, /성질을 나타내는 뜻 낱말로 날짜·날·요일·시간을 꾸미지 않아요\. 사람이 한 말 안에서도 같아요/, // 26·27·30·34판
+    /사람이 한 말은 작은따옴표로 묶고 말한 사람을 써요/, /바로 앞 말에 맞게 대답해요/ // 28·33·34판
+  ]) assert.match(rules, re);
+  assert.match(g, /한 문장에 한 가지 일, 35자 안이에요/); // 28판
+  assert.ok(rules.length < 2200, '규칙 글이 다시 길어졌어요 (' + rules.length + '자): 생각이 1만 2천 토큰을 넘으면 답이 안 나와요 (34판)');
   const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
-  assert.match(check, /앞의 말과 맞지 않는 대답이 없어요\.\n {3}단어 문장마다 '왜\?'의 답이 바로 앞 문장에 있어요\. 성격 뜻 낱말 앞에는 그 성격이 드러날 일이, 약속·계획처럼 정하는 일 앞에는 그것을 정하게 된 문제가 있어요\.\n6\. /);
-  assert.match(check, /9\. 사람이 한 말은 작은따옴표로 묶었고, 누가 말했는지 나와요\./);
-  assert.match(check, /꾸미지 않아요\. 대사 안에서도요\. story에서/);
-});
-
-// 33판 (2026-12-16): 사용자 판정 32판 1/7 메모 — 단어 문장 앞뒤가 이어지지 않고, 앞 문장으로 뜻을 짐작할 수 없고, 덧붙인 문장·맞지 않는 대답.
-// 단어 4개면 잇는 문장을 하나밖에 못 넣던 문장 수(단어 수 + 1~3)를 2~5로 (앱은 10줄까지), 단어 문장은 앞 문장이 까닭·두 문장으로 뜻 짐작 (보기 말: 칭찬하다·낡은·꼼꼼한)
-test('story server v33: room for linking lines, each word line follows from the line before and its meaning can be guessed, no stray lines', async () => {
-  const w = await load();
-  const g = w._.grouper(4, true);
-  assert.match(g, /- 6~10문장이에요\. 첫 문장은/);
-  assert.match(g, /단어 문장은 바로 앞 문장 때문에 일어나는 일이에요\. 그리고 앞 문장과 그 문장만 읽어도 뜻 낱말이 무슨 뜻인지 짐작할 수 있게 써요/);
-  assert.match(g, /앞 단어 문장이 뒤 단어 문장의 까닭이어야 해요\. 아니면 그 사이에 까닭이 되는 문장을 하나 넣어요/);
-  assert.match(g, /아무 일로도 이어지지 않는 모습\('손이 하얗게 되었어요'처럼 그냥 덧붙인 문장\)은 쓰지 않아요/);
-  assert.match(g, /그 성격이 정말 그 행동을 하게 만드는지 봐요/);
-  assert.match(g, /바로 앞에서 한 말에 맞는 대답을 해요\. 앞에서 이미 정한 것을 다시 묻거나/);
-  const rules = g.slice(g.indexOf('story 쓰는 법'), g.indexOf('- 좋은 이야기'));
-  assert.ok(rules.indexOf('뜻 낱말이 무슨 뜻인지 짐작할 수 있게') > rules.indexOf('가장 중요한 것') && rules.indexOf('뜻 낱말이 무슨 뜻인지 짐작할 수 있게') < rules.indexOf('잇는 말(그래서'), '33판 규칙은 가장 중요한 것 바로 뒤에');
-  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
-  assert.match(check, /1\. story 문장 수 = 단어 수 \+ 2~5예요/);
-  assert.match(check, /5\. 모든 문장이 한 줄거리 안에 있어요[^\n]*\n {3}단어 문장마다 바로 앞 문장이 그 까닭이고, 앞 문장과 그 문장만 읽어도 뜻 낱말의 뜻을 짐작할 수 있어요\.\n {3}다음 일로 이어지지 않는 문장, 성격과 상관없는 '~한 편이라', 앞의 말과 맞지 않는 대답이 없어요\.\n/);
-});
-
-// 32판 (2026-12-16): 사용자 판정 31판 2/7 메모 — 앞 문장이 까닭이 아닌 꾸미는 말, 어색한 짐작, 흐릿한 까닭.
-// 꾸미는 뜻 낱말이 말하는 모습은 바로 앞 문장이 까닭, 짐작은 '~ㄹ 거라고'로 쓰고 뒤에서 맞았는지, 까닭을 흐릿한 말로 넘기지 않기 (보기 말: 깨끗한·따뜻한·짐작하다·특별한)
-test('story server v32: a describing word needs its cause in the line before, guesses are about what will happen, reasons are not vague', async () => {
-  const w = await load();
-  const g = w._.grouper(4, true);
-  assert.match(g, /그때 모습\(깨끗한·따뜻한\)을 말할 때는, 그렇게 된 까닭이 바로 앞 문장에 있어야 해요/);
-  assert.match(g, /앞 문장의 일이 그 모습을 만들지 않으면 그 자리에 쓰지 않아요/);
-  assert.match(g, /앞일을 짐작하는 뜻 낱말은 무엇을 짐작했는지 '~ㄹ 거라고'처럼 앞으로 일어날 일로 분명하게 써요/);
-  assert.match(g, /다음 문장들에서 그 짐작이 맞았는지 보여 줘요/);
-  assert.match(g, /까닭은 '어떤 이유로'·'사정이 있어서'처럼 흐릿하게 넘기지 않고/);
-  assert.match(g, /'이유'·'일'·'사정'처럼 속을 알 수 없는 낱말에 붙이지 않아요/);
-  const rules = g.slice(g.indexOf('story 쓰는 법'), g.indexOf('- 좋은 이야기'));
-  assert.ok(rules.indexOf('그렇게 된 까닭이 바로 앞 문장에') > rules.indexOf('어른이 하는 장사로 끝내지 않아요'), '32판 규칙은 31판 규칙 뒤, 좋은 이야기 바로 앞에');
-  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
-  assert.match(check, /꾸미지 않아요\. (?:대사 안에서도요\. )?story에서 '날짜'·'날'·'요일'·'시간' 바로 앞 낱말을 하나씩 찾아봤어요\.\n11\. /);
-  assert.match(check, /12\. 꾸미는 뜻 낱말이 말하는 모습은 바로 앞 문장의 일 때문이에요\. 짐작한 것은 '~ㄹ 거라고' 꼴이고 뒤에서 맞았는지 나와요/);
-  assert.match(check, /까닭을 '어떤 이유'·'사정'처럼 흐릿하게 쓰지 않았어요\.\n답:$/);
-});
-
-// 31판 (2026-12-15): 사용자 판정 30판 5/6, 별로 1편 메모 '상황이 어색' — 아이가 가게에서 이미 파는 물건을 처음 만든 것처럼 쓰고 친구들이 사겠다고 했어요.
-// 아이가 새로 만드는 것은 집·학교에서 실제로 만들 수 있는 작은 것, 무엇으로 어떻게 만들었는지 한 문장, 장사로 끝내지 않기 (보기 말: 장갑·우산·종이컵 전화기·빨대 바람개비)
-test('story server v31: what a child makes is something small a child can really make, not a shop item, and shown how', async () => {
-  const w = await load();
-  const g = w._.grouper(4, true);
-  assert.match(g, /가게에서 이미 파는 물건\(장갑·우산\)을 아이가 처음 만든 것처럼 쓰지 않아요/);
-  assert.match(g, /집이나 학교에서 실제로 만들 수 있는 작은 것\(종이컵 전화기·빨대 바람개비\)으로 쓰고/);
-  assert.match(g, /무엇으로 어떻게 만들었는지 한 문장 보여 줘요/);
-  assert.match(g, /어른이 하는 장사로 끝내지 않아요/);
-  const rules = g.slice(g.indexOf('story 쓰는 법'), g.indexOf('- 좋은 이야기'));
-  assert.ok(rules.indexOf('가게에서 이미 파는 물건') > rules.indexOf('날짜·날·요일·시간을 꾸미지 않아요'), '31판 규칙은 30판 규칙 뒤, 좋은 이야기 바로 앞에');
-  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
-  assert.match(check, /11\. 아이가 새로 만든 것은 집이나 학교에서 실제로 만들 수 있는 작은 것이고, 무엇으로 어떻게 만들었는지 나와요/);
-  assert.match(check, /이미 가게에서 파는 물건을 처음 만든 것처럼 쓰지 않았어요\.\n12\. /);
-});
-
-// 30판 (2026-12-14): 사용자 판정 메모(29판 3/7) — 반응은 부른 말 뒤에, 곳·때가 바뀌면 먼저 쓰기, 새 물건·꾸미는 뜻 낱말은 까닭 뒤에,
-// 성질을 나타내는 뜻 낱말로 날짜·날·요일·시간을 꾸미지 않기 (규칙 글에 시험 단어가 없는지는 24판 시험이 같이 봐요)
-test('story server v30: reactions after what caused them, place changes stated, new things and describing words come with a reason, no describing words on dates', async () => {
-  const w = await load();
-  const g = w._.grouper(4, true);
-  assert.match(g, /그렇게 하게 만든 말이나 일 바로 뒤에 써요/);
-  assert.match(g, /묻기 전에 대답이나 반응을 쓰지 않아요/);
-  assert.match(g, /곳이나 때가 바뀌면 바뀐 것을 먼저 한 문장으로 써요/);
-  assert.match(g, /그 사이에 잇는 문장을 넣어요/);
-  assert.match(g, /새 물건이 나올 때는 그 물건이 왜 필요한지 먼저 써요/);
-  assert.match(g, /까닭 없이 갑자기 물건을 꺼내거나 꾸미는 말을 붙이지 않아요/);
-  assert.match(g, /성질을 나타내는 뜻 낱말\(~한·~운·~인\)로 날짜·날·요일·시간을 꾸미지 않아요/);
-  const rules = g.slice(g.indexOf('story 쓰는 법'), g.indexOf('- 좋은 이야기'));
-  assert.ok(rules.indexOf('묻기 전에 대답이나 반응을') > rules.indexOf('한 문장에는 한 가지 일만'), '30판 규칙은 좋은 이야기 바로 앞에');
-  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
-  assert.match(check, /10\. 대답·반응 앞에 그것을 부른 말이나 일이 있어요/);
-  assert.match(check, /성질을 나타내는 뜻 낱말이 날짜·날·요일·시간을 꾸미지 않아요\./);
-});
-
-// 29판 (2026-12-11): 사용자가 정함 — 뜻 낱말은 받은 꼴 그대로(딱딱해도), 끝만 바꿔요. 조사·'못' 끼우기, '-어지다'·'-어 오다', '~의' 빼기, 품사 바꾸기 없이
-// (앱이 그 꼴을 못 찾아 후보가 빠지면 Neuron이 헛돌아요. 규칙 글에 시험 단어가 없는지는 24판 시험이 같이 봐요)
-test('story server v29: meaning words keep the given form even when stiff, only the ending changes', async () => {
-  const w = await load();
-  const g = w._.grouper(4, true);
-  assert.match(g, /뜻 낱말은 받은 꼴 그대로 써요\. 말이 조금 딱딱해져도 괜찮아요/);
-  assert.match(g, /바꿀 수 있는 것은 끝\(어미\)뿐이에요/);
-  assert.match(g, /낱말 사이에 조사나 '못'을 끼우지 않아요/);
-  assert.match(g, /'-어지다'·'-어 오다'를 붙여 다른 꼴로 만들지 않아요/);
-  assert.match(g, /'~의'를 그대로 두고 뒤에 이름 낱말을 써요/);
-  assert.match(g, /품사도 바꾸지 않아요/);
-  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
-  assert.match(check, /2\. 단어 문장에는 받은 뜻 낱말을 그대로 써요[^\n]*\n {3}딱딱해도 받은 꼴 그대로예요: 사이에 조사나 '못'을 끼우거나, '-어지다'를 붙이거나, '~의'를 빼거나, 품사를 바꾸지 않았어요/);
-});
-
-// 28판 (2026-12-11): 사용자 판정 메모(27판 2/3) — 대사는 작은따옴표로·할 법한 말로, 한 문장에 한 가지 일만·35자 안 (규칙 글에 시험 단어가 없는지는 24판 시험이 같이 봐요)
-test('story server v28: spoken words in single quotes, one thing per sentence, sentences within 35 characters', async () => {
-  const w = await load();
-  const g = w._.grouper(4, true);
-  assert.match(g, /사람이 한 말을 그대로 옮길 때는 작은따옴표로 묶어요/);
-  assert.match(g, /큰따옴표 대신 작은따옴표를 써요/);
-  assert.match(g, /따옴표 없이 '동생이 나도 같이 갈래 하고 졸랐어요'처럼 쓰지 않아요/);
-  assert.match(g, /그 사람이 그 상황에서 실제로 할 법한 짧고 분명한 말/);
-  assert.match(g, /한 문장에는 한 가지 일만 써요/);
-  assert.match(g, /한 문장은 35자 안이에요/);
-  assert.ok(!g.includes('45자'), '한 문장 길이는 35자로 바뀌었어요');
-  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
-  assert.match(check, /9\. 사람이 한 말은 작은따옴표로 묶었고/);
-  assert.match(check, /문장마다 한 가지 일만 있고 35자 안이에요/);
-});
-
-// 27판 (2026-12-11): 사용자 판정 메모(26판 3/5) — 결과 앞에 그렇게 되게 한 일, 영어가 아닌 한국어 짝 (규칙 글에 시험 단어가 없는지는 24판 시험이 같이 봐요)
-test('story server v27: a change of state comes after what caused it, partners follow Korean usage rather than English', async () => {
-  const w = await load();
-  const g = w._.grouper(4, true);
-  assert.match(g, /그렇게 되게 한 일을 바로 앞 줄에 먼저 써요/);
-  assert.match(g, /결과만 갑자기 말하지 않아요/);
-  assert.match(g, /무엇이 문제였는지 앞에서 눈에 보이게 보여 준 뒤/);
-  assert.match(g, /뜻 낱말의 짝은 영어가 아니라 한국어에서 실제로 쓰는 짝을 따라요/);
-  assert.match(g, /날짜와 짝짓지 말고 물건·도구·교통이 나오는 장면으로 써요/);
-  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
-  assert.match(check, /8\. 낫거나 풀리거나 고쳐지는 결과 바로 앞 줄에 그렇게 되게 한 일이 있어요/);
-  assert.match(check, /영어를 옮긴 짝이 아니라 한국어에서 실제로 쓰는 짝이에요/);
-});
-
-// 26판 (2026-12-08): 사용자 판정 메모(25판 14/21) — 어울리는 짝·실생활 장면·아이들이 쓰는 말 (규칙 글에 시험 단어가 없는지는 24판 시험이 같이 봐요)
-test('story server v26: meaning words with fitting partners and tools, everyday scenes, words children really use', async () => {
-  const w = await load();
-  const g = w._.grouper(4, true);
-  assert.match(g, /뜻 낱말은 실제로 어울리는 짝\(대상·도구\)과 써요/);
-  assert.match(g, /그 반대말도 쓸 수 있는 대상에 써요/);
-  assert.match(g, /'시끄러운 책상'처럼 쓰지 않아요/);
-  assert.match(g, /도구는 그 일에 실제로 쓰는 것이어야 해요/);
-  assert.match(g, /실생활에서 자주 일어나는 장면을 골라요/);
-  assert.match(g, /아이들이 실제로 쓰는 말로 써요/);
-  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
-  assert.match(check, /7\. 뜻 낱말이 실제로 어울리는 짝\(대상·도구\)과 쓰였고, 실생활에서 자주 일어나는 장면이에요/);
-});
-
-// 25판 (2026-12-04): 사용자 판정 메모(23판 3/13)로 더 고친 이야기 규칙 — 규칙 글에는 여전히 시험 단어가 없어요 (24판 시험이 같이 봐요)
-test('story server v25: one storyline, no sentence squeezed in for a word, facts kept, real-life causes, natural Korean', async () => {
-  const w = await load();
-  const g = w._.grouper(4, true);
-  assert.match(g, /단어 하나를 쓰려고 이야기와 상관없는 장면이나 문장을 갑자기 끼우지 않아요/);
-  assert.match(g, /그 단어를 다른 묶음\(또는 leftover\)으로 보내요/);
-  assert.match(g, /앞에서 정한 사실\(누가·왜·무엇을\)을 뒤에서 바꾸지 않아요/);
-  assert.match(g, /아이에게 실제로 일어날 법한 일과 까닭만/);
-  assert.match(g, /주어와 서술어가 맞는 자연스러운 한국어/);
-  assert.match(g, /나오는 사람은 주인공과 꼭 필요한 한 사람까지만/);
-  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
-  assert.match(check, /5\. 모든 문장이 한 줄거리 안에 있어요/);
-  assert.match(check, /앞에서 정한 사실과 어긋나는 문장이 없어요/);
+  assert.match(check, /3\. 단어 문장마다 "왜\?"의 답이 바로 앞 문장에 있고, 두 문장만 읽어도 뜻을 짐작할 수 있어요/);
+  assert.match(check, /6\. 사람이 한 말은 작은따옴표로 묶었고 말한 사람이 있어요\. 한 문장에 한 가지 일, 35자 안이에요\.\n답:$/);
+  assert.ok(!/\n7\. /.test(check) && check.length < 700, '점검표는 6개까지 짧게');
 });
 
 // 24판 (2026-11-28): 사용자 판정 메모(11-27)로 고친 이야기 규칙 — 규칙 글에도 시험 단어를 쓰지 않아요
 test('story server v24: story rules — linking words only for real causes, one named person, fitting words, no needless lines', async () => {
   const w = await load();
   const g = w._.grouper(4, true);
-  assert.match(g, /까닭이 아닌 곳에 '그래서'나 '그 바람에'를 붙이면 어색해요/);
-  assert.match(g, /모든 문장을 잇는 말로 시작하지 않아요/);
+  assert.match(g, /잇는 말\(그래서·그런데·그러자·하지만·그 바람에\)은 정말 까닭이거나 뜻밖의 일일 때만 써요/);
   assert.match(g, /이름이 있는 사람은 주인공 한 명뿐/);
-  assert.match(g, /뜻 낱말은 그 상황에 꼭 맞게/);
+  assert.match(g, /뜻 낱말은 상황에 꼭 맞게/);
   assert.match(g, /줄거리에 필요한 문장만/);
   assert.match(g, /갑자기 풀리지 않아요/);
   const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
-  assert.match(check, /6\. 이름이 있는 사람은 주인공 한 명/);
+  assert.match(check, /4\. [^\n]*이름이 있는 사람은 주인공 한 명/);
   const { TEST_SETS } = require('../../tools/finetune/v3/check.cjs');
   const rules = g.slice(g.indexOf('story 쓰는 법'), g.indexOf('- 좋은 이야기'));
   for (const [en, ko] of TEST_SETS.flat()) {
