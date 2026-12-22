@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking medium, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 36 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 37 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -567,6 +567,17 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.equal(calls.length, 1);
   assert.equal(calls[0].input.stream, undefined);
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
+});
+
+// 37판 (2026-12-22): 사용자 판정 36판(생각 low) 6/7, 메모 — '게임을 발명했어요'가 정확한 쓰임인지 모르겠어요 (보기 말: 처방하다)
+test('story server v37: each meaning word gets a partner as common as in dictionary examples; otherwise the scene changes, not the word', async () => {
+  const w = await load();
+  const g = w._.grouper(4, true);
+  const rules = g.slice(g.indexOf('story 쓰는 법'), g.indexOf('- 좋은 이야기'));
+  assert.match(rules, /뜻 낱말마다 짝지은 말이 국어사전 예문에 나올 만큼 흔한 짝인지 따져 봐요/);
+  assert.match(rules, /흔한 짝이 아니면 뜻 낱말은 그대로 두고, 그 낱말이 실제로 쓰이는 대상이 나오게 장면을 바꿔요/);
+  const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
+  assert.match(check, /5\. 뜻 낱말이 상황과 한국어 짝에 맞고\(사전 예문처럼 흔한 짝\)/);
 });
 
 // 36판 (2026-12-22): 사용자 판정 35판 6/7, 메모 — 일기에 ''친구가 잘못했어' 하고 자기 의견을 썼어요'가 어색해요 (보기 말: 제안하다·일기)
