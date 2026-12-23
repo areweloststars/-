@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking low since 38판, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 40 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 41 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -547,7 +547,8 @@ test('story server v22: /group story adds a checklist before the answer (only wi
   const { env, calls } = fakeEnv({ choices: [{ message: { content: '{"groups":[],"leftover":[]}' } }] });
   const url = 'https://s.example/group';
   await w.fetch(req({ words: DECK, effort: 'medium', size: 4, story: true }, { url }), env);
-  assert.match(usr(calls[0]), /답하기 전에 묶음마다 점검해요[\s\S]*story 문장 수 = 단어 수 \+ 2~5[\s\S]*"~어요"로 끝나요[\s\S]*\n답:$/);
+  // 41판: 문장 수 점검은 지웠어요 (사용자 지시). 첫·끝 문장 점검은 그대로예요
+  assert.match(usr(calls[0]), /답하기 전에 묶음마다 점검해요[\s\S]*첫 문장과 끝 문장에는 묶음의 단어가 없어요[\s\S]*"~어요"로 끝나요[\s\S]*\n답:$/);
   await w.fetch(req({ words: DECK, effort: 'medium', size: 4 }, { url }), env);
   assert.ok(!usr(calls[1]).includes('답하기 전에 묶음마다 점검해요'));
   const { TEST_SETS } = require('../../tools/finetune/v3/check.cjs');
@@ -567,6 +568,21 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.equal(calls.length, 1);
   assert.equal(calls[0].input.stream, undefined);
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
+});
+
+// 41판 (2026-12-24): 사용자 지시 — 앞 문장 까닭 규칙만 남기고 문장 수·길이, 날짜 꾸미기 금지, 대사, 군더더기 조건을 지워요
+test('story server v41: only the why-rule stays; sentence count/length, date, dialogue and filler conditions are gone', async () => {
+  const w = await load();
+  const g = w._.grouper(4, true), ask = w._.groupAsk(DECK.slice(0, 8), null, null, 4, false, true);
+  const check = ask.split('답하기 전에')[1];
+  for (const re of [/6~10문장/, /단어 수 \+ 2/, /35자/, /한 문장에 한 가지 일/, /날짜·날·요일·시간/, /작은따옴표/, /'라고'로 받아요/, /앞 말에 맞게 대답/, /줄거리에 필요한 문장만/, /필요 없는 문장/, /단어를 쓰려고 끼운 문장/]) {
+    assert.doesNotMatch(g, re, String(re));
+    assert.doesNotMatch(ask, re, String(re));
+  }
+  assert.match(g, /단어 문장마다 "왜\?"의 답이 바로 앞 문장에 있어야 하고, 없으면 그 사이에 까닭 문장을 넣어요/);
+  assert.match(check, /3\. 단어 문장마다 "왜\?"의 답이 바로 앞 문장에 있고/);
+  assert.match(check, /1\. 첫 문장과 끝 문장에는 묶음의 단어가 없어요\./);
+  assert.ok(/\n5\. /.test(check) && !/\n6\. /.test(check), '점검표 5개');
 });
 
 // 40판 (2026-12-23): 사용자가 정함 — 한 번만 물어 답까지 (다시 묻지 않기, 토큰을 더 써서라도)
@@ -620,10 +636,9 @@ test('story server v36: words for stating views go where people really exchange 
   const w = await load();
   const g = w._.grouper(4, true);
   const rules = g.slice(g.indexOf('story 쓰는 법'), g.indexOf('- 좋은 이야기'));
-  assert.match(rules, /글로 적은 말은 '하고'가 아니라 '라고'로 받아요/);
   assert.match(rules, /생각을 밝히는 뜻 낱말은 여럿이 무엇을 정하거나 물을 때처럼 정말로 생각을 주고받는 자리에 써요/);
   assert.match(rules, /혼자 쓰는 일기나 혼잣말에는 쓰지 않아요/);
-  assert.ok(rules.indexOf('생각을 밝히는 뜻 낱말') > rules.indexOf('사람이 한 말은 작은따옴표로'), '대사 규칙 바로 뒤에');
+  // 41판: 대사 규칙('라고' 포함)은 사용자 지시로 지웠어요. 생각을 밝히는 뜻 낱말 규칙(낱말 쓰임)은 그대로예요
 });
 
 // 35판 (2026-12-21): 34판이 두 번 다 0편(생각만 하다 끊김)이라 사용자가 '규칙 줄인 35판'을 골랐어요.
@@ -633,24 +648,22 @@ test('story server v35: short rules keep every rule the user set by memo, and st
   const g = w._.grouper(4, true);
   const rules = g.slice(g.indexOf('story 쓰는 법'), g.indexOf('- 좋은 이야기'));
   for (const re of [
-    /- 6~10문장이에요\. 첫 문장은 짧고 단순하게/, /첫 문장과 끝 문장에는 단어를 쓰지 않아요/, // 32·33판, 25판
+    /- 첫 문장은 누가 어디서 무엇을 하다가 무슨 일이 생겼는지/, /첫 문장과 끝 문장에는 단어를 쓰지 않아요/, // 25판 (문장 수는 41판에서 지움)
     /단어 문장마다 "왜\?"의 답이 바로 앞 문장에 있어야 하고, 없으면 그 사이에 까닭 문장을 넣어요/, // 33·34판
     /앞 문장과 그 문장만 읽어도 뜻 낱말의 뜻을 짐작할 수 있게 말이나 행동으로 보여 줘요/, // 33판
     /낫거나 풀리는 결과 앞에는 그렇게 되게 한 일/, /대답·반응 앞에는 그것을 부른 말/, /새 물건과 꾸미는 뜻 낱말\(깨끗한·따뜻한\) 앞에는 그렇게 된 까닭/, // 27·30·32판
     /약속·계획처럼 정하는 일 앞에는 정하게 된 문제, 성격 뜻 낱말 앞에는 그 성격이 드러날 일/, /곳·때가 바뀌면 바뀐 것을 먼저 써요/, // 34·30판
     /성격 뜻 낱말은 그 성격이 정말 그 행동을 하게 만들 때만/, /짐작은 '~ㄹ 거라고'로 쓰고 뒤에서 맞았는지/, /까닭을 '어떤 이유로'처럼 흐릿하게 넘기지 않아요/, // 33·32판
-    /단어를 쓰려고 끼운 문장, 아무 일로도 이어지지 않는 모습, 앞에서 정한 사실과 어긋나는 문장은 쓰지 않아요/, // 25·33판
+    /앞에서 정한 사실과 어긋나는 문장은 쓰지 않아요/, // 25판 (군더더기 금지는 41판에서 지움)
     /아이에게 실제로 자주 일어나는 일만/, /집·학교에서 만들 수 있는 작은 것/, /가게에서 이미 파는 물건을 처음 만든 것처럼 쓰지 않아요/, // 25·26·31판
     /받은 뜻 낱말 그대로 넣어요/, /끝\(어미\)만 바꿔요/, /조사나 '못'을 끼우거나, '-어지다'를 붙이거나, '~의'를 빼거나\('최초의 비행기'\), 품사를 바꾸지 않아요/, // 29판
-    /한국어에서 실제로 쓰는 짝과 써요/, /뜻 낱말로 날짜·날·요일·시간을 꾸미지 않아요 \(성질을 나타내는 말도, 때를 가리키는 말도\)\. 사람이 한 말 안에서도 같아요/, // 26·27·30·34판
-    /사람이 한 말은 작은따옴표로 묶고 말한 사람을 써요/, /바로 앞 말에 맞게 대답해요/ // 28·33·34판
+    /한국어에서 실제로 쓰는 짝과 써요/ // 26·27판 (날짜 꾸미기 금지·대사 규칙은 41판에서 지움)
   ]) assert.match(rules, re);
-  assert.match(g, /한 문장에 한 가지 일, 35자 안이에요/); // 28판
   assert.ok(rules.length < 2200, '규칙 글이 다시 길어졌어요 (' + rules.length + '자): 생각이 1만 2천 토큰을 넘으면 답이 안 나와요 (34판)');
   const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
   assert.match(check, /3\. 단어 문장마다 "왜\?"의 답이 바로 앞 문장에 있고, 두 문장만 읽어도 뜻을 짐작할 수 있어요/);
-  assert.match(check, /6\. 사람이 한 말은 작은따옴표로 묶었고 말한 사람이 있어요\. 한 문장에 한 가지 일, 35자 안이에요\.\n답:$/);
-  assert.ok(!/\n7\. /.test(check) && check.length < 700, '점검표는 6개까지 짧게');
+  assert.match(check, /5\. 뜻 낱말이 상황과 한국어 짝에 맞고\(사전 예문처럼 흔한 짝, 더 흔한 말로 바꿔 읽어도 낫지 않아요\), 아이에게 자주 일어나는 일이에요\.\n답:$/);
+  assert.ok(!/\n6\. /.test(check) && check.length < 700, '점검표는 5개까지 짧게 (41판)');
 });
 
 // 24판 (2026-11-28): 사용자 판정 메모(11-27)로 고친 이야기 규칙 — 규칙 글에도 시험 단어를 쓰지 않아요
@@ -660,7 +673,7 @@ test('story server v24: story rules — linking words only for real causes, one 
   assert.match(g, /잇는 말\(그래서·그런데·그러자·하지만·그 바람에\)은 정말 까닭이거나 뜻밖의 일일 때만 써요/);
   assert.match(g, /이름이 있는 사람은 주인공 한 명뿐/);
   assert.match(g, /뜻 낱말은 상황에 꼭 맞게/);
-  assert.match(g, /줄거리에 필요한 문장만/);
+  // '줄거리에 필요한 문장만'(군더더기 금지)은 41판에서 사용자 지시로 지웠어요
   assert.match(g, /갑자기 풀리지 않아요/);
   const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
   assert.match(check, /4\. [^\n]*이름이 있는 사람은 주인공 한 명/);
