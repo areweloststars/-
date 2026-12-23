@@ -71,7 +71,7 @@ const ORIGINS = ['https://areweloststars.github.io'];
 const MAX_BODY = { '/story': 65536, '/fix': 16384, '/group': 65536 }; // 생각 메모(notes)·묶음 초안(draft)·장면(scene)이 있을 때만 크게
 const WORDS_ONLY = { '/story': 2048, '/group': 6144 }; // 그것들이 없으면 단어 글자뿐이라 작아요 (/group은 단어 40개까지)
 const MAX_OUT = 4000;
-const VERSION = 37;
+const VERSION = 38;
 
 // ---- 규칙 글 ----
 // 앱 점검기(check.cjs, 게임의 aiLineWhy·aiMark)와 같은 규칙을 사람 말로 적었어요.
@@ -250,6 +250,9 @@ const SIZES = [4, 6];
 // 스토리가 말이 되는지, 단어가 자연스럽게 어울리는 맥락인지, 단어가 쓰인 문장 사이에 개연성이 있는지 검토할 수 없다" → 고르는 화면에 이야기 전체를 보여 줘요
 // 21판 (2026-11-19): 20판 후보 14편이 거의 다 "민지는 ~했어요"를 늘어놓기만 했어요 (앞 일 때문에 다음 일이 생기지 않음).
 // → 묶음마다 problem(바람·생긴 문제)을 먼저 쓰고, 문장마다 앞 문장이 까닭이 되게, 다른 사람이 움직여 다음 일이 생기게. 좋은 예·나쁜 예는 시험 단어가 아닌 낱말로.
+// 38판 (2026-12-23): 34·36·37판이 한 번에 31단어 7편을 쓰다 5분 벽에 자주 걸렸어요 (생각 보통·low 모두). 사용자가 정함:
+// 나눠 쓰기(8단어쯤씩, 한 번에 2편쯤) · 생각 low · 요청 글에 '생각은 짧게'. → /group 단어가 12개 이하면 Qwen 글자 한도 8,000,
+// Qwen 기본 생각은 low, story 점검표 앞에 '생각은 짧게' 한 줄. 나누기는 앱(svCollect)과 시험 도구(eval-group --chunk)가 해요.
 // 37판 (2026-12-22): 사용자 판정 36판(생각 low) 6/7. 메모: '게임을 발명했어요'가 정확한 쓰임인지 모르겠어요. 자연스러운 어휘가 더 확실하게 나오게 다듬어 주세요.
 // 생각은 low가 좋다고 했어요. → 뜻 낱말마다 사전 예문처럼 흔한 짝인지 따져 보고, 아니면 낱말은 그대로 두고 장면을 바꿔요. 점검표 5번. 보기 말은 시험 단어가 아닌 낱말 (처방하다)
 // 36판 (2026-12-22): 사용자 판정 35판 6/7 (지금까지 가장 좋아요). 별로 1편 메모: 일기에 ''친구가 잘못했어' 하고 자기 의견을 썼어요'가 어색해요.
@@ -327,6 +330,7 @@ story 쓰는 법 (묶음마다 이야기 한 편, 읽는 사람이 이 이야기
 // 22판 (2026-11-23): Nemotron이 2026-11-20에 내려가서 gpt-oss-120b로 재 보니 꼴을 덜 지켰어요 (후보 16개 가운데 게임에 보일 것 4개:
 // 첫·끝 문장 없이 단어 수만큼만 쓰기, 받은 뜻 대신 비슷한 말, '~다'로 끝내기, '그는'). 요청 끝에 점검표를 붙여요 (모든 모델에 같은 글)
 const STORY_CHECK = `
+생각은 짧게 해요: 묶음을 한 번 정하고, 이야기마다 한 번 써 본 뒤 아래 점검표로 한 번만 고치고 바로 답해요. 같은 이야기를 여러 번 고쳐 쓰지 않아요.
 답하기 전에 묶음마다 점검해요 (하나라도 아니면 고쳐서 답해요):
 1. story 문장 수 = 단어 수 + 2~5예요. 첫 문장과 끝 문장에는 묶음의 단어가 없어요.
 2. 단어 문장에 받은 뜻 낱말이 그대로 있어요 (끝만 바꿨어요). 모든 문장이 "~어요"로 끝나요. 주인공은 늘 이름으로 불러요 ("그는"·"그녀는"을 쓰지 않아요).
@@ -650,10 +654,13 @@ function broken(t) {
 // 생각 깊이: 생각하는 모델은 생각에 글자 한도를 다 쓰면 답이 잘리거나 비어요 (2026-10-31 재 봄:
 // gpt-oss medium은 생각 글이 새고 3/10, qwen3.8은 기본 xhigh라 빈 답). 모델마다 문서에 적힌 방법으로 정해요.
 const isOss = m => /gpt-oss/i.test(m);
-const defaultEffort = m => (/qwen3/i.test(m) ? 'medium' : isOss(m) || /nemotron/i.test(m) ? 'low' : 'none');
+const defaultEffort = m => (/qwen3/i.test(m) ? 'low' : isOss(m) || /nemotron/i.test(m) ? 'low' : 'none');
 // 생각을 보통 이상으로 켜면 생각 글이 길어져요 → 답이 잘리지 않게 글자 한도를 넉넉히 (Nemotron 문서 보기도 16000)
 // Qwen 3.8은 생각 low여도 4천 토큰을 생각에 다 써서 답이 비어요 (2026-11-25, 4번 모두) → Qwen은 늘 1만 2천
 const maxOut = (effort, model) => (effort === 'medium' || effort === 'high' || /qwen3/i.test(model || '') ? 12000 : MAX_OUT);
+// 38판: 나눠 쓰기(단어 12개 이하 /group)는 한 번에 2편쯤이라 글자 한도를 8,000으로 (끝까지 가도 값이 2,400쯤)
+const SMALL_GROUP = 12, SMALL_OUT = 8000;
+const outFor = (path, q) => (path === '/group' && Array.isArray(q.words) && q.words.length <= SMALL_GROUP ? Math.min(maxOut(q.effort, q.model), SMALL_OUT) : maxOut(q.effort, q.model));
 function thinking(model, effort) {
   if (/qwen3/i.test(model)) return { reasoning_effort: effort === 'none' ? 'low' : effort === 'high' ? 'xhigh' : effort };
   // Nemotron 생각 끔: 9판부터 force_nonempty_content (문서: 답 글이 비지 않게). 8판에서 생각 메모로 다시 쓸 때 2번 다
@@ -671,13 +678,14 @@ const isLimit = msg => /limit|quota|neuron|429|capacity|4006/i.test(msg);
 const msgs = (system, user) => [{ role: 'system', content: system }, { role: 'user', content: user }];
 // 한 번 묻기. gpt-oss는 Responses 꼴(생각 깊이를 정할 수 있어요)을 먼저, 안 되면 채팅 꼴로.
 // JSON 칸을 정한 요청이 오류면 칸 없이 다시 물어요 (규칙 글에 JSON 꼴이 적혀 있어요). 하루 한도 오류면 더 묻지 않아요
-async function callAI(env, model, system, user, effort, schema) {
+async function callAI(env, model, system, user, effort, schema, cap = 0) {
+  const mo = cap ? Math.min(maxOut(effort, model), cap) : maxOut(effort, model);
   const tries = [];
   if (isOss(model)) {
-    tries.push(() => env.AI.run(model, { instructions: system, input: user, reasoning: { effort: effort === 'none' ? 'low' : effort }, max_output_tokens: maxOut(effort, model) }));
-    tries.push(() => env.AI.run(model, { messages: msgs(system, user), max_tokens: maxOut(effort, model), temperature: 0.7, ...(schema ? { response_format: formatOf(model, schema) } : {}) }));
+    tries.push(() => env.AI.run(model, { instructions: system, input: user, reasoning: { effort: effort === 'none' ? 'low' : effort }, max_output_tokens: mo }));
+    tries.push(() => env.AI.run(model, { messages: msgs(system, user), max_tokens: mo, temperature: 0.7, ...(schema ? { response_format: formatOf(model, schema) } : {}) }));
   } else {
-    const base = { messages: msgs(system, user), max_tokens: maxOut(effort, model), temperature: 0.7, ...thinking(model, effort) };
+    const base = { messages: msgs(system, user), max_tokens: mo, temperature: 0.7, ...thinking(model, effort) };
     if (schema) tries.push(() => env.AI.run(model, { ...base, response_format: formatOf(model, schema) }));
     tries.push(() => env.AI.run(model, base));
   }
@@ -745,7 +753,7 @@ async function fix(env, q) {
 // 서버는 받은 조각을 그대로 넘기기만 해요 → CPU를 거의 안 쓰고, AI를 기다리는 시간은 무료 요금제 CPU 한도(10ms)에 들지 않아요
 // 묶음 짜기 (11판): 한 번 묻고 JSON 글을 그대로 돌려줘요 (앱·재기 도구가 읽고 확인해요)
 async function group(env, q) {
-  const steps = [], { r, ms } = await callAI(env, q.model, grouper(q.size, q.story), groupAsk(q.words, q.draft, q.notes, q.size, q.pick, q.story), q.effort, null);
+  const steps = [], { r, ms } = await callAI(env, q.model, grouper(q.size, q.story), groupAsk(q.words, q.draft, q.notes, q.size, q.pick, q.story), q.effort, null, outFor('/group', q));
   const u = usageOf(r);
   steps.push({ step: q.draft ? 'review' : 'group', model: q.model, effort: q.effort, ms, in: u.in, out: u.out });
   return { model: q.model, effort: q.effort, text: unthink(textOf(r)).trim(), shape: shapeOf(r), steps };
@@ -755,7 +763,7 @@ function streamInput(path, q) {
     : path === '/group' ? [grouper(q.size, q.story), groupAsk(q.words, q.draft, q.notes, q.size, q.pick, q.story)]
     : [writerSystem(q.format, q.style), ask(q.words, null, q.notes, q.scene)];
   return {
-    messages: msgs(system, user), max_tokens: maxOut(q.effort, q.model), temperature: 0.7, ...thinking(q.model, q.effort),
+    messages: msgs(system, user), max_tokens: outFor(path, q), temperature: 0.7, ...thinking(q.model, q.effort),
     stream: true, ...(OPENAI_STYLE.test(q.model) ? { stream_options: { include_usage: true } } : {})
   };
 }

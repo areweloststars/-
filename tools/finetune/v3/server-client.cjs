@@ -34,7 +34,9 @@ function readSSE(raw) {
 // keepThinking (2026-11-11 사용자가 정함, '이어 생각하기'): 120초에서 끊기면 그때까지의 생각 글을 메모로 보내고 생각을 켠 채(같은 effort)
 // 다시 물어요 → 요청마다 2분씩 더 생각해요 (2번까지 = 6분까지). 그래도 끊기면 마지막에만 생각 끔으로 써요.
 // (생각 끔으로 바로 다시 쓴 이야기는 3편 가운데 1편만 좋았고, 생각을 마친 이야기는 4편 모두 좋았어요)
-function client({ api, token, W, rescue = true, keepThinking = 2, budget = Infinity }) {
+function client({ api, token, W, rescue = true, keepThinking = 2, budget = Infinity, outMax = 0 }) {
+  // outMax (2026-12-23, 38판 나눠 쓰기): 서버가 작은 묶기(12단어 이하)에 쓰는 글자 한도(8,000). 한도 어림에 써요
+  const CO = outMax || CONT_OUT, RO = outMax || RESCUE_OUT;
   let lastIn = 1345; // 끊겨서 usage가 없을 때 쓰는 어림 (쓰기 요청 입력 토큰)
   let spent = 0; // 이 실행에서 쓴 Neuron (모든 묻기)
   const over = (model, inTok, outTok) => spent + worst(model, inTok, outTok) > budget;
@@ -73,7 +75,7 @@ function client({ api, token, W, rescue = true, keepThinking = 2, budget = Infin
       for (let k = 1; k <= keepThinking; k++) {
         // 이어 생각을 끝까지 가고 그 뒤 다시 쓰기까지 해도 budget 안일 때만 해요. 아니면 바로 다시 쓰기로
         // (2026-12-18: 34판 시험에서 묶기와 이어 생각이 둘 다 1만 2천 토큰을 생각에만 쓰고, 다시 쓰기는 한도 때문에 못 해서 0편이었어요)
-        if (over(model, inOf(), CONT_OUT) || spent + worst(model, inOf(), CONT_OUT) + worst(model, inOf(), RESCUE_OUT) > budget) break;
+        if (over(model, inOf(), CO) || spent + worst(model, inOf(), CO) + worst(model, inOf(), RO) > budget) break;
         try {
           const x = await post(route, { ...body, notes });
           if (!useless(route, x.text)) return { ...x, rescued: true, continued: k, notes, steps: [...steps, ...x.steps.map(s => ({ ...s, step: 'continue' + k }))] };
@@ -87,7 +89,7 @@ function client({ api, token, W, rescue = true, keepThinking = 2, budget = Infin
       }
     }
     // 마지막: 생각 끔으로 메모대로 써요 (답이 꼭 오게)
-    if (over(model, inOf(), RESCUE_OUT)) throw stopBudget('메모로 다시 쓰기를 하지 않았어요', { steps, notes });
+    if (over(model, inOf(), RO)) throw stopBudget('메모로 다시 쓰기를 하지 않았어요', { steps, notes });
     try {
       const x = await post(route, { ...body, effort: 'none', notes });
       return { ...x, rescued: true, continued: 0, notes, steps: [...steps, ...x.steps.map(s => ({ ...s, step: 'rescue' }))] };
@@ -99,7 +101,8 @@ function client({ api, token, W, rescue = true, keepThinking = 2, budget = Infin
   async function ask(route, body) {
     // 2026-12-21: 묶기가 답 없이 끝나면 다시 쓰기가 있어야 답이 와요 → 둘 다 budget 안일 때만 시작해요 (아니면 Neuron만 쓰고 0편)
     const m0 = body.model || W.MODELS[0];
-    if (spent + worst(m0, lastIn, CONT_OUT) + (rescue && route !== '/fix' ? worst(m0, lastIn, RESCUE_OUT) : 0) > budget) throw stopBudget('묻지 않았어요');
+    // 나눠 쓰기(outMax)면 한 번이 작아서, 묶기 한 번만 들어가면 시작해요 (다시 쓰기는 그때 남은 양으로 따져요)
+    if (spent + worst(m0, lastIn, CO) + (rescue && route !== '/fix' && !outMax ? worst(m0, lastIn, RO) : 0) > budget) throw stopBudget('묻지 않았어요');
     let r;
     try { r = await post(route, body); } catch (e) {
       if (!(rescue && e.cut && route !== '/fix')) throw e;

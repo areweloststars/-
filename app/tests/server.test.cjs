@@ -125,7 +125,7 @@ test('story server: reads chat, responses and thinking answers; picks a listed m
   const j4 = await r4.json();
   assert.deepEqual(j4.shape, { keys: ['choices', 'usage'], finish: 'length', content: 'object', reasoning: 50, usage: { in: 2100, out: 4000 } });
   assert.doesNotMatch(JSON.stringify(j4), /lantern|등불/);
-  assert.equal(e4.calls[0].input.reasoning_effort, 'medium'); // 23판: Qwen 기본 생각은 보통
+  assert.equal(e4.calls[0].input.reasoning_effort, 'low'); // 38판: Qwen 기본 생각은 low (23판은 보통)
   const e5 = fakeEnv({ response: STORY, usage: { prompt_tokens: 2000, completion_tokens: 900 } });
   const j5 = await (await w.fetch(req({ words: WORDS, model: '@cf/openai/gpt-oss-120b' }), e5.env)).json();
   assert.deepEqual([j5.tries, j5.usage], [1, { in: 2000, out: 900 }]);
@@ -283,18 +283,18 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
   assert.equal(fs.readFileSync(file, 'utf8'), playground(), 'PLAYGROUND.md가 규칙 글과 달라요. node server/story-worker/playground.mjs 로 다시 만들어요');
 });
 
-test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking medium, always room to think', async () => {
+test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking low since 38판, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 37 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 38 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
-  assert.equal(j.effort, 'medium');
-  assert.equal(calls[0].input.reasoning_effort, 'medium');
+  assert.equal(j.effort, 'low'); // 38판: 사용자가 생각 low로 정했어요 (2026-12-22)
+  assert.equal(calls[0].input.reasoning_effort, 'low');
   assert.equal(calls[0].input.max_tokens, 12000);
   // Qwen은 생각 low여도 글자 한도를 넉넉히 (4천이면 생각에 다 써서 빈 답)
-  await w.fetch(req({ words: WORDS, effort: 'low' }), env);
-  assert.equal(calls[1].input.reasoning_effort, 'low');
+  await w.fetch(req({ words: WORDS, effort: 'medium' }), env);
+  assert.equal(calls[1].input.reasoning_effort, 'medium');
   assert.equal(calls[1].input.max_tokens, 12000);
   // 다른 모델은 그대로: Nemotron 기본 low면 4천, medium이면 1만 2천
   await w.fetch(req({ words: WORDS, model: '@cf/nvidia/nemotron-3-120b-a12b' }), env);
@@ -567,6 +567,22 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.equal(calls.length, 1);
   assert.equal(calls[0].input.stream, undefined);
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
+});
+
+// 38판 (2026-12-23): 사용자가 정함 — 나눠 쓰기(8단어쯤씩)·생각 low·요청 글에 '생각은 짧게'. 작은 묶기(12단어 이하)는 글자 한도 8,000
+test('story server v38: think briefly before the checklist; small /group asks get 8,000 tokens; qwen thinks low by default', async () => {
+  const w = await load();
+  const ask = w._.groupAsk(DECK.slice(0, 8), null, null, 4, false, true);
+  assert.match(ask, /\n생각은 짧게 해요: 묶음을 한 번 정하고, 이야기마다 한 번 써 본 뒤 아래 점검표로 한 번만 고치고 바로 답해요\. 같은 이야기를 여러 번 고쳐 쓰지 않아요\.\n답하기 전에 묶음마다 점검해요/);
+  assert.ok(!w._.groupAsk(DECK, null, null, 4, false, false).includes('생각은 짧게'), 'story가 아닌 묶기에는 없어요');
+  const si = (words, path = '/group') => w._.streamInput(path, { words, model: '@cf/qwen/qwen3.8-27b', effort: 'low', size: 4, story: true });
+  assert.equal(si(DECK.slice(0, 8)).max_tokens, 8000);
+  assert.equal(si(DECK.slice(0, 12)).max_tokens, 8000);
+  assert.equal(si(DECK.slice(0, 13)).max_tokens, 12000);
+  const { env, calls } = fakeEnv({ choices: [{ message: { content: '{"groups":[],"leftover":[]}' } }] });
+  await w.fetch(req({ words: DECK.slice(0, 8), size: 4, story: true }, { url: 'https://s.example/group' }), env);
+  assert.equal(calls[0].input.max_tokens, 8000);
+  assert.equal(calls[0].input.reasoning_effort, 'low');
 });
 
 // 37판 (2026-12-22): 사용자 판정 36판(생각 low) 6/7, 메모 — '게임을 발명했어요'가 정확한 쓰임인지 모르겠어요 (보기 말: 처방하다)
