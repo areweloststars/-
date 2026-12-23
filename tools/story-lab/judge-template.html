@@ -1,6 +1,11 @@
 <!-- 이야기 후보 판정 페이지 틀 (tools/story-lab/judge-page.cjs가 __SUB__·__HOW__·__DATA__·__KEY__를 채워요). Artifact로 올리면 문서 뼈대는 플랫폼이 붙여요 -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>이야기 후보 판정</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="영어 단어 공부 게임에 넣을 짧은 한국어 이야기 후보를 판정하는 페이지예요. 카드마다 뜻 낱말이 표시된 이야기가 있고, 좋아·별로를 누르고 한 줄 메모를 남기면 저장돼요. 아래 막대에 판정 수가 보이는 단순한 카드 목록이에요.">
 <style>
 :root{--bg:#f3f1fb;--ink:#24264a;--muted:#5f6286;--card:#ffffff;--line:rgba(40,44,90,.2);--mark:#fff1b8;--good:#17803f;--good-bg:rgba(124,242,156,.2);--good-line:#3dbb6c;--bad:#b3352f;--bad-bg:rgba(255,120,110,.14);--bad-line:#dd6a62;--chip:#e7e4f6;--accent:#4b4bc8;--warn-bg:#fff4d6;--warn-ink:#6b4c00;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15162a;--ink:#ecebff;--muted:#a6a9cf;--card:#20223f;--line:rgba(200,200,255,.18);--mark:#5c4c10;--good:#7ee2a2;--good-bg:rgba(124,242,156,.12);--good-line:#4fcf80;--bad:#ff9a93;--bad-bg:rgba(255,120,110,.12);--bad-line:#e0726b;--chip:#2c2e52;--accent:#a9a9ff;--warn-bg:#3a3014;--warn-ink:#f3dc9a;color-scheme:dark}}
@@ -47,6 +52,8 @@ h1{font-size:1.45rem;margin:4px 0 2px;letter-spacing:-.01em}
 .out{display:none;width:100%;margin-top:8px;font:inherit;font-size:.9rem;padding:8px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink)}
 .out.on{display:block}
 </style>
+</head>
+<body>
 <div class="wrap">
   <h1>이야기 후보 판정</h1>
   <p class="sub">__SUB__</p>
@@ -214,3 +221,5 @@ try { const bar = document.querySelector('.bar'), wrap = document.querySelector(
   }, e => { showWarn('저장한 판정을 불러오지 못했어요. 누른 판정은 이 기기에 남아 있어요. 아래 \'판정 글 복사\'로도 보낼 수 있어요.'); });
 })();
 </script>
+</body>
+</html>

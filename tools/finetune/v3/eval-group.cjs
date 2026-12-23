@@ -152,7 +152,11 @@ async function main() {
           if (part.length < 6) { merged.leftover.push(...part.map(w => w[0])); say(`(조각 ${i + 1}: 단어 ${part.length}개라 묻지 않고 남은 단어로)`); continue; }
           const t0 = Date.now();
           try {
-            const x = await ask('/group', { words: part, model: MODEL, effort: EFFORT, ...STREAM, ...(SIZE !== 6 ? { size: SIZE } : {}), ...(STORYG ? { story: true } : {}) }, `묶기 ${i + 1}/${parts.length}`);
+            // 서버 오류(시험 서버를 막 올린 뒤의 404 등)면 20초 뒤 한 번 더 물어요 (2026-12-23 v38-1 첫 조각이 404로 빠졌어요)
+            const body = { words: part, model: MODEL, effort: EFFORT, ...STREAM, ...(SIZE !== 6 ? { size: SIZE } : {}), ...(STORYG ? { story: true } : {}) };
+            let x;
+            try { x = await ask('/group', body, `묶기 ${i + 1}/${parts.length}`); }
+            catch (e) { if (e.stop || !/서버 (404|5\d\d)/.test(String(e.message))) throw e; say(`(조각 ${i + 1}/${parts.length}: ${String(e.message).slice(0, 60)} → 20초 뒤 한 번 더)`); await new Promise(r => setTimeout(r, 20000)); x = await ask('/group', body, `묶기 ${i + 1}/${parts.length}`); }
             const j = W.parseJSON(x.text) || {};
             merged.groups.push(...(Array.isArray(j.groups) ? j.groups : [])); merged.leftover.push(...(Array.isArray(j.leftover) ? j.leftover : []));
             raws.push(x.text); thinks.push(x.rescued ? x.notes : x.reasoning); rescued = rescued || !!x.rescued;

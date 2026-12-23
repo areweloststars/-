@@ -11,7 +11,9 @@ if (!file) { console.error('쓰기: node tools/story-lab/judge-check.cjs <파일
   const errors = [];
   pg.on('pageerror', e => errors.push(e.message));
   pg.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-  await pg.setContent('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>' + fs.readFileSync(file, 'utf8') + '</body></html>');
+  const html = fs.readFileSync(file, 'utf8');
+  // 2026-12-23: 페이지가 이제 온전한 문서예요 (claude-artifacts 서버는 <!DOCTYPE html>로 시작해야 받아요). 옛 조각 꼴이면 감싸요
+  await pg.setContent(/^<!DOCTYPE html>/i.test(html) ? html : '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>' + html + '</body></html>');
   await pg.waitForTimeout(600);
   const r = await pg.evaluate(() => ({
     cards: document.querySelectorAll('.svcand').length,
