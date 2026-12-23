@@ -28,7 +28,9 @@ const FIX = Number(arg('fix', 0)) || 0;
 // --pool=a,b,c (서버 19판 pick): 묶지 않고, grp-<이름>.json들의 묶음을 후보로 모아 AI가 가장 나은 것만 고르게 해요
 // --story (서버 20판): 묶음마다 이야기 한 편(title·story)을 함께 받아요 (size 4에서만). 사용자가 이야기 전체를 읽고 고르게
 const STORYG = !!arg('story');
-// --chunk=8 (2026-12-23 사용자가 정함, 서버 38판 나눠 쓰기): 단어를 8개쯤씩 나눠 /group을 차례로 묻고 결과를 합쳐요 (앱 svCollect와 같은 나누기)
+// --chunk=8 (서버 38판, 2026-12-23 사용자가 정함 '나눠 쓰기'): 단어장을 8개쯤씩 나눠 /group을 따로 물어요 (한 번에 이야기 1~2편).
+// 31단어를 한 번에 7편 쓰면 5분 벽 근처라 0편이 났어요 (37판). 앱(svCollect)도 같은 나누기예요: n = round(개수/8)조각이라 조각은 6단어 이상.
+// 한 조각이 실패해도 다른 조각은 받아요 (하루 한도면 멈춰요)
 const CHUNK = Number(arg('chunk', 0)) || 0;
 const chunksOf = (list, size) => { const n = Math.max(1, Math.round(list.length / size)), out = []; for (let i = 0; i < n; i++) out.push(list.slice(Math.round(i * list.length / n), Math.round((i + 1) * list.length / n))); return out; };
 const POOL = String(arg('pool', '')).split(',').filter(Boolean);
@@ -94,7 +96,7 @@ async function main() {
     r.groups.forEach((g, i) => { say(`[묶음 ${i + 1}] ${g.scene} (${g.words.length}개)`); g.words.forEach(x => say(`  - ${x.word} (${byEn.get(x.word.toLowerCase())[1]}): ${x.event}`)); });
     if (r.leftover && r.leftover.length) say(`[남은 단어] ${r.leftover.map(en => `${en} (${byEn.get(en.toLowerCase())[1]})`).join(', ')}`);
   };
-  say(`# 묶음 짜기 재기 · ${NAME} · 시험 묶음 ${SETS.join(',')} → 단어 ${WORDS.length}개 · ${MODEL.split('/').pop()} 생각 ${EFFORT}${SIZE !== 6 ? ` · ${SIZE}개씩` : ''}${FROM ? ` · ${FROM}의 묶음 ${PICK.join(',')}로 이야기만` : ''}${REVIEW ? ' · 다시 따지기' : ''} · 이야기 ${STORIES}편 (${STYLE}) · ${new Date().toISOString().slice(0, 16)}`);
+  say(`# 묶음 짜기 재기 · ${NAME} · 시험 묶음 ${SETS.join(',')} → 단어 ${WORDS.length}개 · ${MODEL.split('/').pop()} 생각 ${EFFORT}${SIZE !== 6 ? ` · ${SIZE}개씩` : ''}${FROM ? ` · ${FROM}의 묶음 ${PICK.join(',')}로 이야기만` : ''}${REVIEW ? ' · 다시 따지기' : ''}${CHUNK ? ` · ${CHUNK}단어씩 나눠 쓰기` : ''} · 이야기 ${STORIES}편 (${STYLE}) · ${new Date().toISOString().slice(0, 16)}`);
   try {
     const ask = async (route, body, label) => {
       try {
@@ -140,27 +142,35 @@ async function main() {
       res.from = { name: FROM, pick: PICK };
       showGroups(`${FROM}의 묶음 ${PICK.join(',')} (AI가 더한 단어는 뺌)`, r);
     } else {
-      // 나눠 쓰기(--chunk)면 단어 몇 개씩 따로 묻고 합쳐요. 한 묶음이 멈추거나(하루 한도) 틀리면 받은 것까지만 써요
-      const parts = CHUNK ? chunksOf(WORDS, CHUNK) : [WORDS], all = { groups: [], leftover: [] }, texts = [];
-      let rescued = false, thinking = '';
-      if (parts.length > 1) say(`\n나눠 쓰기: 단어 ${parts.map(x => x.length).join('·')}개씩 ${parts.length}번`);
-      for (const [ci, part] of parts.entries()) {
-        let g1;
-        try { g1 = await ask('/group', { words: part, model: MODEL, effort: EFFORT, ...STREAM, ...(SIZE !== 6 ? { size: SIZE } : {}), ...(STORYG ? { story: true } : {}) }, parts.length > 1 ? `묶기 ${ci + 1}/${parts.length}` : '묶기'); }
-        catch (e) {
-          if (parts.length === 1) throw e;
-          say(`\n(묶기 ${ci + 1}/${parts.length}: ${e.stop ? '멈춤' : '오류'} — ${String(e.message || e).slice(0, 200)})`);
-          res.err = String(e.message || e);
-          if (e.stop) break; else continue;
+      let g1;
+      if (CHUNK && WORDS.length > CHUNK) {
+        // 나눠 쓰기: 조각마다 묻고 답의 groups·leftover를 하나로 합쳐요
+        const merged = { groups: [], leftover: [] }, raws = [], thinks = [];
+        let rescued = false, failed = 0;
+        const parts = chunksOf(WORDS, CHUNK);
+        for (const [i, part] of parts.entries()) {
+          if (part.length < 6) { merged.leftover.push(...part.map(w => w[0])); say(`(조각 ${i + 1}: 단어 ${part.length}개라 묻지 않고 남은 단어로)`); continue; }
+          const t0 = Date.now();
+          try {
+            const x = await ask('/group', { words: part, model: MODEL, effort: EFFORT, ...STREAM, ...(SIZE !== 6 ? { size: SIZE } : {}), ...(STORYG ? { story: true } : {}) }, `묶기 ${i + 1}/${parts.length}`);
+            const j = W.parseJSON(x.text) || {};
+            merged.groups.push(...(Array.isArray(j.groups) ? j.groups : [])); merged.leftover.push(...(Array.isArray(j.leftover) ? j.leftover : []));
+            raws.push(x.text); thinks.push(x.rescued ? x.notes : x.reasoning); rescued = rescued || !!x.rescued;
+            say(`(조각 ${i + 1}/${parts.length}: 단어 ${part.length}개 → 묶음 ${(j.groups || []).length}개, ${Math.round((Date.now() - t0) / 1000)}초${x.rescued ? ', 메모로 다시 씀' : ''})`);
+          } catch (e) {
+            // 하루 한도면 멈춰요. 그때까지 받은 조각은 그대로 써요
+            if (e.stop) { if (!merged.groups.length) throw e; merged.leftover.push(...parts.slice(i).flat().map(w => w[0])); say(`(조각 ${i + 1}/${parts.length}: 멈춤 — ${String(e.message || e).slice(0, 160)}. 받은 조각까지만 써요)`); break; }
+            failed++; merged.leftover.push(...part.map(w => w[0]));
+            say(`(조각 ${i + 1}/${parts.length}: 받지 못함 — ${String(e.message || e).slice(0, 160)})`);
+          }
         }
-        const j = W.parseJSON(g1.text) || {};
-        texts.push(g1.text); rescued = rescued || !!g1.rescued; thinking += (g1.rescued ? g1.notes : g1.reasoning) || '';
-        all.groups.push(...(Array.isArray(j.groups) ? j.groups : [])); all.leftover.push(...(Array.isArray(j.leftover) ? j.leftover : []));
-      }
-      if (STORYG) { res.storyGroups = all.groups.map(g => ({ scene: g.scene, problem: g.problem, title: g.title, story: g.story, words: (g.words || []).map(x => x.word || x) })); for (const [i, g] of res.storyGroups.entries()) { say(`\n[이야기 후보 ${i + 1}] ${g.title} (${g.words.join(', ')})`); if (g.problem) say('  (문제) ' + g.problem); (g.story || []).forEach(l => say('  ' + l)); } }
-      r = readGroups(all);
-      res.passes.push({ step: 'group', rescued, ...r, chunks: parts.length, thinking, raw: texts.join('\n\n') });
-      showGroups(`묶기${parts.length > 1 ? ` (나눠 쓰기 ${parts.length}번)` : ''}${rescued ? ' (생각이 끊겨 메모로 다시 쓴 것 있음)' : ''}`, r);
+        if (failed === parts.length) throw Object.assign(new Error('조각을 하나도 받지 못했어요'), { label: '묶기' });
+        g1 = { text: JSON.stringify(merged), rescued, notes: thinks.join('\n\n---\n\n'), reasoning: thinks.join('\n\n---\n\n'), raws };
+      } else g1 = await ask('/group', { words: WORDS, model: MODEL, effort: EFFORT, ...STREAM, ...(SIZE !== 6 ? { size: SIZE } : {}), ...(STORYG ? { story: true } : {}) }, '묶기');
+      if (STORYG) { res.storyGroups = ((W.parseJSON(g1.text) || {}).groups || []).map(g => ({ scene: g.scene, problem: g.problem, title: g.title, story: g.story, words: (g.words || []).map(x => x.word || x) })); for (const [i, g] of res.storyGroups.entries()) { say(`\n[이야기 후보 ${i + 1}] ${g.title} (${g.words.join(', ')})`); if (g.problem) say('  (문제) ' + g.problem); (g.story || []).forEach(l => say('  ' + l)); } }
+      r = readGroups(W.parseJSON(g1.text));
+      res.passes.push({ step: 'group', rescued: !!g1.rescued, ...r, thinking: g1.rescued ? g1.notes : g1.reasoning, raw: g1.text, ...(g1.raws ? { chunk: CHUNK, raws: g1.raws } : {}) });
+      showGroups(`묶기${g1.rescued ? ' (생각이 끊겨 메모로 다시 씀)' : ''}`, r);
     }
     save();
     // 2) 다시 따지기

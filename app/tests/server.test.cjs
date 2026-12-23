@@ -569,12 +569,22 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
 });
 
-// 38판 (2026-12-23): 사용자가 정함 — 나눠 쓰기(8단어쯤씩)·생각 low·요청 글에 '생각은 짧게'. 작은 묶기(12단어 이하)는 글자 한도 8,000
-test('story server v38: think briefly before the checklist; small /group asks get 8,000 tokens; qwen thinks low by default', async () => {
+// 38판 (2026-12-23): 37판(생각 low) 시험이 두 번 다 0편 → 사용자가 정함: 8단어씩 나눠 쓰기·생각 low·요청 글에 '생각은 짧게'
+test('story server v38: story grouping asks for short thinking; a small part (10 words or fewer) is told 1~2 groups', async () => {
   const w = await load();
-  const ask = w._.groupAsk(DECK.slice(0, 8), null, null, 4, false, true);
-  assert.match(ask, /\n생각은 짧게 해요: 묶음을 한 번 정하고, 이야기마다 한 번 써 본 뒤 아래 점검표로 한 번만 고치고 바로 답해요\. 같은 이야기를 여러 번 고쳐 쓰지 않아요\.\n답하기 전에 묶음마다 점검해요/);
-  assert.ok(!w._.groupAsk(DECK, null, null, 4, false, false).includes('생각은 짧게'), 'story가 아닌 묶기에는 없어요');
+  const eight = DECK.slice(0, 8);
+  const ask = w._.groupAsk(eight, null, null, 4, false, true);
+  assert.match(ask, /^요청 \(단어 8개 → 정말 잘 어울리는 4개씩만 묶어요 \(묶음은 1~2개\)\. 안 맞는 단어는 남은 단어로\):/);
+  assert.match(ask, /생각은 짧게 해요: .*생각 글은 1,500자 안에서 끝내고 바로 JSON을 써요\.\n답하기 전에/);
+  // 이어 생각(notes)에도 붙어요. 이야기 없는 묶기·많은 단어에는 '1~2개'가 없어요
+  assert.match(w._.groupAsk(eight, null, '메모', 4, false, true), /생각은 짧게 해요/);
+  assert.doesNotMatch(w._.groupAsk(eight, null, null, 4, false, false), /생각은 짧게|1~2개/);
+  assert.doesNotMatch(w._.groupAsk(DECK, null, null, 4, false, true), /1~2개/);
+});
+
+// 38판: 작은 묶기(12단어 이하)는 Qwen 글자 한도 8,000 (끝까지 가도 2,400 Neuron쯤), Qwen 기본 생각은 low (2026-12-22 사용자가 정함)
+test('story server v38: small /group asks get 8,000 tokens; qwen thinks low by default', async () => {
+  const w = await load();
   const si = (words, path = '/group') => w._.streamInput(path, { words, model: '@cf/qwen/qwen3.8-27b', effort: 'low', size: 4, story: true });
   assert.equal(si(DECK.slice(0, 8)).max_tokens, 8000);
   assert.equal(si(DECK.slice(0, 12)).max_tokens, 8000);

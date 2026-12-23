@@ -250,9 +250,9 @@ const SIZES = [4, 6];
 // 스토리가 말이 되는지, 단어가 자연스럽게 어울리는 맥락인지, 단어가 쓰인 문장 사이에 개연성이 있는지 검토할 수 없다" → 고르는 화면에 이야기 전체를 보여 줘요
 // 21판 (2026-11-19): 20판 후보 14편이 거의 다 "민지는 ~했어요"를 늘어놓기만 했어요 (앞 일 때문에 다음 일이 생기지 않음).
 // → 묶음마다 problem(바람·생긴 문제)을 먼저 쓰고, 문장마다 앞 문장이 까닭이 되게, 다른 사람이 움직여 다음 일이 생기게. 좋은 예·나쁜 예는 시험 단어가 아닌 낱말로.
-// 38판 (2026-12-23): 34·36·37판이 한 번에 31단어 7편을 쓰다 5분 벽에 자주 걸렸어요 (생각 보통·low 모두). 사용자가 정함:
-// 나눠 쓰기(8단어쯤씩, 한 번에 2편쯤) · 생각 low · 요청 글에 '생각은 짧게'. → /group 단어가 12개 이하면 Qwen 글자 한도 8,000,
-// Qwen 기본 생각은 low, story 점검표 앞에 '생각은 짧게' 한 줄. 나누기는 앱(svCollect)과 시험 도구(eval-group --chunk)가 해요.
+// 38판 (2026-12-23): 34·36·37판이 한 번에 31단어 7편을 쓰다 5분 벽에 자주 걸렸어요 (생각 보통·low 모두, 37판은 두 번 다 0편).
+// 사용자가 정함: 나눠 쓰기(한 번에 8단어쯤, 이야기 1~2편)·생각 low·요청 글에 '생각은 짧게'. 나눠 묻기는 앱(svCollect)·시험 도구(eval-group --chunk)가 해요 (/group은 6~40개 그대로).
+// → 이야기를 쓰는 묶기(story)에 THINK_SHORT('생각 글은 1,500자 안')를 점검표 앞에, 10단어 이하면 '묶음 1~2개'. 12단어 이하 /group은 Qwen 글자 한도 8,000. Qwen 기본 생각은 low.
 // 37판 (2026-12-22): 사용자 판정 36판(생각 low) 6/7. 메모: '게임을 발명했어요'가 정확한 쓰임인지 모르겠어요. 자연스러운 어휘가 더 확실하게 나오게 다듬어 주세요.
 // 생각은 low가 좋다고 했어요. → 뜻 낱말마다 사전 예문처럼 흔한 짝인지 따져 보고, 아니면 낱말은 그대로 두고 장면을 바꿔요. 점검표 5번. 보기 말은 시험 단어가 아닌 낱말 (처방하다)
 // 36판 (2026-12-22): 사용자 판정 35판 6/7 (지금까지 가장 좋아요). 별로 1편 메모: 일기에 ''친구가 잘못했어' 하고 자기 의견을 썼어요'가 어색해요.
@@ -330,7 +330,6 @@ story 쓰는 법 (묶음마다 이야기 한 편, 읽는 사람이 이 이야기
 // 22판 (2026-11-23): Nemotron이 2026-11-20에 내려가서 gpt-oss-120b로 재 보니 꼴을 덜 지켰어요 (후보 16개 가운데 게임에 보일 것 4개:
 // 첫·끝 문장 없이 단어 수만큼만 쓰기, 받은 뜻 대신 비슷한 말, '~다'로 끝내기, '그는'). 요청 끝에 점검표를 붙여요 (모든 모델에 같은 글)
 const STORY_CHECK = `
-생각은 짧게 해요: 묶음을 한 번 정하고, 이야기마다 한 번 써 본 뒤 아래 점검표로 한 번만 고치고 바로 답해요. 같은 이야기를 여러 번 고쳐 쓰지 않아요.
 답하기 전에 묶음마다 점검해요 (하나라도 아니면 고쳐서 답해요):
 1. story 문장 수 = 단어 수 + 2~5예요. 첫 문장과 끝 문장에는 묶음의 단어가 없어요.
 2. 단어 문장에 받은 뜻 낱말이 그대로 있어요 (끝만 바꿨어요). 모든 문장이 "~어요"로 끝나요. 주인공은 늘 이름으로 불러요 ("그는"·"그녀는"을 쓰지 않아요).
@@ -367,7 +366,10 @@ const PICK_ASK = size => `
 - 한 단어는 한 묶음에만 들어가요. 같은 단어를 쓰는 후보가 둘이면 더 자연스러운 쪽만 남겨요.
 - 후보를 고치거나 새로 만들지 않아요. 고른 후보를 그대로 옮겨요. 조금이라도 억지인 후보를 남기는 것보다 적게 고르는 것이 좋아요.
 - 고르지 않은 단어는 모두 leftover에 적어요. 답 꼴대로 답해요 (groups와 leftover):`;
-const groupAsk = (words, draft, notes, size = 6, pick = false, story = false) => `요청 (단어 ${words.length}개 → ${size === 6 ? `6개씩 묶음 ${Math.max(1, Math.round(words.length / 6))}개` : `정말 잘 어울리는 ${size}개씩만 묶어요. 안 맞는 단어는 남은 단어로`}):
+// 38판: 생각은 짧게 (나눠 쓰기와 함께. 생각이 길면 5분에 끊겨 0편이에요)
+const THINK_SHORT = `
+생각은 짧게 해요: 묶음마다 장면·문제·단어 차례만 한두 줄로 정하고, 문장을 머릿속에서 여러 번 고쳐 쓰지 않아요. 생각 글은 1,500자 안에서 끝내고 바로 JSON을 써요.`;
+const groupAsk = (words, draft, notes, size = 6, pick = false, story = false) => `요청 (단어 ${words.length}개 → ${size === 6 ? `6개씩 묶음 ${Math.max(1, Math.round(words.length / 6))}개` : `정말 잘 어울리는 ${size}개씩만 묶어요${story && !draft && words.length <= 10 ? ` (묶음은 1~2개)` : ''}. 안 맞는 단어는 남은 단어로`}):
 ${wordList(words)}${draft ? (pick ? PICK_ASK(size) : size === 6 ? `
 묶음 초안이에요. 묶음마다 단어 ${size}개가 한 장면에서 받은 뜻 그대로 자연스럽게 쓰이는지 하나씩 따져 봐요.
 어울리지 않거나 event 문장이 억지스러운 단어는 더 잘 어울리는 묶음의 단어와 바꾸고, 장면과 event를 다시 써요. 고친 묶음 전체를 답 꼴대로 답해요:` : `
@@ -381,7 +383,7 @@ ${draft}
 묶음을 짜며 적어 둔 생각 메모예요 (중간에 끊겼을 수 있어요). 메모대로, 답 꼴에 맞춰 답해요:
 <메모>
 ${notes}
-</메모>` : ''}${story ? STORY_CHECK : ''}
+</메모>` : ''}${story ? THINK_SHORT + STORY_CHECK : ''}
 답:`;
 
 // 뼈대 짜기 (8번): 문장은 쓰지 않고 줄거리의 까닭·결과만 정해요
@@ -830,5 +832,5 @@ async function handle(req, env) {
 // _ 는 시험(app/tests/server.test.cjs)·PLAYGROUND.md 만들기용이에요
 export default {
   fetch: handle,
-  _: { RULES, ask, readWords, readBody, textOf, clean, shapeOf, thinking, parseJSON, storyText, broken, untag, streamInput, MAX_NOTES, STYLES, GROUPER, grouper, SIZES, groupAsk, storyRules, EXAMPLE_SIMPLE_TEXT, writerSystem, roleSystem, EDITOR, FIXER, PLANNER, EXAMPLE_TEXT, STORY_SCHEMA, PLAN_SCHEMA, MODELS, ORIGINS, VERSION }
+  _: { RULES, ask, readWords, readBody, textOf, clean, shapeOf, thinking, parseJSON, storyText, broken, untag, streamInput, MAX_NOTES, STYLES, GROUPER, grouper, SIZES, groupAsk, THINK_SHORT, storyRules, EXAMPLE_SIMPLE_TEXT, writerSystem, roleSystem, EDITOR, FIXER, PLANNER, EXAMPLE_TEXT, STORY_SCHEMA, PLAN_SCHEMA, MODELS, ORIGINS, VERSION }
 };
