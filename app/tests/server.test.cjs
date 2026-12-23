@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking low since 38판, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 38 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 39 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -586,12 +586,14 @@ test('story server v38: story grouping asks for short thinking; a small part (10
 test('story server v38: small /group asks get 8,000 tokens; qwen thinks low by default', async () => {
   const w = await load();
   const si = (words, path = '/group') => w._.streamInput(path, { words, model: '@cf/qwen/qwen3.8-27b', effort: 'low', size: 4, story: true });
-  assert.equal(si(DECK.slice(0, 8)).max_tokens, 8000);
-  assert.equal(si(DECK.slice(0, 12)).max_tokens, 8000);
+  // 39판: 메모 없는 첫 묻기는 3,000, 메모로 이어 쓰기는 8,000, 큰 묶기는 그대로 1만 2천
+  assert.equal(si(DECK.slice(0, 8)).max_tokens, 3000);
+  assert.equal(w._.streamInput('/group', { words: DECK.slice(0, 8), model: '@cf/qwen/qwen3.8-27b', effort: 'low', size: 4, story: true, notes: '메모' }).max_tokens, 8000);
+  assert.equal(si(DECK.slice(0, 12)).max_tokens, 3000);
   assert.equal(si(DECK.slice(0, 13)).max_tokens, 12000);
   const { env, calls } = fakeEnv({ choices: [{ message: { content: '{"groups":[],"leftover":[]}' } }] });
   await w.fetch(req({ words: DECK.slice(0, 8), size: 4, story: true }, { url: 'https://s.example/group' }), env);
-  assert.equal(calls[0].input.max_tokens, 8000);
+  assert.equal(calls[0].input.max_tokens, 3000);
   assert.equal(calls[0].input.reasoning_effort, 'low');
 });
 
@@ -603,7 +605,7 @@ test('story server v37: each meaning word gets a partner as common as in diction
   assert.match(rules, /뜻 낱말마다 짝지은 말이 국어사전 예문에 나올 만큼 흔한 짝인지 따져 봐요/);
   assert.match(rules, /흔한 짝이 아니면 뜻 낱말은 그대로 두고, 그 낱말이 실제로 쓰이는 대상이 나오게 장면을 바꿔요/);
   const check = w._.groupAsk(DECK, null, null, 4, false, true).split('답하기 전에')[1];
-  assert.match(check, /5\. 뜻 낱말이 상황과 한국어 짝에 맞고\(사전 예문처럼 흔한 짝\)/);
+  assert.match(check, /5\. 뜻 낱말이 상황과 한국어 짝에 맞고\(사전 예문처럼 흔한 짝, 더 흔한 말로 바꿔 읽어도 낫지 않아요\)/);
 });
 
 // 36판 (2026-12-22): 사용자 판정 35판 6/7, 메모 — 일기에 ''친구가 잘못했어' 하고 자기 의견을 썼어요'가 어색해요 (보기 말: 제안하다·일기)
@@ -633,7 +635,7 @@ test('story server v35: short rules keep every rule the user set by memo, and st
     /단어를 쓰려고 끼운 문장, 아무 일로도 이어지지 않는 모습, 앞에서 정한 사실과 어긋나는 문장은 쓰지 않아요/, // 25·33판
     /아이에게 실제로 자주 일어나는 일만/, /집·학교에서 만들 수 있는 작은 것/, /가게에서 이미 파는 물건을 처음 만든 것처럼 쓰지 않아요/, // 25·26·31판
     /받은 뜻 낱말 그대로 넣어요/, /끝\(어미\)만 바꿔요/, /조사나 '못'을 끼우거나, '-어지다'를 붙이거나, '~의'를 빼거나\('최초의 비행기'\), 품사를 바꾸지 않아요/, // 29판
-    /한국어에서 실제로 쓰는 짝과 써요/, /성질을 나타내는 뜻 낱말로 날짜·날·요일·시간을 꾸미지 않아요\. 사람이 한 말 안에서도 같아요/, // 26·27·30·34판
+    /한국어에서 실제로 쓰는 짝과 써요/, /뜻 낱말로 날짜·날·요일·시간을 꾸미지 않아요 \(성질을 나타내는 말도, 때를 가리키는 말도\)\. 사람이 한 말 안에서도 같아요/, // 26·27·30·34판
     /사람이 한 말은 작은따옴표로 묶고 말한 사람을 써요/, /바로 앞 말에 맞게 대답해요/ // 28·33·34판
   ]) assert.match(rules, re);
   assert.match(g, /한 문장에 한 가지 일, 35자 안이에요/); // 28판
