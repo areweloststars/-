@@ -34,7 +34,8 @@ function readSSE(raw) {
 // keepThinking (2026-11-11 사용자가 정함, '이어 생각하기'): 120초에서 끊기면 그때까지의 생각 글을 메모로 보내고 생각을 켠 채(같은 effort)
 // 다시 물어요 → 요청마다 2분씩 더 생각해요 (2번까지 = 6분까지). 그래도 끊기면 마지막에만 생각 끔으로 써요.
 // (생각 끔으로 바로 다시 쓴 이야기는 3편 가운데 1편만 좋았고, 생각을 마친 이야기는 4편 모두 좋았어요)
-function client({ api, token, W, rescue = true, keepThinking = 2, budget = Infinity, outMax = 0 }) {
+function client({ api, token, W, rescue = true, keepThinking = 2, budget = Infinity, outMax = 0, once = false }) {
+  // once (2026-12-23 사용자가 정함, 40판): 한 번만 물어요. 끊기거나 쓸모없는 답이면 이어 생각·다시 쓰기 없이 그 묻기는 실패예요
   // outMax (2026-12-23, 38판 나눠 쓰기): 서버가 작은 묶기(12단어 이하)에 쓰는 글자 한도(8,000). 한도 어림에 써요
   const CO = outMax || CONT_OUT, RO = outMax || RESCUE_OUT;
   let lastIn = 1345; // 끊겨서 usage가 없을 때 쓰는 어림 (쓰기 요청 입력 토큰)
@@ -105,10 +106,11 @@ function client({ api, token, W, rescue = true, keepThinking = 2, budget = Infin
     if (spent + worst(m0, lastIn, CO) + (rescue && route !== '/fix' && !outMax ? worst(m0, lastIn, RO) : 0) > budget) throw stopBudget('묻지 않았어요');
     let r;
     try { r = await post(route, body); } catch (e) {
-      if (!(rescue && e.cut && route !== '/fix')) throw e;
+      if (once || !(rescue && e.cut && route !== '/fix')) throw e;
       return again(route, body, e.reasoning, [e.step]);
     }
     if (!r.stream || !useless(route, r.text)) return r;
+    if (once) throw Object.assign(new Error('한 번 물어 쓸 수 있는 답을 받지 못했어요 (다시 묻지 않아요)'), { server: true, steps: r.steps });
     if (rescue && route !== '/fix') return again(route, body, r.reasoning, r.steps);
     const x = await post(route, body);
     return { ...x, steps: [...r.steps, ...x.steps.map(s => ({ ...s, step: s.step + '-again' }))] };

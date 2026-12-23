@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking low since 38판, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 39 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 40 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -569,13 +569,21 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
 });
 
+// 40판 (2026-12-23): 사용자가 정함 — 한 번만 물어 답까지 (다시 묻지 않기, 토큰을 더 써서라도)
+test('story server v40: the checklist is read once and the answer must come in this one ask', async () => {
+  const w = await load();
+  const ask = w._.groupAsk(DECK.slice(0, 8), null, null, 4, false, true);
+  assert.match(ask, /답하기 전에 묶음마다 점검해요 \(한 번만 봐요\. 아니면 그 문장만 고치고, 처음부터 다시 쓰지 않고 바로 답해요\):/);
+  assert.match(ask, /다시 묻지 않아요\. 이번 답에 JSON을 끝까지 꼭 써요\./);
+});
+
 // 38판 (2026-12-23): 37판(생각 low) 시험이 두 번 다 0편 → 사용자가 정함: 8단어씩 나눠 쓰기·생각 low·요청 글에 '생각은 짧게'
 test('story server v38: story grouping asks for short thinking; a small part (10 words or fewer) is told 1~2 groups', async () => {
   const w = await load();
   const eight = DECK.slice(0, 8);
   const ask = w._.groupAsk(eight, null, null, 4, false, true);
   assert.match(ask, /^요청 \(단어 8개 → 정말 잘 어울리는 4개씩만 묶어요 \(묶음은 1~2개\)\. 안 맞는 단어는 남은 단어로\):/);
-  assert.match(ask, /생각은 짧게 해요: .*생각 글은 1,500자 안에서 끝내고 바로 JSON을 써요\.\n답하기 전에/);
+  assert.match(ask, /생각은 짧게 해요: .*생각 글은 1,500자 안에서 끝내고 바로 JSON을 써요\.\n다시 묻지 않아요\. 이번 답에 JSON을 끝까지 꼭 써요\.\n답하기 전에/);
   // 이어 생각(notes)에도 붙어요. 이야기 없는 묶기·많은 단어에는 '1~2개'가 없어요
   assert.match(w._.groupAsk(eight, null, '메모', 4, false, true), /생각은 짧게 해요/);
   assert.doesNotMatch(w._.groupAsk(eight, null, null, 4, false, false), /생각은 짧게|1~2개/);
@@ -583,17 +591,16 @@ test('story server v38: story grouping asks for short thinking; a small part (10
 });
 
 // 38판: 작은 묶기(12단어 이하)는 Qwen 글자 한도 8,000 (끝까지 가도 2,400 Neuron쯤), Qwen 기본 생각은 low (2026-12-22 사용자가 정함)
-test('story server v38: small /group asks get 8,000 tokens; qwen thinks low by default', async () => {
+test('story server v38·v40: small /group asks get the full 12,000 tokens (one ask, no follow-up); qwen thinks low by default', async () => {
   const w = await load();
   const si = (words, path = '/group') => w._.streamInput(path, { words, model: '@cf/qwen/qwen3.8-27b', effort: 'low', size: 4, story: true });
-  // 39판: 메모 없는 첫 묻기는 3,000, 메모로 이어 쓰기는 8,000, 큰 묶기는 그대로 1만 2천
-  assert.equal(si(DECK.slice(0, 8)).max_tokens, 3000);
-  assert.equal(w._.streamInput('/group', { words: DECK.slice(0, 8), model: '@cf/qwen/qwen3.8-27b', effort: 'low', size: 4, story: true, notes: '메모' }).max_tokens, 8000);
-  assert.equal(si(DECK.slice(0, 12)).max_tokens, 3000);
+  // 40판: 한 번만 물어 답까지 받아요 → 작은 묶기도 1만 2천 (39판의 3,000·8,000은 없앴어요)
+  assert.equal(si(DECK.slice(0, 8)).max_tokens, 12000);
+  assert.equal(si(DECK.slice(0, 12)).max_tokens, 12000);
   assert.equal(si(DECK.slice(0, 13)).max_tokens, 12000);
   const { env, calls } = fakeEnv({ choices: [{ message: { content: '{"groups":[],"leftover":[]}' } }] });
   await w.fetch(req({ words: DECK.slice(0, 8), size: 4, story: true }, { url: 'https://s.example/group' }), env);
-  assert.equal(calls[0].input.max_tokens, 3000);
+  assert.equal(calls[0].input.max_tokens, 12000);
   assert.equal(calls[0].input.reasoning_effort, 'low');
 });
 

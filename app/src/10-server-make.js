@@ -10,7 +10,9 @@
 // 2026-12-23 사용자가 정함 (서버 38판): 한 번 누르면 1판만, 단어 8개쯤씩 나눠 묻기(한 번에 이야기 1~2편, 5분 벽 피하기), 생각 low,
 // 그날(한국 오전 9시부터) 이 기기에서 쓴 Neuron을 세다가 다음 묻기가 하루 무료 한도(10,000, 여유 500)를 넘을 수 있으면 묻지 않고 멈춰요
 const SV_KEY = 'wg-srv', SV_ROUNDS = 1, SV_KEEP = 2, SV_NOTES = 20000, SV_CHUNK = 8, SV_EFFORT = 'low';
-const SV_DAY_KEY = 'wg-srv-day', SV_DAY_LIMIT = 9500, SV_WORST = 2500; // 작은 묶기 한 번의 최악 값: 글자 8,000 × Qwen 290,909/백만 + 입력
+// 2026-12-23 사용자가 정함 (서버 40판): 조각마다 한 번만 물어 답까지 받아요 (이어 생각·메모로 다시 쓰기 없음). 답이 안 오면 그 조각은 건너뛰어요
+const SV_ONCE = true;
+const SV_DAY_KEY = 'wg-srv-day', SV_DAY_LIMIT = 9500, SV_WORST = 3600; // 한 번의 최악 값: 글자 1만 2천 × Qwen 290,909/백만 + 입력
 const SRV = { cands: [], picked: new Set(), rows: null, form: false, note: '', neurons: 0 };
 // 그날 쓴 양: 한국 오전 9시 = UTC 0시라서 UTC 날짜로 하루를 나눠요. 이 기기에서 쓴 것만 세요
 function svDay() {
@@ -81,8 +83,15 @@ async function svPost(route, body, signal) {
   if (!r.ok) throw { text: `이야기 서버 오류 (${r.status}): ${String(j.error || '').slice(0, 120)}` };
   return { text: String(j.text || ''), reasoning: '' };
 }
-// 묻기 + 이어 생각하기: 끊기면 그때까지의 생각 글을 메모로 주고 생각을 켠 채 SV_KEEP번까지, 그래도 끊기면 생각 끔으로 메모대로
+// 묻기: SV_ONCE(40판, 지금)면 한 번만 물어요 — 끊기거나 쓸모없는 답이면 그 조각은 건너뛰어요 (part).
+// SV_ONCE가 아니면(옛 방식) 이어 생각하기: 끊기면 그때까지의 생각 글을 메모로 주고 생각을 켠 채 SV_KEEP번까지, 그래도 끊기면 생각 끔으로 메모대로
 async function svAsk(route, body, signal) {
+  if (SV_ONCE) {
+    let x;
+    try { x = await svPost(route, body, signal); } catch (e) { if (e && e.cut) throw { text: '이야기 서버가 5분 안에 답을 끝내지 못했어요.', part: true }; throw e; }
+    if (svUseless(route, x.text)) throw { text: '이야기 서버가 쓸 수 있는 답을 주지 않았어요.', part: true };
+    return x;
+  }
   let notes = '';
   const add = t => { notes = (notes + '\n\n' + String(t || '')).trim().slice(-SV_NOTES).trim(); };
   for (let k = 0; k <= SV_KEEP + 1; k++) {
@@ -145,13 +154,16 @@ async function svCollect(rounds) {
         const list = svShuffle(svWordsOf(rows0)), parts = [];
         // 8단어쯤씩 고르게 나눠요 (n = round(개수/8)이라 조각은 6단어 이상, 서버 /group은 6~40개)
         const n = Math.max(1, Math.round(list.length / SV_CHUNK)); for (let i = 0; i < n; i++) parts.push(list.slice(Math.round(i * list.length / n), Math.round((i + 1) * list.length / n)));
-        let got = 0;
+        let got = 0, miss = 0;
         for (const part of parts) {
           if (part.length < 6) continue;
-          const x = await svAsk('/group', { words: part, effort: SV_EFFORT, stream: true, size: 4, story: true }, ctl.signal);
+          // 한 조각이 답을 못 받아도(5분에 끊김·쓸모없는 답) 다른 조각은 계속 물어요. 멈춤·하루 한도·열쇠·연결 오류는 그대로 멈춰요
+          let x;
+          try { x = await svAsk('/group', { words: part, effort: SV_EFFORT, stream: true, size: 4, story: true }, ctl.signal); }
+          catch (e) { if (e && e.part) { miss++; continue; } throw e; }
           for (const g of svReadGroups(svJSON(x.text), byLow, rows)) { const key = svKeyOf(g); if (!have.has(key)) { have.add(key); SRV.cands.push(g); got++; } }
         }
-        mkLogSet(li, 'ok', `이야기 후보 ${k + 1}/${rounds}: 새 후보 ${got}개`);
+        mkLogSet(li, got ? 'ok' : 'warn', `이야기 후보 ${k + 1}/${rounds}: 새 후보 ${got}개${miss ? ` (답을 못 받은 조각 ${miss}개)` : ''}`);
       } catch (e) {
         if (e && (e.code === 'cancelled' || e.stop || e.auth || e.net)) { mkLogSet(li, 'warn', `이야기 후보 ${k + 1}/${rounds}: 멈췄어요`); throw e; }
         mkLogSet(li, 'warn', `이야기 후보 ${k + 1}/${rounds}: 이번에는 받지 못했어요`);
@@ -207,7 +219,7 @@ function svReviewHTML() {
     <label class="mklab">서버 주소<input id="svapi" value="${esc(c ? c.api : '')}" placeholder="https://…" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
     <label class="mklab">서버 열쇠<input id="svtok" type="password" value="" placeholder="${c ? '바꾸려면 새 열쇠를 넣어요' : '열쇠'}" autocomplete="off"></label>
     <button type="button" class="btn" data-mk="svsave">이 기기에 저장</button>${c ? ' <button type="button" class="linkbtn" data-mk="svcancel">닫기</button>' : ''}</div>`;
-  return `<div class="mknote svbox"><b>이야기 서버로 만들기</b> (이야기를 읽고 직접 골라요)<br><small>서버가 단어를 8개쯤씩 나눠, 4개씩 묶은 이야기 후보를 써요 (한 번 누르면 10~20분쯤 걸려요. 이 화면을 열어 두세요). 오늘 무료 한도에 닿으면 묻지 않고 멈춰요. 이야기를 읽고 마음에 드는 것만 고르면 그대로 게임에 들어가요. 서버로는 단어 글자만 보내요.</small><br>
+  return `<div class="mknote svbox"><b>이야기 서버로 만들기</b> (이야기를 읽고 직접 골라요)<br><small>서버가 단어를 8개쯤씩 나눠, 4개씩 묶은 이야기 후보를 써요 (한 번 누르면 10~20분쯤 걸려요. 이 화면을 열어 두세요). 조각마다 한 번만 묻고, 답을 못 받은 조각은 건너뛰어요. 오늘 무료 한도에 닿으면 묻지 않고 멈춰요. 이야기를 읽고 마음에 드는 것만 고르면 그대로 게임에 들어가요. 서버로는 단어 글자만 보내요.</small><br>
     <button type="button" class="btn good" data-mk="svgo"${ok ? '' : ' disabled'}>${ICON.play}이야기 후보 만들기</button>
     ${SRV.cands.length && SRV.rows ? '<button type="button" class="btn" data-mk="svshow">받아 둔 후보 보기</button>' : ''}
     <button type="button" class="linkbtn" data-mk="svedit">서버 주소·열쇠 바꾸기</button></div>`;

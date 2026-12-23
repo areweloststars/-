@@ -71,7 +71,7 @@ const ORIGINS = ['https://areweloststars.github.io'];
 const MAX_BODY = { '/story': 65536, '/fix': 16384, '/group': 65536 }; // 생각 메모(notes)·묶음 초안(draft)·장면(scene)이 있을 때만 크게
 const WORDS_ONLY = { '/story': 2048, '/group': 6144 }; // 그것들이 없으면 단어 글자뿐이라 작아요 (/group은 단어 40개까지)
 const MAX_OUT = 4000;
-const VERSION = 39;
+const VERSION = 40;
 
 // ---- 규칙 글 ----
 // 앱 점검기(check.cjs, 게임의 aiLineWhy·aiMark)와 같은 규칙을 사람 말로 적었어요.
@@ -250,6 +250,9 @@ const SIZES = [4, 6];
 // 스토리가 말이 되는지, 단어가 자연스럽게 어울리는 맥락인지, 단어가 쓰인 문장 사이에 개연성이 있는지 검토할 수 없다" → 고르는 화면에 이야기 전체를 보여 줘요
 // 21판 (2026-11-19): 20판 후보 14편이 거의 다 "민지는 ~했어요"를 늘어놓기만 했어요 (앞 일 때문에 다음 일이 생기지 않음).
 // → 묶음마다 problem(바람·생긴 문제)을 먼저 쓰고, 문장마다 앞 문장이 까닭이 되게, 다른 사람이 움직여 다음 일이 생기게. 좋은 예·나쁜 예는 시험 단어가 아닌 낱말로.
+// 40판 (2026-12-23): 사용자가 방식을 다시 정함 — "1번 생각 안으로 답이 나오게, 2번 AI에 질문하지 않고, 토큰을 한 번에 더 써서라도".
+// → 한 번만 물어요 (이어 생각·메모로 다시 쓰기 없음: 앱 SV_ONCE, 시험 도구 --once). 작은 묶기의 첫 묻기 한도 3,000(39판)을 없애고 Qwen 한도 1만 2천
+// (5분 벽 안에서 가장 크게: 초당 40~50토큰). 점검표는 한 번만 보고 고칠 문장만 고쳐 바로 답하게, THINK_SHORT에 '다시 묻지 않으니 JSON을 끝까지'.
 // 39판 (2026-12-23): 사용자 판정 38판 1/2 (8단어 한 조각만 받았어요). 별로 메모: '스토리에 단어 사용이 적절하지 않음'
 // (이야기에 '이전의 파티 날짜'·'새 날짜가 정해질 거라고 예측'). → 뜻 낱말로 날짜·날·요일·시간을 꾸미지 않기를 때를 가리키는 말까지 넓히고,
 // 점검표 5번에 '더 흔한 말로 바꿔 읽어 보기'. 그리고 '생각은 짧게'를 글로만 말하면 따르지 않아서(8단어에도 8,000 토큰을 생각에만),
@@ -334,7 +337,7 @@ story 쓰는 법 (묶음마다 이야기 한 편, 읽는 사람이 이 이야기
 // 22판 (2026-11-23): Nemotron이 2026-11-20에 내려가서 gpt-oss-120b로 재 보니 꼴을 덜 지켰어요 (후보 16개 가운데 게임에 보일 것 4개:
 // 첫·끝 문장 없이 단어 수만큼만 쓰기, 받은 뜻 대신 비슷한 말, '~다'로 끝내기, '그는'). 요청 끝에 점검표를 붙여요 (모든 모델에 같은 글)
 const STORY_CHECK = `
-답하기 전에 묶음마다 점검해요 (하나라도 아니면 고쳐서 답해요):
+답하기 전에 묶음마다 점검해요 (한 번만 봐요. 아니면 그 문장만 고치고, 처음부터 다시 쓰지 않고 바로 답해요):
 1. story 문장 수 = 단어 수 + 2~5예요. 첫 문장과 끝 문장에는 묶음의 단어가 없어요.
 2. 단어 문장에 받은 뜻 낱말이 그대로 있어요 (끝만 바꿨어요). 모든 문장이 "~어요"로 끝나요. 주인공은 늘 이름으로 불러요 ("그는"·"그녀는"을 쓰지 않아요).
 3. 단어 문장마다 "왜?"의 답이 바로 앞 문장에 있고, 두 문장만 읽어도 뜻을 짐작할 수 있어요. 결과·반응·새 물건·꾸미는 말·약속·성격 앞에 그 까닭이 있어요.
@@ -372,7 +375,8 @@ const PICK_ASK = size => `
 - 고르지 않은 단어는 모두 leftover에 적어요. 답 꼴대로 답해요 (groups와 leftover):`;
 // 38판: 생각은 짧게 (나눠 쓰기와 함께. 생각이 길면 5분에 끊겨 0편이에요)
 const THINK_SHORT = `
-생각은 짧게 해요: 묶음마다 장면·문제·단어 차례만 한두 줄로 정하고, 문장을 머릿속에서 여러 번 고쳐 쓰지 않아요. 생각 글은 1,500자 안에서 끝내고 바로 JSON을 써요.`;
+생각은 짧게 해요: 묶음마다 장면·문제·단어 차례만 한두 줄로 정하고, 문장을 머릿속에서 여러 번 고쳐 쓰지 않아요. 생각 글은 1,500자 안에서 끝내고 바로 JSON을 써요.
+다시 묻지 않아요. 이번 답에 JSON을 끝까지 꼭 써요.`;
 const groupAsk = (words, draft, notes, size = 6, pick = false, story = false) => `요청 (단어 ${words.length}개 → ${size === 6 ? `6개씩 묶음 ${Math.max(1, Math.round(words.length / 6))}개` : `정말 잘 어울리는 ${size}개씩만 묶어요${story && !draft && words.length <= 10 ? ` (묶음은 1~2개)` : ''}. 안 맞는 단어는 남은 단어로`}):
 ${wordList(words)}${draft ? (pick ? PICK_ASK(size) : size === 6 ? `
 묶음 초안이에요. 묶음마다 단어 ${size}개가 한 장면에서 받은 뜻 그대로 자연스럽게 쓰이는지 하나씩 따져 봐요.
@@ -665,10 +669,8 @@ const defaultEffort = m => (/qwen3/i.test(m) ? 'low' : isOss(m) || /nemotron/i.t
 // Qwen 3.8은 생각 low여도 4천 토큰을 생각에 다 써서 답이 비어요 (2026-11-25, 4번 모두) → Qwen은 늘 1만 2천
 const maxOut = (effort, model) => (effort === 'medium' || effort === 'high' || /qwen3/i.test(model || '') ? 12000 : MAX_OUT);
 // 38판: 나눠 쓰기(단어 12개 이하 /group)는 한 번에 2편쯤이라 글자 한도를 8,000으로 (끝까지 가도 값이 2,400쯤)
-// 39판: 그 첫 묻기(메모 없이)는 3,000 — 생각을 짧게 끊어 메모로 넘겨요 (메모로 이어 쓰기는 8,000)
-const SMALL_GROUP = 12, SMALL_OUT = 8000, SMALL_FIRST = 3000;
-const outFor = (path, q) => (path === '/group' && Array.isArray(q.words) && q.words.length <= SMALL_GROUP
-  ? Math.min(maxOut(q.effort, q.model), q.notes ? SMALL_OUT : SMALL_FIRST) : maxOut(q.effort, q.model));
+// 40판: 한 번만 물어 답까지 받아요 → 작은 묶기도 Qwen 한도 1만 2천 그대로 (39판의 첫 묻기 3,000·이어 쓰기 8,000은 없앴어요)
+const outFor = (path, q) => maxOut(q.effort, q.model);
 function thinking(model, effort) {
   if (/qwen3/i.test(model)) return { reasoning_effort: effort === 'none' ? 'low' : effort === 'high' ? 'xhigh' : effort };
   // Nemotron 생각 끔: 9판부터 force_nonempty_content (문서: 답 글이 비지 않게). 8판에서 생각 메모로 다시 쓸 때 2번 다

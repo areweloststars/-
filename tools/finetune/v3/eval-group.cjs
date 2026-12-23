@@ -32,6 +32,8 @@ const STORYG = !!arg('story');
 // 31단어를 한 번에 7편 쓰면 5분 벽 근처라 0편이 났어요 (37판). 앱(svCollect)도 같은 나누기예요: n = round(개수/8)조각이라 조각은 6단어 이상.
 // 한 조각이 실패해도 다른 조각은 받아요 (하루 한도면 멈춰요)
 const CHUNK = Number(arg('chunk', 0)) || 0;
+// --once (2026-12-23 사용자가 정함, 40판): 조각마다 한 번만 물어요. 답이 안 오면 이어 생각·메모로 다시 쓰기 없이 그 조각은 건너뛰어요
+const ONCE = !!arg('once');
 const chunksOf = (list, size) => { const n = Math.max(1, Math.round(list.length / size)), out = []; for (let i = 0; i < n; i++) out.push(list.slice(Math.round(i * list.length / n), Math.round((i + 1) * list.length / n))); return out; };
 const POOL = String(arg('pool', '')).split(',').filter(Boolean);
 // --examples=four-b:1.2.5,rev-b:2.3.4.7,real-a: (2026-11-16 시험): 다른 단어장에서 사용자가 판정한 묶음을 본보기로 함께 보내요.
@@ -87,7 +89,7 @@ const sceneText = g => `장면: ${g.scene}\n` + g.words.map(x => `- ${x.word}: $
 async function main() {
   const W = (await import(pathToFileURL(path.join(REPO, 'server', 'story-worker', 'worker.mjs')).href)).default._;
   // WG_BUDGET: 이번 실행에 쓸 수 있는 Neuron (하루 무료 한도 1만에서 그날 쓴 것을 뺀 값). 없으면 한도 지키기를 하지 않아요
-  const c = client({ api: API, token: process.env.WG_TOKEN || '', W, rescue: true, budget: +process.env.WG_BUDGET || Infinity, outMax: CHUNK ? 8000 : 0 });
+  const c = client({ api: API, token: process.env.WG_TOKEN || '', W, rescue: !ONCE, once: ONCE, budget: +process.env.WG_BUDGET || Infinity, outMax: CHUNK && !ONCE ? 8000 : 0 });
   const p = bootPage(), txt = [], res = { name: NAME, ...(TITLE ? { title: TITLE } : {}), sets: SETS, model: MODEL, effort: EFFORT, style: STYLE, words: WORDS.map(w => [w[0], w[1]]), passes: [], stories: [], steps: [] };
   const say = s => { console.log(s); txt.push(s); fs.writeFileSync(OUT + '.txt', txt.join('\n') + '\n'); };
   const save = () => { res.neurons = Math.round(neurons(res.steps)); fs.writeFileSync(OUT + '.json', JSON.stringify(res, null, 1)); };

@@ -71,15 +71,14 @@ test('이야기 후보: 3번 물어 모으고, 4~5개짜리·단어가 모두 �
   p.close();
 });
 
-test('끊기면 이어 생각하기: 생각 글을 메모로 보내고, 끝내 생각 끔이면 생각 칸의 글을 답으로', async () => {
-  const { p, calls } = setup([{ content: '', reasoning: '부엌 묶음을 생각하는 중' }, { content: '', reasoning: '더 생각' }, { content: '', reasoning: '또 생각' }, { content: '', reasoning: GROUPS }]);
+test('한 번만 묻기 (40판): 끊기거나 쓸모없는 답이면 다시 묻지 않고 그 조각은 건너뛰어요', async () => {
+  const { p, calls } = setup([{ content: '', reasoning: '부엌 묶음을 생각하는 중' }]);
   p.run(`svCollect(1)`);
-  await wait(p, `MK.step === 'srvpick'`);
-  assert.strictEqual(calls.length, 4);
+  await wait(p, `MK.step === 'review'`);
+  assert.strictEqual(calls.length, 1);
   assert.ok(!('notes' in calls[0].body));
-  assert.ok(calls[1].body.notes.includes('부엌 묶음을 생각하는 중') && calls[1].body.effort === 'low');
-  assert.strictEqual(calls[3].body.effort, 'none');
-  assert.strictEqual(p.json(`SRV.cands.length`), 2);
+  assert.strictEqual(calls[0].body.effort, 'low');
+  assert.ok(p.run(`MK.err`).includes('이야기 후보를 주지 않았어요'));
   p.close();
 });
 
