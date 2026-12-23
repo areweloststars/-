@@ -71,7 +71,7 @@ const ORIGINS = ['https://areweloststars.github.io'];
 const MAX_BODY = { '/story': 65536, '/fix': 16384, '/group': 65536 }; // 생각 메모(notes)·묶음 초안(draft)·장면(scene)이 있을 때만 크게
 const WORDS_ONLY = { '/story': 2048, '/group': 6144 }; // 그것들이 없으면 단어 글자뿐이라 작아요 (/group은 단어 40개까지)
 const MAX_OUT = 4000;
-const VERSION = 37;
+const VERSION = 38;
 
 // ---- 규칙 글 ----
 // 앱 점검기(check.cjs, 게임의 aiLineWhy·aiMark)와 같은 규칙을 사람 말로 적었어요.
@@ -250,6 +250,9 @@ const SIZES = [4, 6];
 // 스토리가 말이 되는지, 단어가 자연스럽게 어울리는 맥락인지, 단어가 쓰인 문장 사이에 개연성이 있는지 검토할 수 없다" → 고르는 화면에 이야기 전체를 보여 줘요
 // 21판 (2026-11-19): 20판 후보 14편이 거의 다 "민지는 ~했어요"를 늘어놓기만 했어요 (앞 일 때문에 다음 일이 생기지 않음).
 // → 묶음마다 problem(바람·생긴 문제)을 먼저 쓰고, 문장마다 앞 문장이 까닭이 되게, 다른 사람이 움직여 다음 일이 생기게. 좋은 예·나쁜 예는 시험 단어가 아닌 낱말로.
+// 38판 (2026-12-23): 37판 시험(생각 low)이 두 번 다 0편이었어요. 31단어를 한 번에 7편 쓰는 일이 5분 벽 근처예요.
+// 사용자가 정함: 나눠 쓰기(한 번에 8단어씩, 이야기 1~2편)·생각 low·요청 글에 '생각은 짧게'. 나눠 묻기는 앱·시험 도구가 해요 (/group은 6~40개 그대로).
+// → 이야기를 쓰는 묶기(story)에 THINK_SHORT를 붙이고, 10단어 이하면 '묶음 1~2개'라고 알려 줘요. 규칙·점검표는 37판 그대로
 // 37판 (2026-12-22): 사용자 판정 36판(생각 low) 6/7. 메모: '게임을 발명했어요'가 정확한 쓰임인지 모르겠어요. 자연스러운 어휘가 더 확실하게 나오게 다듬어 주세요.
 // 생각은 low가 좋다고 했어요. → 뜻 낱말마다 사전 예문처럼 흔한 짝인지 따져 보고, 아니면 낱말은 그대로 두고 장면을 바꿔요. 점검표 5번. 보기 말은 시험 단어가 아닌 낱말 (처방하다)
 // 36판 (2026-12-22): 사용자 판정 35판 6/7 (지금까지 가장 좋아요). 별로 1편 메모: 일기에 ''친구가 잘못했어' 하고 자기 의견을 썼어요'가 어색해요.
@@ -363,7 +366,10 @@ const PICK_ASK = size => `
 - 한 단어는 한 묶음에만 들어가요. 같은 단어를 쓰는 후보가 둘이면 더 자연스러운 쪽만 남겨요.
 - 후보를 고치거나 새로 만들지 않아요. 고른 후보를 그대로 옮겨요. 조금이라도 억지인 후보를 남기는 것보다 적게 고르는 것이 좋아요.
 - 고르지 않은 단어는 모두 leftover에 적어요. 답 꼴대로 답해요 (groups와 leftover):`;
-const groupAsk = (words, draft, notes, size = 6, pick = false, story = false) => `요청 (단어 ${words.length}개 → ${size === 6 ? `6개씩 묶음 ${Math.max(1, Math.round(words.length / 6))}개` : `정말 잘 어울리는 ${size}개씩만 묶어요. 안 맞는 단어는 남은 단어로`}):
+// 38판: 생각은 짧게 (나눠 쓰기와 함께. 생각이 길면 5분에 끊겨 0편이에요)
+const THINK_SHORT = `
+생각은 짧게 해요: 묶음마다 장면·문제·단어 차례만 한두 줄로 정하고, 문장을 머릿속에서 여러 번 고쳐 쓰지 않아요. 생각 글은 1,500자 안에서 끝내고 바로 JSON을 써요.`;
+const groupAsk = (words, draft, notes, size = 6, pick = false, story = false) => `요청 (단어 ${words.length}개 → ${size === 6 ? `6개씩 묶음 ${Math.max(1, Math.round(words.length / 6))}개` : `정말 잘 어울리는 ${size}개씩만 묶어요${story && !draft && words.length <= 10 ? ` (묶음은 1~2개)` : ''}. 안 맞는 단어는 남은 단어로`}):
 ${wordList(words)}${draft ? (pick ? PICK_ASK(size) : size === 6 ? `
 묶음 초안이에요. 묶음마다 단어 ${size}개가 한 장면에서 받은 뜻 그대로 자연스럽게 쓰이는지 하나씩 따져 봐요.
 어울리지 않거나 event 문장이 억지스러운 단어는 더 잘 어울리는 묶음의 단어와 바꾸고, 장면과 event를 다시 써요. 고친 묶음 전체를 답 꼴대로 답해요:` : `
@@ -377,7 +383,7 @@ ${draft}
 묶음을 짜며 적어 둔 생각 메모예요 (중간에 끊겼을 수 있어요). 메모대로, 답 꼴에 맞춰 답해요:
 <메모>
 ${notes}
-</메모>` : ''}${story ? STORY_CHECK : ''}
+</메모>` : ''}${story ? THINK_SHORT + STORY_CHECK : ''}
 답:`;
 
 // 뼈대 짜기 (8번): 문장은 쓰지 않고 줄거리의 까닭·결과만 정해요
@@ -822,5 +828,5 @@ async function handle(req, env) {
 // _ 는 시험(app/tests/server.test.cjs)·PLAYGROUND.md 만들기용이에요
 export default {
   fetch: handle,
-  _: { RULES, ask, readWords, readBody, textOf, clean, shapeOf, thinking, parseJSON, storyText, broken, untag, streamInput, MAX_NOTES, STYLES, GROUPER, grouper, SIZES, groupAsk, storyRules, EXAMPLE_SIMPLE_TEXT, writerSystem, roleSystem, EDITOR, FIXER, PLANNER, EXAMPLE_TEXT, STORY_SCHEMA, PLAN_SCHEMA, MODELS, ORIGINS, VERSION }
+  _: { RULES, ask, readWords, readBody, textOf, clean, shapeOf, thinking, parseJSON, storyText, broken, untag, streamInput, MAX_NOTES, STYLES, GROUPER, grouper, SIZES, groupAsk, THINK_SHORT, storyRules, EXAMPLE_SIMPLE_TEXT, writerSystem, roleSystem, EDITOR, FIXER, PLANNER, EXAMPLE_TEXT, STORY_SCHEMA, PLAN_SCHEMA, MODELS, ORIGINS, VERSION }
 };

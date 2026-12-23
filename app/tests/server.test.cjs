@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking medium, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 37 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 38 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -567,6 +567,19 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.equal(calls.length, 1);
   assert.equal(calls[0].input.stream, undefined);
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
+});
+
+// 38판 (2026-12-23): 37판(생각 low) 시험이 두 번 다 0편 → 사용자가 정함: 8단어씩 나눠 쓰기·생각 low·요청 글에 '생각은 짧게'
+test('story server v38: story grouping asks for short thinking; a small part (10 words or fewer) is told 1~2 groups', async () => {
+  const w = await load();
+  const eight = DECK.slice(0, 8);
+  const ask = w._.groupAsk(eight, null, null, 4, false, true);
+  assert.match(ask, /^요청 \(단어 8개 → 정말 잘 어울리는 4개씩만 묶어요 \(묶음은 1~2개\)\. 안 맞는 단어는 남은 단어로\):/);
+  assert.match(ask, /생각은 짧게 해요: .*생각 글은 1,500자 안에서 끝내고 바로 JSON을 써요\.\n답하기 전에/);
+  // 이어 생각(notes)에도 붙어요. 이야기 없는 묶기·많은 단어에는 '1~2개'가 없어요
+  assert.match(w._.groupAsk(eight, null, '메모', 4, false, true), /생각은 짧게 해요/);
+  assert.doesNotMatch(w._.groupAsk(eight, null, null, 4, false, false), /생각은 짧게|1~2개/);
+  assert.doesNotMatch(w._.groupAsk(DECK, null, null, 4, false, true), /1~2개/);
 });
 
 // 37판 (2026-12-22): 사용자 판정 36판(생각 low) 6/7, 메모 — '게임을 발명했어요'가 정확한 쓰임인지 모르겠어요 (보기 말: 처방하다)
