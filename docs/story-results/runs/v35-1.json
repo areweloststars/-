@@ -1,0 +1,618 @@
+{
+ "name": "v35-1",
+ "title": "단어장 B (시험 묶음 6~10, 31단어) · v35-1 (서버 35판, Qwen 3.8 27B 생각 보통)",
+ "sets": [
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "model": "@cf/qwen/qwen3.8-27b",
+ "effort": "medium",
+ "style": "twist",
+ "words": [
+  [
+   "contract",
+   "계약"
+  ],
+  [
+   "private",
+   "개인적인"
+  ],
+  [
+   "popular",
+   "인기 있는"
+  ],
+  [
+   "arrange",
+   "정리하다"
+  ],
+  [
+   "refuse",
+   "거절하다"
+  ],
+  [
+   "apologize",
+   "사과하다"
+  ],
+  [
+   "temporary",
+   "임시의"
+  ],
+  [
+   "convenient",
+   "편리한"
+  ],
+  [
+   "previous",
+   "이전의"
+  ],
+  [
+   "require",
+   "요구하다"
+  ],
+  [
+   "attend",
+   "참석하다"
+  ],
+  [
+   "cancel",
+   "취소하다"
+  ],
+  [
+   "predict",
+   "예측하다"
+  ],
+  [
+   "lazy",
+   "게으른"
+  ],
+  [
+   "opinion",
+   "의견"
+  ],
+  [
+   "solve",
+   "해결하다"
+  ],
+  [
+   "quiet",
+   "조용한"
+  ],
+  [
+   "deny",
+   "부인하다"
+  ],
+  [
+   "hesitate",
+   "망설이다"
+  ],
+  [
+   "generous",
+   "너그러운"
+  ],
+  [
+   "journey",
+   "여행"
+  ],
+  [
+   "collect",
+   "모으다"
+  ],
+  [
+   "accident",
+   "사고"
+  ],
+  [
+   "forgive",
+   "용서하다"
+  ],
+  [
+   "recover",
+   "회복하다"
+  ],
+  [
+   "invent",
+   "발명하다"
+  ],
+  [
+   "curious",
+   "호기심 많은"
+  ],
+  [
+   "ingredient",
+   "재료"
+  ],
+  [
+   "mix",
+   "섞다"
+  ],
+  [
+   "taste",
+   "맛보다"
+  ],
+  [
+   "serve",
+   "대접하다"
+  ]
+ ],
+ "passes": [
+  {
+   "step": "group",
+   "rescued": true,
+   "groups": [
+    {
+     "scene": "민지가 엄마 생일에 과일 주스를 만드는 장면",
+     "words": [
+      {
+       "word": "ingredient",
+       "event": "민지는 오렌지와 바나나 재료를 꺼냈어요."
+      },
+      {
+       "word": "mix",
+       "event": "민지는 재료를 주스기에 넣고 섞었어요."
+      },
+      {
+       "word": "taste",
+       "event": "민지는 주스를 한 모금 맛보았어요."
+      },
+      {
+       "word": "serve",
+       "event": "민지는 주스를 엄마에게 대접했어요."
+      }
+     ]
+    },
+    {
+     "scene": "민지가 자전거를 타다 사고를 당하고 엄마에게 사과하는 장면",
+     "words": [
+      {
+       "word": "accident",
+       "event": "민지는 돌에 걸려 넘어져 사고가 났어요."
+      },
+      {
+       "word": "apologize",
+       "event": "민지는 무모하게 타서 엄마에게 사과했어요."
+      },
+      {
+       "word": "forgive",
+       "event": "엄마는 '괜찮아' 하고 민지를 용서했어요."
+      },
+      {
+       "word": "recover",
+       "event": "엄마가 연고를 발라 주니 민지는 금세 회복했어요."
+      }
+     ]
+    },
+    {
+     "scene": "민지가 어지러운 자기 방을 치우는 장면",
+     "words": [
+      {
+       "word": "lazy",
+       "event": "민지는 평소 게으른데 오늘은 힘내서 책상을 치웠어요."
+      },
+      {
+       "word": "arrange",
+       "event": "민지는 책과 문구류를 정리했어요."
+      },
+      {
+       "word": "convenient",
+       "event": "민지는 자주 쓰는 물건을 편리한 자리에 놓았어요."
+      },
+      {
+       "word": "previous",
+       "event": "민지는 이전의 어지러운 방을 떠올리며 뿌듯했어요."
+      }
+     ]
+    },
+    {
+     "scene": "비가 와서 축제가 취소되고 교실에서 임시 파티를 하는 장면",
+     "words": [
+      {
+       "word": "cancel",
+       "event": "선생님이 비 때문에 축제를 취소했어요."
+      },
+      {
+       "word": "temporary",
+       "event": "선생님은 교실에서 임시의 파티를 하기로 했어요."
+      },
+      {
+       "word": "require",
+       "event": "선생님은 각 반이 간식을 준비할 것을 요구했어요."
+      },
+      {
+       "word": "attend",
+       "event": "민지는 교실 파티에 참석했어요."
+      }
+     ]
+    },
+    {
+     "scene": "민지가 집에 있는 재료로 작은 로봇을 만드는 장면",
+     "words": [
+      {
+       "word": "curious",
+       "event": "호기심 많은 민지는 로봇이 어떻게 움직이는지 궁금했어요."
+      },
+      {
+       "word": "collect",
+       "event": "민지는 집에 있는 철사와 고무줄을 모았어요."
+      },
+      {
+       "word": "invent",
+       "event": "민지는 그것으로 작은 로봇을 발명했어요."
+      },
+      {
+       "word": "popular",
+       "event": "민지의 로봇이 반에서 인기 있는 장난감이 되었어요."
+      }
+     ]
+    },
+    {
+     "scene": "민지가 조용한 방에서 일기를 쓰다가 친구와 갈등을 푸는 장면",
+     "words": [
+      {
+       "word": "quiet",
+       "event": "민지는 조용한 자기 방에서 일기를 썼어요."
+      },
+      {
+       "word": "private",
+       "event": "민지는 친구와 다툰 개인적인 이야기를 일기에 적었어요."
+      },
+      {
+       "word": "opinion",
+       "event": "민지는 '친구가 잘못했어' 하고 자기 의견을 썼어요."
+      },
+      {
+       "word": "deny",
+       "event": "다음 날 친구가 '너가 먼저 화냈어!' 하자 민지는 부인했어요."
+      }
+     ]
+    },
+    {
+     "scene": "민지가 친구와 과자를 나누며 갈등을 해결하는 장면",
+     "words": [
+      {
+       "word": "contract",
+       "event": "민지는 '내가 한 개, 네가 한 개' 하고 계약을 했어요."
+      },
+      {
+       "word": "refuse",
+       "event": "친구가 '나도 둘 다 먹고 싶어!' 하고 거절했어요."
+      },
+      {
+       "word": "generous",
+       "event": "민지는 너그럽게 '그래, 둘 다 먹어' 하고 주었어요."
+      },
+      {
+       "word": "solve",
+       "event": "민지는 자기 몫은 내일 엄마가 사 주면 된다고 해결했어요."
+      }
+     ]
+    }
+   ],
+   "problems": [],
+   "missing": [],
+   "leftover": [
+    "predict",
+    "hesitate",
+    "journey"
+   ],
+   "thinking": "주(2) 쓰는(2) 물건은(3) 손이(2) 잘(1) 닿는(2) 곳에(2) 놓아(2) 편리하게(4) 만들었어요(5) = 3+2+2+3+2+1+2+2+2+4+5 = 28 syllables. I think 35자 means 35 syllables/characters. Let me just make it shorter.\n\n\"민지는 자주 쓰는 물건을 손이 닿는 곳에 놓아 편리하게 했어요.\" - shorter.\n\nActually, let me recount. \"35자\" in Korean typically means 35 characters (including spaces? or not?). I'll aim for shorter sentences to be safe.\n\nLet me also check: \"편리하게\" - the word is \"편리한\" (adjective). \"편리하게\" changes the ending from -한 to -하게. Is that allowed? The rule says \"끝(어미)만 바꿔요\". For adjectives, -한 → -하게 is an ending change (adverbial form). I think that's acceptable as an ending change.\n\nWait, actually \"편리한\" is the adjective form. \"편리하게\" is the adverb form. Is changing -한 to -하게 an \"ending change\"? I think yes, it's similar to how \"겁먹다\" → \"겁먹었어요\" changes the verb ending. For adjectives, -하다 → -했어요 or -한 → -하게 are ending changes.\n\nHmm, but actually the word given is \"편리한\" not \"편리하다\". So the base form is \"편리한\". Changing to \"편리하게\" is changing the ending. I think that's fine.\n\nActually wait - let me re-read: \"단어 문장마다 묶음의 단어 하나를 받은 뜻 낱말 그대로 넣어요 (한 문장에 단어 하나, 단어마다 한 번). 끝(어미)만 바꿔요\"\n\nSo the word \"편리한\" should appear with only its ending changed. \"편리하게\" - is -게 a valid ending change for -한? In Korean, adjectives in -하다 form can become -하게 (adverb). But \"편리한\" is already in the -한 form. Changing to \"편리하게\" is adding -게. I think this is acceptable as an ending modification.\n\nAlternatively: \"편리하게\" → maybe I should use \"편리한\" directly: \"민지는 물건을 편리한 자리에 놓았어요.\" This uses \"편리한\" as is. That's safer.\n\nLet me revise:\n4. 민지는 물건을 편리한 자리에 놓았어요.\n\nOK let me also reconsider group 2. Let me verify \"회복했어요\" is correct. The word is \"회복하다\" meaning \"회복하다\". \"회복하다\" → \"회복했어요\" (past tense). Yes, that's just an ending change. ✓\n\nNow let me think about other possible groups:\n\n**Group 4: Travel/journey scene?**\n- journey (여행)\n- predict (예측하다)\n- hesitate (망설이다)\n- refuse (거절하다)\n\nScene: A child is going on a trip, hesitates about something, predicts something, and refuses something.\n\nHmm, this is hard to make natural for a child. Let me think...\n\nA child is going on a school trip. She hesitates about whether to go (maybe she's nervous). She predicts it will be fun. Her friend refuses to share a snack. \n\nActually, let me think differently:\n- journey: 민지는 여름 방학에 할머니 댁으로 여행을 갔어요.\n- predict: 민지는 비가 올 거라고 예측했어요.\n- hesitate: 민지는 우산을 가져갈지 망설였어요.\n- refuse: 할머니가 '가서 뛰어놀아라' 하고 거절했어요. (refused to let her stay inside?)\n\nHmm, this is getting forced. Let me think of better combinations.\n\n**Group 4: School event / presentation**\n- attend (참석하다)\n- cancel (취소하다)\n- require (요구하다)\n- temporary (임시의)\n\nScene: A school event is cancelled, a temporary plan is made, it requires something, and the child attends.\n\nStory:\n1. (no word) 민지는 학교 축제에 가려고 준비했어요.\n2. (cancel) 그런데 비가 와서 축제가 취소되었어요.\n\nWait, \"취소하다\" → \"취소되었어요\" - this adds -어지다! The rule says don't add -어지다.\n\nLet me use: \"선생님이 축제를 취소했어요.\" (The teacher cancelled the festival.)\n\n2. (cancel) 선생님이 비 때문에 축제를 취소했어요.\n3. (temporary) 선생님은 임시로 교실에서 파티를 하기로 했어요.\n4. (require) 파티에는 각 반이 간식을 준비할 것을 요구했어요.\n\nWait, \"요구하다\" → \"요구했어요\". But the sentence structure \"간식을 준비할 것을 요구했어요\" - is \"것을\" adding a particle to the word? No, \"요구\" is the word, and \"것을\" is part of the sentence structure (object marker). The word \"요구\" appears as is. Actually wait, the word is \"요구하다\" (verb). So it should be \"요구했어요\" in the sentence. Let me restructure:\n\n4. (require) 선생님은 각 반이 간식을 준비할 것을 요구했어요.\n\nHere \"요구\" appears as part of \"요구했어요\". The word \"요구하다\" → \"요구했어요\". ✓\n\n5. (attend) 민지는 친구와 함께 교실 파티에 참석했어요.\n6. (no word) 민지는 임시 파티도 재밌었다고 했어요.\n\nCausal:\n1→2: Preparing for festival → teacher cancelled it (because of rain). ✓\n2→3: Festival cancelled → teacher decided on temporary classroom party. ✓\n3→4: Temporary party → teacher required each class to prepare snacks. ✓\n4→5: Required to prepare → Minji and friend attended the party. Hmm, the causal link is: they prepared snacks (implied) → they attended. But the \"require\" sentence says the teacher required it, and then they attended. The link is: because they were required to participate, they attended. ✓\n5→6: Attended → said it was fun. ✓\n\nThis works! Let me check:\n- cancel: \"취소했어요\" from \"취소하다\" ✓\n- temporary: \"임시로\" from \"임시의\" - wait, \"임시의\" is an adjective/noun with -의. \"임시로\" changes -의 to -로. Is that an ending change? \n\nHmm, \"임시의\" means \"temporary\" (as an attributive adjective). \"임시로\" means \"temporarily\" (adverb). Changing -의 to -로... I think this might be considered a part-of-speech change or more than just an ending change.\n\nLet me use \"임시의\" differently: \"임시의 파티를 하기로 했어요\" - here \"임시의\" is used as is (attributive modifier). \n\n3. (temporary) 선생님은 교실에서 임시의 파티를 하기로 했어요.\n\nThat works! \"임시의\" appears as is. ✓\n\nLet me also check \"attend\": \"참석하다\" → \"참석했어요\" ✓\n\nOK so Group 4: cancel, temporary, require, attend. Good.\n\nNow let me look at remaining words:\ncontract(계약), private(개인적인), popular(인기 있는), refuse(거절하다), previous(이전의) - wait, I used previous in group 3. Let me recheck.\n\nUsed so far:\n- Group 1: ingredient, mix, taste, serve\n- Group 2: accident, apologize, forgive, recover\n- Group 3: lazy, arrange, convenient, previous\n- Group 4: cancel, temporary, require, attend\n\nRemaining: contract(계약), private(개인적인), popular(인기 있는), refuse(거절하다), predict(예측하다), opinion(의견), solve(해결하다), quiet(조용한), deny(부인하다), hesitate(망설이다), generous(너그러운), journey(여행), collect(모으다), curious(호기심 많은), invent(발명하다)\n\nThat's 15 words remaining. Let me try to form more groups.\n\n**Group 5: Invention/curiosity scene**\n- curious (호기심 많은)\n- invent (발명하다)\n- popular (인기 있는)\n- collect (모으다)\n\nScene: A curious child collects things, invents something, and it becomes popular.\n\nStory:\n1. (no word) 민지는 과학 시간에 로봇 영상을 보며 눈을 반짝였어요.\n2. (curious) 호기심 많은 민지는 로봇이 어떻게 움직이는지 궁금했어요.\n3. (collect) 민지는 집에 있는 고철과 고무줄을 모았어요.\n4. (invent) 민지는 그것으로 작은 로봇을 발명했어요.\n5. (popular) 민지의 로봇이 반에서 인기 있는 장난감이 되었어요.\n6. (no word) 친구들이 '나도 만들어 보고 싶어!' 하고 몰려왔어요.\n\nCausal:\n1→2: Watched robot video → became curious. ✓\n2→3: Was curious → collected materials to figure it out. ✓\n3→4: Collected materials → invented a robot with them. ✓\n4→5: Invented robot → it became popular in class. ✓\n5→6: Became popular → friends gathered around. ✓\n\nThis works well! Let me check:\n- curious: \"호기심 많은\" - used as is. ✓\n- collect: \"모으다\" → \"모았어요\" ✓\n- invent: \"발명하다\" → \"발명했어요\" ✓\n- popular: \"인기 있는\" - used as is. ✓\n\nWait, \"인기 있는 장난감이 되었어요\" - \"인기 있는\" is used as is. ✓\n\n**Group 6: Let me think about the remaining words:**\ncontract(계약), private(개인적인), refuse(거절하다), predict(예측하다), opinion(의견), solve(해결하다), quiet(조용한), deny(부인하다), hesitate(망설이다), generous(너그러운), journey(여행)\n\nThat's 11 words. Let me try to find another group of 4.\n\n**Group 6: Sharing/negotiation scene**\n- refuse (거절하다)\n- hesitate (망설이다)\n- generous (너그러운)\n- solve (해결하다)\n\nScene: Two kids have a conflict about sharing, one hesitates, one refuses, then the generous one solves it.\n\nStory:\n1. (no word) 민지는 친구와 같이 과자 한 봉지를 사서 나누려고 했어요.\n2. (hesitate) 민지는 자기 것을 먼저 먹을까 망설였어요.\n3. (refuse) 친구가 '나도 먹고 싶어!' 하고 민지가 거절했어요.\n\nHmm, this is getting confusing. Let me rethink.\n\nActually, let me try:\n- A child has a conflict with a friend about a toy/game\n- One hesitates to share\n- The other refuses\n- The generous one solves the problem\n\n1. (no word) 민지는 친구와 같이 보드 게임을 하려고 했어요.\n2. (hesitate) 민지는 자기가 이기고 싶어서 먼저 시작할지 망설였어요.\n3. (refuse) 친구가 '나도 먼저 하고 싶어!' 하고 민지가 거절했어요.\n\nHmm, this is awkward. Let me try a different angle.\n\nActually, maybe:\n- quiet (조용한)\n- private (개인적인)\n- opinion (의견)\n- deny (부인하다)\n\nScene: In a quiet classroom, a child has a private opinion, denies something...\n\nThis is hard. Let me think about what scenes naturally involve these words for a child.\n\n\"private\" (개인적인) for a child: private diary, private space, private opinion\n\"quiet\" (조용한): quiet room, quiet time\n\"opinion\" (의견): giving an opinion\n\"deny\" (부인하다): denying something\n\nScene: A child writes in a private diary in a quiet room, has an opinion about something, and denies a friend's accusation.\n\n1. (no word) 민지는 숙제를 마치고 방에 들어갔어요.\n2. (quiet) 민지는 조용한 자기 방에서 일기를 썼어요.\n3. (private) 민지는 친구와 다툰 개인적인 이야기를 일기에 적었어요.\n4. (opinion) 민지는 '친구가 잘못했어' 하고 자기 의견을 썼어요.\n5. (deny) 다음 날 친구가 '너가 먼저 화냈잖아!' 하자 민지는 부인했어요.\n6. (no word) 두 사람은 결국 서로에게 미안하다고 했어요.\n\nCausal:\n1→2: Finished homework → went to quiet room to write diary. ✓\n2→3: Writing diary → wrote about private argument with friend. ✓\n3→4: Wrote about argument → expressed her opinion (that friend was wrong). ✓\n4→5: Wrote her opinion → next day, when friend accused her, she denied it. ✓\n5→6: Denied → eventually both said sorry. ✓\n\nThis works! Let me check:\n- quiet: \"조용한\" used as is. ✓\n- private: \"개인적인\" used as is. ✓\n- opinion: \"의견\" used as is. ✓\n- deny: \"부인하다\" → \"부인했어요\" ✓\n\nWait, sentence 5: \"다음 날 친구가 '너가 먼저 화냈잖아!' 하자 민지는 부인했어요.\" - Let me count characters. That's a bit long. Let me shorten: \"친구가 '너가 먼저 화냈어!' 하자 민지는 부인했어요.\" \n\nActually, I need to check: does the sentence end with ~어요? \"부인했어요\" ✓\n\nLet me also make sure the dialogue is in small quotes: '너가 먼저 화냈어!' ✓\n\n**Group 7: Let me see what's left:**\ncontract(계약), refuse(거절하다), predict(예측하다), solve(해결하다), generous(너그러운), journey(여행)\n\nThat's 6 words. Can I make a group of 4?\n\n- journey (여행)\n- predict (예측하다)\n- generous (너그러운)\n- refuse (거절하다)\n\nScene: A child goes on a trip, predicts something, someone is generous, and someone refuses.\n\nHmm, this is hard to make natural.\n\n- contract (계약)\n- refuse (거절하다)\n- predict (예측하다)\n- solve (해결하다)\n\nScene: Kids make a \"contract\" (like a bet or agreement), one refuses, predicts an outcome, and they solve the problem.\n\nFor a child, \"계약\" could be like a \"deal\" or \"agreement\" between kids. Like \"if I let you go first, you let me go second\" type of thing.\n\n1. (no word) 민지는 친구와 같이 미끄럼틀을 타려고 줄을 섰어요.\n2. (contract) 민지는 '내가 먼저 타고 네가 다음에 타자' 하고 계약을 했어요.\n3. (refuse) 그런데 친구가 '안 돼, 내가 먼저야!' 하고 거절했어요.\n4. (predict) 민지는 '그럼 내가 이기면 내가 먼저 타' 하고 예측했어요.\n\nHmm, \"예측하다\" means to predict/forecast. This doesn't fit well in a kids' argument about a slide.\n\nLet me try:\n- predict: 민지는 비가 올 거라고 예측했어요. (predicting weather)\n\nScene: Kids are planning a trip, predict the weather, make a contract/agreement, one refuses.\n\n1. (no word) 민지는 주말에 친구와 공원에 가기로 했어요.\n2. (predict) 민지는 하늘을 보며 비가 올 거라고 예측했어요.\n3. (contract) 민지는 '비가 오면 집에서 놀자' 하고 친구와 계약을 했어요.\n4. (refuse) 친구가 '아니야, 그래도 갈 거야!' 하고 거절했어요.\n5. (no word) 결국 비가 와 둘이 집에서 보드 게임을 했어요.\n\nWait, that's only 4 sentences with words... no, 3 word sentences (predict, contract, refuse) + 2 non-word = 5. I need 4 words. Let me add one more.\n\nActually, I have 6 remaining words and need to pick 4. Let me see if I can make a good group.\n\nWhat about: journey, predict, refuse, generous?\n\n1. (no word) 민지는 여름 방학에 할머니 댁으로 여행을 떠났어요.\n2. (journey) 민지는 할머니 댁으로 가는 여행이 두 시간이나 걸려서 지루했어요.\n\nHmm, \"여행\" as a noun: \"여행이 두 시간이나 걸려서\" - that works.\n\n3. (predict) 민지는 할머니가 맛있는 과자를 주실 거라고 예측했어요.\n4. (generous) 할머니는 정말 너그럽게 과자 한 상자를 다 주셨어요.\n5. (refuse) 민지는 친구에게 줄 것을 거절했어요.\n\nWait, this doesn't flow well. Why would she refuse to give to a friend?\n\nLet me try another combination. What about:\n- contract, refuse, solve, quiet\n\nScene: In a quiet setting, kids make a deal, one refuses, and they solve the conflict.\n\n1. (no word) 민지는 친구와 같이 과자 두 개를 나눠 먹으려고 했어요.\n2. (quiet) 조용한 교실에서 둘은 나눌 방법을 찾았어요.\n3. (contract) 민지는 '내가 한 개, 네가 한 개' 하고 계약을 했어요.\n4. (refuse) 친구가 '나도 둘 다 먹고 싶어!' 하고 거절했어요.\n5. (solve) 민지는 '한 개를 반씩 나눠 먹자' 하고 문제를 해결했어요.\n6. (no word) 둘은 웃으며 과자를 나눠 먹었어요.\n\nCausal:\n1→2: Wanted to share → looked for a way in quiet classroom. ✓\n2→3: Looking for a way → made a contract (deal). ✓\n3→4: Made deal → friend refused. ✓\n4→5: Friend refused → Minji solved it by suggesting splitting one in half. ✓\n5→6: Solved → ate together happily. ✓\n\nThis works! Let me check:\n- quiet: \"조용한\" used as is. ✓\n- contract: \"계약\" used as is. \"계약을 했어요\" ✓\n- refuse: \"거절하다\" → \"거절했어요\" ✓\n- solve: \"해결하다\" → \"해결했어요\" ✓\n\nWait, but is \"계약\" natural for kids making a simple deal about sharing cookies? In Korean, kids might say \"약속\" (promise) more than \"계약\" (contract). But the word given is \"계약\" and I need to use it. In a kids' context, they might say \"우리 계약하자!\" as a playful way of saying \"let's make a deal.\" I think it's acceptable for a children's story - kids do use \"계약\" playfully.\n\nActually, let me reconsider. Is this really a situation that would naturally happen? Two kids sharing 2 cookies, one wants both, they negotiate. Yes, this is very natural for kids!\n\nBut wait - \"조용한 교실에서\" - why is the classroom quiet? Maybe after class, or during study time. Let me adjust:\n\n2. (quiet) 조용한 방과 후 교실에서 둘은 나눌 방법을 찾았어요.\n\nOr maybe:\n1. (no word) 민지는 친구와 같이 과자 두 개를 나눠 먹으려고 했어요.\n2. (quiet) 조용한 도서관에서 둘은 나눌 방법을 찾았어요.\n\nHmm, why would they be in a library? Let me just say:\n2. (quiet) 조용한 교실에서 둘은 나눌 방법을 이야기했어요.\n\nOK, I think this group works.\n\nNow remaining: predict(예측하다), journey(여행), generous(너그러운)\n\nOnly 3 words left. I can't make a group of 4. So these go to leftover.\n\nWait, let me recount. Original 31 words:\n1. contract - 계약 ✓ (Group 7)\n2. private - 개인적인 ✓ (Group 6)\n3. popular - 인기 있는 ✓ (Group 5)\n4. arrange - 정리하다 ✓ (Group 3)\n5. refuse - 거절하다 ✓ (Group 7)\n6. apologize - 사과하다 ✓ (Group 2)\n7. temporary - 임시의 ✓ (Group 4)\n8. convenient - 편리한 ✓ (Group 3)\n9. previous - 이전의 ✓ (Group 3)\n10. require - 요구하다 ✓ (Group 4)\n11. attend - 참석하다 ✓ (Group 4)\n12. cancel - 취소하다 ✓ (Group 4)\n13. predict - 예측하다 - LEFTOVER\n14. lazy - 게으른 ✓ (Group 3)\n15. opinion - 의견 ✓ (Group 6)\n16. solve - 해결하다 ✓ (Group 7)\n17. quiet - 조용한 ✓ (Group 6 and Group 7?)\n\nWait, I used \"quiet\" in both Group 6 and Group 7! Let me fix this. Each word can only be used once.\n\nLet me reassign:\n- Group 6: private, opinion, deny, quiet\n- Group 7: contract, refuse, solve, + one more\n\nFor Group 7, I need a 4th word. Let me look at remaining: predict, journey, generous.\n\nCan I add \"generous\" to Group 7?\n- contract, refuse, solve, generous\n\nScene: Kids make a deal, one refuses, the generous one solves it.\n\n1. (no word) 민지는 친구와 같이 과자 두 개를 나눠 먹으려고 했어요.\n2. (contract) 민지는 '내가 한 개, 네가 한 개' 하고 계약을 했어요.\n3. (refuse) 친구가 '나도 둘 다 먹고 싶어!' 하고 거절했어요.\n4. (generous) 민지는 너그럽게 '그래, 둘 다 먹어' 하고 주었어요.\n5. (solve) 민지는 자기 몫은 내일 엄마가 사 주면 된다고 해결했어요.\n6. (no word) 친구는 '고마워!' 하고 민지에게 웃어 주었어요.\n\nCausal:\n1→2: Wanted to share → made a deal. ✓\n2→3: Made deal → friend refused (wanted both). ✓\n3→4: Friend refused → Minji was generous and gave both. ✓\n4→5: Gave both → solved her own problem (mom will buy tomorrow). ✓\n5→6: Solved → friend thanked her. ✓\n\nThis works! And it's very natural for kids.\n\nNow let me finalize:\n- Group 1: ingredient, mix, taste, serve (cooking)\n- Group 2: accident, apologize, forgive, recover (bike accident)\n- Group 3: lazy, arrange, convenient, previous (room cleaning)\n- Group 4: cancel, temporary, require, attend (school festival)\n- Group 5: curious, collect, invent, popular (robot invention)\n- Group 6: quiet, private, opinion, deny (diary/argument)\n- Group 7: contract, refuse, generous, solve (sharing cookies)\n\nLeftover: predict(예측하다), journey(여행)\n\nThat's 7 groups × 4 = 28 words + 2 leftover = 30. But I have 31 words! Let me recount.\n\nOriginal list:\n1. contract ✓\n2. private ✓\n3. popular ✓\n4. arrange ✓\n5. refuse ✓\n6. apologize ✓\n7. temporary ✓\n8. convenient ✓\n9. previous ✓\n10. require ✓\n11. attend ✓\n12. cancel ✓\n13. predict - leftover\n14. lazy ✓\n15. opinion ✓\n16. solve ✓\n17. quiet ✓\n18. deny ✓\n19. hesitate - LEFTOVER!\n20. generous ✓\n21. journey - leftover\n22. collect ✓\n23. accident ✓\n24. forgive ✓\n25. recover ✓\n26. invent ✓\n27. curious ✓\n28. ingredient ✓\n29. mix ✓\n30. taste ✓\n31. serve ✓\n\nSo leftover: predict, hesitate, journey (3 words)\n\n28 in groups + 3 leftover = 31. ✓\n\nNow let me write out all the stories carefully.\n\n**Group 1: Cooking (ingredient, mix, taste, serve)**\nScene: 민지가 엄마 생일에 과일 주스를 만드는 장면\nProblem: 민지는 엄마 생일에 주스를 만들고 싶어요.\nTitle: 생일 주스\n\nStory:\n1. (no word) 민지는 엄마 생일에 과일 주스를 만들기로 했어요.\n2. (ingredient) 민지는 오렌지와 바나나 재료를 꺼냈어요.\n3. (mix) 민지는 재료를 주스기에 넣고 섞었어요.\n4. (taste) 민지는 주스를 한 모금 맛보았어요.\n5. (serve) 민지는 주스를 엄마에게 대접했어요.\n6. (no word) 엄마가 '정말 맛있어!' 하고 환하게 웃었어요.\n\nCheck:\n- 6 sentences, 4 word-sentences. 4+2=6. ✓\n- First and last sentences have no words. ✓\n- ingredient: \"재료\" in sentence 2. ✓\n- mix: \"섞었어요\" in sentence 3. ✓\n- taste: \"맛보았어요\" in sentence 4. ✓\n- serve: \"대접했어요\" in sentence 5. ✓\n- Causal: 1→2 (decided → prepared), 2→3 (prepared → mixed), 3→4 (mixed → tasted to check), 4→5 (tasted good → served), 5→6 (served → mom's reaction). ✓\n- All end with ~어요. ✓\n- Protagonist always \"민지\". ✓\n- No extra characters with names. ✓\n- Sentence lengths: all under 35. ✓\n- Natural for a child. ✓\n\nWait, let me check sentence 4: \"민지는 주스를 한 모금 맛보았어요.\" - \"맛보다\" → \"맛보았어요\". The word is \"맛보다\" and it appears as \"맛보았어요\". ✓\n\n**Group 2: Bike accident (accident, apologize, forgive, recover)**\nScene: 민지가 자전거를 타다 사고를 당하고 엄마에게 사과하는 장면\nProblem: 민지는 자전거 사고를 당했어요.\nTitle: 자전거 사고\n\nStory:\n1. (no word) 민지는 토요일에 공원에서 자전거를 탔어요.\n2. (accident) 민지는 돌에 걸려 사고가 났어요.\n3. (apologize) 민지는 무모하게 타서 엄마에게 사과했어요.\n4. (forgive) 엄마는 '괜찮아' 하고 민지를 용서했어요.\n5. (recover) 엄마가 연고를 발라 주니 민지는 완전히 회복했어요.\n6. (no word) 민지는 그 뒤로는 헬멧을 쓰고 타기로 했어요.\n\nCheck:\n- 6 sentences, 4 word-sentences. ✓\n- accident: \"사고\" in sentence 2. \"사고가 났어요\" ✓\n- apologize: \"사과했어요\" in sentence 3. ✓\n- forgive: \"용서했어요\" in sentence 4. ✓\n- recover: \"회복했어요\" in sentence 5. ✓\n- Causal: 1→2 (riding → hit rock → accident), 2→3 (accident was her fault → apologized), 3→4 (apologized → mom forgave), 4→5 (mom helped with ointment → recovered), 5→6 (recovered → decided to wear helmet). ✓\n\nWait, 4→5: The causal link is \"mom forgave\" → \"mom applied ointment → recovered\". The forgiveness leads to mom helping (not scolding), which leads to the ointment, which leads to recovery. In the text, sentence 5 says \"엄마가 연고를 발라 주니\" which implies mom's care. The link from 4 to 5 is: mom forgave (was kind) → mom helped with the wound. This is implied. I think it works.\n\nActually, let me make the causal link more explicit:\n4. (forgive) 엄마는 '괜찮아' 하고 민지를 용서했어요.\n5. (recover) 엄마가 연고를 발라 주니 민지는 완전히 회복했어요.\n\nThe implicit logic: Mom forgave (was kind, didn't scold) → Mom helped by applying ointment → Minji recovered. I think this is clear enough.\n\n**Group 3: Room cleaning (lazy, arrange, convenient, previous)**\nScene: 민지가 게을렀지만 자기 방을 정리하는 장면\nProblem: 민지의 방이 너무 어지러워요.\nTitle: 방 정리하기\n\nStory:\n1. (no word) 민지는 방이 너무 어지러워서 정리하기로 했어요.\n2. (lazy) 민지는 평소 게으른데 오늘은 힘내서 책상을 치웠어요.\n3. (arrange) 민지는 책과 문구류를 정리했어요.\n4. (convenient) 민지는 자주 쓰는 물건을 편리한 자리에 놓았어요.\n5. (previous) 이전의 어지러운 방을 떠올리며 민지는 웃었어요.\n6. (no word) 엄마가 '와, 깔끔하다!' 하고 칭찬했어요.\n\nCheck:\n- 6 sentences, 4 word-sentences. ✓\n- lazy: \"게으른\" in sentence 2. ✓\n- arrange: \"정리했어요\" in sentence 3. ✓\n- convenient: \"편리한\" in sentence 4. ✓\n- previous: \"이전의\" in sentence 5. ✓\n- Causal: 1→2 (messy room → decided to clean, even though lazy), 2→3 (started cleaning desk → arranged books), 3→4 (arranged → put things in convenient spots), 4→5 (room is now neat → thought about how messy it was before), 5→6 (thought about before → mom praised). \n\nHmm, 5→6: Why does thinking about the previous room lead to mom praising? The causal link is weak. Let me adjust:\n\n5. (previous) 이전의 어지러운 방과 비교하니 정말 달라졌어요.\n6. (no word) 엄마가 '와, 깔끔하다!' 하고 칭찬했어요.\n\nCausal 5→6: Compared to before, it's so different (implying the room looks great now) → mom praised. ✓ Better.\n\nActually wait, \"이전의 어지러운 방과 비교하니 정말 달라졌어요\" - who is the subject? It should be 민지. Let me add: \"민지는 이전의 어지러운 방과 비교하니 정말 달라졌다고 생각했어요.\" That's too long.\n\n\"민지는 이전의 방을 떠올리며 뿌듯했어요.\" - Hmm, this changes the meaning.\n\nLet me try: \"민지는 이전의 어지러운 방을 떠올리며 웃었어요.\"\nThen 6: \"엄마가 '와, 깔끔하다!' 하고 칭찬했어요.\"\n\nCausal: Minji smiled thinking about the old messy room → (mom came in and saw) → mom praised. The implicit \"mom came in\" is the bridge. I think for a children's story this is acceptable. The reader understands: she's happy about the change, and then mom sees it and praises.\n\nActually, I realize the causal chain should be tighter. Let me restructure:\n\n4. (convenient) 민지는 자주 쓰는 물건을 편리한 자리에 놓았어요.\n5. (previous) 민지는 이전의 어지러운 방을 떠올리며 뿌듯했어요.\n6. (no word) 엄마가 들어와 '와, 깔끔하다!' 하고 칭찬했어요.\n\nCausal 4→5: Put things in convenient spots (room is now neat) → felt proud thinking about how messy",
+   "raw": "{\"groups\":[{\"scene\":\"민지가 엄마 생일에 과일 주스를 만드는 장면\",\"problem\":\"민지는 엄마 생일에 주스를 만들고 싶어요.\",\"title\":\"생일 주스\",\"story\":[\"민지는 엄마 생일에 과일 주스를 만들기로 했어요.\",\"민지는 오렌지와 바나나 재료를 꺼냈어요.\",\"민지는 재료를 주스기에 넣고 섞었어요.\",\"민지는 주스를 한 모금 맛보았어요.\",\"민지는 주스를 엄마에게 대접했어요.\",\"엄마가 '정말 맛있어!' 하고 환하게 웃었어요.\"],\"words\":[{\"word\":\"ingredient\",\"event\":\"민지는 오렌지와 바나나 재료를 꺼냈어요.\"},{\"word\":\"mix\",\"event\":\"민지는 재료를 주스기에 넣고 섞었어요.\"},{\"word\":\"taste\",\"event\":\"민지는 주스를 한 모금 맛보았어요.\"},{\"word\":\"serve\",\"event\":\"민지는 주스를 엄마에게 대접했어요.\"}]},{\"scene\":\"민지가 자전거를 타다 사고를 당하고 엄마에게 사과하는 장면\",\"problem\":\"민지는 자전거를 타다 다쳤어요.\",\"title\":\"자전거 사고\",\"story\":[\"민지는 토요일에 공원에서 자전거를 탔어요.\",\"민지는 돌에 걸려 넘어져 사고가 났어요.\",\"민지는 무모하게 타서 엄마에게 사과했어요.\",\"엄마는 '괜찮아' 하고 민지를 용서했어요.\",\"엄마가 연고를 발라 주니 민지는 금세 회복했어요.\",\"민지는 그 뒤로는 헬멧을 쓰고 타기로 했어요.\"],\"words\":[{\"word\":\"accident\",\"event\":\"민지는 돌에 걸려 넘어져 사고가 났어요.\"},{\"word\":\"apologize\",\"event\":\"민지는 무모하게 타서 엄마에게 사과했어요.\"},{\"word\":\"forgive\",\"event\":\"엄마는 '괜찮아' 하고 민지를 용서했어요.\"},{\"word\":\"recover\",\"event\":\"엄마가 연고를 발라 주니 민지는 금세 회복했어요.\"}]},{\"scene\":\"민지가 어지러운 자기 방을 치우는 장면\",\"problem\":\"민지의 방이 너무 어지러워요.\",\"title\":\"방 정리하기\",\"story\":[\"민지는 방이 너무 어지러워서 치우기로 했어요.\",\"민지는 평소 게으른데 오늘은 힘내서 책상을 치웠어요.\",\"민지는 책과 문구류를 정리했어요.\",\"민지는 자주 쓰는 물건을 편리한 자리에 놓았어요.\",\"민지는 이전의 어지러운 방을 떠올리며 뿌듯했어요.\",\"엄마가 '와, 깔끔하다!' 하고 칭찬했어요.\"],\"words\":[{\"word\":\"lazy\",\"event\":\"민지는 평소 게으른데 오늘은 힘내서 책상을 치웠어요.\"},{\"word\":\"arrange\",\"event\":\"민지는 책과 문구류를 정리했어요.\"},{\"word\":\"convenient\",\"event\":\"민지는 자주 쓰는 물건을 편리한 자리에 놓았어요.\"},{\"word\":\"previous\",\"event\":\"민지는 이전의 어지러운 방을 떠올리며 뿌듯했어요.\"}]},{\"scene\":\"비가 와서 축제가 취소되고 교실에서 임시 파티를 하는 장면\",\"problem\":\"비가 와서 학교 축제를 못 했어요.\",\"title\":\"교실 파티\",\"story\":[\"민지는 학교 축제에 가려고 준비했어요.\",\"선생님이 비 때문에 축제를 취소했어요.\",\"선생님은 교실에서 임시의 파티를 하기로 했어요.\",\"선생님은 각 반이 간식을 준비할 것을 요구했어요.\",\"민지는 교실 파티에 참석했어요.\",\"민지는 교실 파티도 재밌었다고 했어요.\"],\"words\":[{\"word\":\"cancel\",\"event\":\"선생님이 비 때문에 축제를 취소했어요.\"},{\"word\":\"temporary\",\"event\":\"선생님은 교실에서 임시의 파티를 하기로 했어요.\"},{\"word\":\"require\",\"event\":\"선생님은 각 반이 간식을 준비할 것을 요구했어요.\"},{\"word\":\"attend\",\"event\":\"민지는 교실 파티에 참석했어요.\"}]},{\"scene\":\"민지가 집에 있는 재료로 작은 로봇을 만드는 장면\",\"problem\":\"민지는 로봇이 어떻게 움직이는지 궁금해요.\",\"title\":\"작은 로봇\",\"story\":[\"민지는 과학 시간에 로봇 영상을 보며 눈을 반짝였어요.\",\"호기심 많은 민지는 로봇이 어떻게 움직이는지 궁금했어요.\",\"민지는 집에 있는 철사와 고무줄을 모았어요.\",\"민지는 그것으로 작은 로봇을 발명했어요.\",\"민지의 로봇이 반에서 인기 있는 장난감이 되었어요.\",\"친구들이 '나도 만들어 보고 싶어!' 하고 몰려왔어요.\"],\"words\":[{\"word\":\"curious\",\"event\":\"호기심 많은 민지는 로봇이 어떻게 움직이는지 궁금했어요.\"},{\"word\":\"collect\",\"event\":\"민지는 집에 있는 철사와 고무줄을 모았어요.\"},{\"word\":\"invent\",\"event\":\"민지는 그것으로 작은 로봇을 발명했어요.\"},{\"word\":\"popular\",\"event\":\"민지의 로봇이 반에서 인기 있는 장난감이 되었어요.\"}]},{\"scene\":\"민지가 조용한 방에서 일기를 쓰다가 친구와 갈등을 푸는 장면\",\"problem\":\"민지는 친구와 다툰 뒤 마음이 편하지 않아요.\",\"title\":\"일기 속 이야기\",\"story\":[\"민지는 숙제를 마치고 방에 들어갔어요.\",\"민지는 조용한 자기 방에서 일기를 썼어요.\",\"민지는 친구와 다툰 개인적인 이야기를 일기에 적었어요.\",\"민지는 '친구가 잘못했어' 하고 자기 의견을 썼어요.\",\"다음 날 친구가 '너가 먼저 화냈어!' 하자 민지는 부인했어요.\",\"두 사람은 결국 서로에게 미안하다고 했어요.\"],\"words\":[{\"word\":\"quiet\",\"event\":\"민지는 조용한 자기 방에서 일기를 썼어요.\"},{\"word\":\"private\",\"event\":\"민지는 친구와 다툰 개인적인 이야기를 일기에 적었어요.\"},{\"word\":\"opinion\",\"event\":\"민지는 '친구가 잘못했어' 하고 자기 의견을 썼어요.\"},{\"word\":\"deny\",\"event\":\"다음 날 친구가 '너가 먼저 화냈어!' 하자 민지는 부인했어요.\"}]},{\"scene\":\"민지가 친구와 과자를 나누며 갈등을 해결하는 장면\",\"problem\":\"민지는 친구와 과자를 어떻게 나눌지 모르겠어요.\",\"title\":\"과자 나누기\",\"story\":[\"민지는 친구와 같이 과자 두 개를 나눠 먹으려고 했어요.\",\"민지는 '내가 한 개, 네가 한 개' 하고 계약을 했어요.\",\"친구가 '나도 둘 다 먹고 싶어!' 하고 거절했어요.\",\"민지는 너그럽게 '그래, 둘 다 먹어' 하고 주었어요.\",\"민지는 자기 몫은 내일 엄마가 사 주면 된다고 해결했어요.\",\"친구는 '고마워!' 하고 민지에게 웃어 주었어요.\"],\"words\":[{\"word\":\"contract\",\"event\":\"민지는 '내가 한 개, 네가 한 개' 하고 계약을 했어요.\"},{\"word\":\"refuse\",\"event\":\"친구가 '나도 둘 다 먹고 싶어!' 하고 거절했어요.\"},{\"word\":\"generous\",\"event\":\"민지는 너그럽게 '그래, 둘 다 먹어' 하고 주었어요.\"},{\"word\":\"solve\",\"event\":\"민지는 자기 몫은 내일 엄마가 사 주면 된다고 해결했어요.\"}]}],\"leftover\":[\"predict\",\"hesitate\",\"journey\"]}"
+  }
+ ],
+ "stories": [],
+ "steps": [
+  {
+   "step": "group",
+   "model": "@cf/qwen/qwen3.8-27b",
+   "effort": "medium",
+   "ms": 290509,
+   "think": 33562,
+   "neurons": 3589.786246687174,
+   "in": 2417,
+   "out": 12000
+  },
+  {
+   "step": "rescue",
+   "model": "@cf/qwen/qwen3.8-27b",
+   "effort": "none",
+   "ms": 245324,
+   "think": 27358,
+   "neurons": 3811.5634977817535,
+   "in": 9680,
+   "out": 11741
+  }
+ ],
+ "storyGroups": [
+  {
+   "scene": "민지가 엄마 생일에 과일 주스를 만드는 장면",
+   "problem": "민지는 엄마 생일에 주스를 만들고 싶어요.",
+   "title": "생일 주스",
+   "story": [
+    "민지는 엄마 생일에 과일 주스를 만들기로 했어요.",
+    "민지는 오렌지와 바나나 재료를 꺼냈어요.",
+    "민지는 재료를 주스기에 넣고 섞었어요.",
+    "민지는 주스를 한 모금 맛보았어요.",
+    "민지는 주스를 엄마에게 대접했어요.",
+    "엄마가 '정말 맛있어!' 하고 환하게 웃었어요."
+   ],
+   "words": [
+    "ingredient",
+    "mix",
+    "taste",
+    "serve"
+   ]
+  },
+  {
+   "scene": "민지가 자전거를 타다 사고를 당하고 엄마에게 사과하는 장면",
+   "problem": "민지는 자전거를 타다 다쳤어요.",
+   "title": "자전거 사고",
+   "story": [
+    "민지는 토요일에 공원에서 자전거를 탔어요.",
+    "민지는 돌에 걸려 넘어져 사고가 났어요.",
+    "민지는 무모하게 타서 엄마에게 사과했어요.",
+    "엄마는 '괜찮아' 하고 민지를 용서했어요.",
+    "엄마가 연고를 발라 주니 민지는 금세 회복했어요.",
+    "민지는 그 뒤로는 헬멧을 쓰고 타기로 했어요."
+   ],
+   "words": [
+    "accident",
+    "apologize",
+    "forgive",
+    "recover"
+   ]
+  },
+  {
+   "scene": "민지가 어지러운 자기 방을 치우는 장면",
+   "problem": "민지의 방이 너무 어지러워요.",
+   "title": "방 정리하기",
+   "story": [
+    "민지는 방이 너무 어지러워서 치우기로 했어요.",
+    "민지는 평소 게으른데 오늘은 힘내서 책상을 치웠어요.",
+    "민지는 책과 문구류를 정리했어요.",
+    "민지는 자주 쓰는 물건을 편리한 자리에 놓았어요.",
+    "민지는 이전의 어지러운 방을 떠올리며 뿌듯했어요.",
+    "엄마가 '와, 깔끔하다!' 하고 칭찬했어요."
+   ],
+   "words": [
+    "lazy",
+    "arrange",
+    "convenient",
+    "previous"
+   ]
+  },
+  {
+   "scene": "비가 와서 축제가 취소되고 교실에서 임시 파티를 하는 장면",
+   "problem": "비가 와서 학교 축제를 못 했어요.",
+   "title": "교실 파티",
+   "story": [
+    "민지는 학교 축제에 가려고 준비했어요.",
+    "선생님이 비 때문에 축제를 취소했어요.",
+    "선생님은 교실에서 임시의 파티를 하기로 했어요.",
+    "선생님은 각 반이 간식을 준비할 것을 요구했어요.",
+    "민지는 교실 파티에 참석했어요.",
+    "민지는 교실 파티도 재밌었다고 했어요."
+   ],
+   "words": [
+    "cancel",
+    "temporary",
+    "require",
+    "attend"
+   ]
+  },
+  {
+   "scene": "민지가 집에 있는 재료로 작은 로봇을 만드는 장면",
+   "problem": "민지는 로봇이 어떻게 움직이는지 궁금해요.",
+   "title": "작은 로봇",
+   "story": [
+    "민지는 과학 시간에 로봇 영상을 보며 눈을 반짝였어요.",
+    "호기심 많은 민지는 로봇이 어떻게 움직이는지 궁금했어요.",
+    "민지는 집에 있는 철사와 고무줄을 모았어요.",
+    "민지는 그것으로 작은 로봇을 발명했어요.",
+    "민지의 로봇이 반에서 인기 있는 장난감이 되었어요.",
+    "친구들이 '나도 만들어 보고 싶어!' 하고 몰려왔어요."
+   ],
+   "words": [
+    "curious",
+    "collect",
+    "invent",
+    "popular"
+   ]
+  },
+  {
+   "scene": "민지가 조용한 방에서 일기를 쓰다가 친구와 갈등을 푸는 장면",
+   "problem": "민지는 친구와 다툰 뒤 마음이 편하지 않아요.",
+   "title": "일기 속 이야기",
+   "story": [
+    "민지는 숙제를 마치고 방에 들어갔어요.",
+    "민지는 조용한 자기 방에서 일기를 썼어요.",
+    "민지는 친구와 다툰 개인적인 이야기를 일기에 적었어요.",
+    "민지는 '친구가 잘못했어' 하고 자기 의견을 썼어요.",
+    "다음 날 친구가 '너가 먼저 화냈어!' 하자 민지는 부인했어요.",
+    "두 사람은 결국 서로에게 미안하다고 했어요."
+   ],
+   "words": [
+    "quiet",
+    "private",
+    "opinion",
+    "deny"
+   ]
+  },
+  {
+   "scene": "민지가 친구와 과자를 나누며 갈등을 해결하는 장면",
+   "problem": "민지는 친구와 과자를 어떻게 나눌지 모르겠어요.",
+   "title": "과자 나누기",
+   "story": [
+    "민지는 친구와 같이 과자 두 개를 나눠 먹으려고 했어요.",
+    "민지는 '내가 한 개, 네가 한 개' 하고 계약을 했어요.",
+    "친구가 '나도 둘 다 먹고 싶어!' 하고 거절했어요.",
+    "민지는 너그럽게 '그래, 둘 다 먹어' 하고 주었어요.",
+    "민지는 자기 몫은 내일 엄마가 사 주면 된다고 해결했어요.",
+    "친구는 '고마워!' 하고 민지에게 웃어 주었어요."
+   ],
+   "words": [
+    "contract",
+    "refuse",
+    "generous",
+    "solve"
+   ]
+  }
+ ],
+ "neurons": 7401,
+ "final": [
+  {
+   "scene": "민지가 엄마 생일에 과일 주스를 만드는 장면",
+   "words": [
+    {
+     "word": "ingredient",
+     "event": "민지는 오렌지와 바나나 재료를 꺼냈어요."
+    },
+    {
+     "word": "mix",
+     "event": "민지는 재료를 주스기에 넣고 섞었어요."
+    },
+    {
+     "word": "taste",
+     "event": "민지는 주스를 한 모금 맛보았어요."
+    },
+    {
+     "word": "serve",
+     "event": "민지는 주스를 엄마에게 대접했어요."
+    }
+   ]
+  },
+  {
+   "scene": "민지가 자전거를 타다 사고를 당하고 엄마에게 사과하는 장면",
+   "words": [
+    {
+     "word": "accident",
+     "event": "민지는 돌에 걸려 넘어져 사고가 났어요."
+    },
+    {
+     "word": "apologize",
+     "event": "민지는 무모하게 타서 엄마에게 사과했어요."
+    },
+    {
+     "word": "forgive",
+     "event": "엄마는 '괜찮아' 하고 민지를 용서했어요."
+    },
+    {
+     "word": "recover",
+     "event": "엄마가 연고를 발라 주니 민지는 금세 회복했어요."
+    }
+   ]
+  },
+  {
+   "scene": "민지가 어지러운 자기 방을 치우는 장면",
+   "words": [
+    {
+     "word": "lazy",
+     "event": "민지는 평소 게으른데 오늘은 힘내서 책상을 치웠어요."
+    },
+    {
+     "word": "arrange",
+     "event": "민지는 책과 문구류를 정리했어요."
+    },
+    {
+     "word": "convenient",
+     "event": "민지는 자주 쓰는 물건을 편리한 자리에 놓았어요."
+    },
+    {
+     "word": "previous",
+     "event": "민지는 이전의 어지러운 방을 떠올리며 뿌듯했어요."
+    }
+   ]
+  },
+  {
+   "scene": "비가 와서 축제가 취소되고 교실에서 임시 파티를 하는 장면",
+   "words": [
+    {
+     "word": "cancel",
+     "event": "선생님이 비 때문에 축제를 취소했어요."
+    },
+    {
+     "word": "temporary",
+     "event": "선생님은 교실에서 임시의 파티를 하기로 했어요."
+    },
+    {
+     "word": "require",
+     "event": "선생님은 각 반이 간식을 준비할 것을 요구했어요."
+    },
+    {
+     "word": "attend",
+     "event": "민지는 교실 파티에 참석했어요."
+    }
+   ]
+  },
+  {
+   "scene": "민지가 집에 있는 재료로 작은 로봇을 만드는 장면",
+   "words": [
+    {
+     "word": "curious",
+     "event": "호기심 많은 민지는 로봇이 어떻게 움직이는지 궁금했어요."
+    },
+    {
+     "word": "collect",
+     "event": "민지는 집에 있는 철사와 고무줄을 모았어요."
+    },
+    {
+     "word": "invent",
+     "event": "민지는 그것으로 작은 로봇을 발명했어요."
+    },
+    {
+     "word": "popular",
+     "event": "민지의 로봇이 반에서 인기 있는 장난감이 되었어요."
+    }
+   ]
+  },
+  {
+   "scene": "민지가 조용한 방에서 일기를 쓰다가 친구와 갈등을 푸는 장면",
+   "words": [
+    {
+     "word": "quiet",
+     "event": "민지는 조용한 자기 방에서 일기를 썼어요."
+    },
+    {
+     "word": "private",
+     "event": "민지는 친구와 다툰 개인적인 이야기를 일기에 적었어요."
+    },
+    {
+     "word": "opinion",
+     "event": "민지는 '친구가 잘못했어' 하고 자기 의견을 썼어요."
+    },
+    {
+     "word": "deny",
+     "event": "다음 날 친구가 '너가 먼저 화냈어!' 하자 민지는 부인했어요."
+    }
+   ]
+  },
+  {
+   "scene": "민지가 친구와 과자를 나누며 갈등을 해결하는 장면",
+   "words": [
+    {
+     "word": "contract",
+     "event": "민지는 '내가 한 개, 네가 한 개' 하고 계약을 했어요."
+    },
+    {
+     "word": "refuse",
+     "event": "친구가 '나도 둘 다 먹고 싶어!' 하고 거절했어요."
+    },
+    {
+     "word": "generous",
+     "event": "민지는 너그럽게 '그래, 둘 다 먹어' 하고 주었어요."
+    },
+    {
+     "word": "solve",
+     "event": "민지는 자기 몫은 내일 엄마가 사 주면 된다고 해결했어요."
+    }
+   ]
+  }
+ ],
+ "patched": [],
+ "leftover": [
+  "predict",
+  "hesitate",
+  "journey"
+ ]
+}

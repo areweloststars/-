@@ -1,0 +1,639 @@
+{
+ "name": "v36-low-1",
+ "title": "단어장 B (시험 묶음 6~10, 31단어) · v36-low-1 (서버 36판, Qwen 3.8 27B 생각 low)",
+ "sets": [
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "model": "@cf/qwen/qwen3.8-27b",
+ "effort": "low",
+ "style": "twist",
+ "words": [
+  [
+   "contract",
+   "계약"
+  ],
+  [
+   "private",
+   "개인적인"
+  ],
+  [
+   "popular",
+   "인기 있는"
+  ],
+  [
+   "arrange",
+   "정리하다"
+  ],
+  [
+   "refuse",
+   "거절하다"
+  ],
+  [
+   "apologize",
+   "사과하다"
+  ],
+  [
+   "temporary",
+   "임시의"
+  ],
+  [
+   "convenient",
+   "편리한"
+  ],
+  [
+   "previous",
+   "이전의"
+  ],
+  [
+   "require",
+   "요구하다"
+  ],
+  [
+   "attend",
+   "참석하다"
+  ],
+  [
+   "cancel",
+   "취소하다"
+  ],
+  [
+   "predict",
+   "예측하다"
+  ],
+  [
+   "lazy",
+   "게으른"
+  ],
+  [
+   "opinion",
+   "의견"
+  ],
+  [
+   "solve",
+   "해결하다"
+  ],
+  [
+   "quiet",
+   "조용한"
+  ],
+  [
+   "deny",
+   "부인하다"
+  ],
+  [
+   "hesitate",
+   "망설이다"
+  ],
+  [
+   "generous",
+   "너그러운"
+  ],
+  [
+   "journey",
+   "여행"
+  ],
+  [
+   "collect",
+   "모으다"
+  ],
+  [
+   "accident",
+   "사고"
+  ],
+  [
+   "forgive",
+   "용서하다"
+  ],
+  [
+   "recover",
+   "회복하다"
+  ],
+  [
+   "invent",
+   "발명하다"
+  ],
+  [
+   "curious",
+   "호기심 많은"
+  ],
+  [
+   "ingredient",
+   "재료"
+  ],
+  [
+   "mix",
+   "섞다"
+  ],
+  [
+   "taste",
+   "맛보다"
+  ],
+  [
+   "serve",
+   "대접하다"
+  ]
+ ],
+ "passes": [
+  {
+   "step": "group",
+   "rescued": true,
+   "groups": [
+    {
+     "scene": "민지가 할머니 생일에 케이크를 만들어요.",
+     "words": [
+      {
+       "word": "ingredient",
+       "event": "민지는 재료를 하나씩 꺼내 놓았어요."
+      },
+      {
+       "word": "mix",
+       "event": "민지는 그것들을 볼에 넣고 잘 섞었어요."
+      },
+      {
+       "word": "taste",
+       "event": "민지는 반죽을 한 입 맛보았어요."
+      },
+      {
+       "word": "serve",
+       "event": "민지는 케이크를 할머니에게 대접했어요."
+      }
+     ]
+    },
+    {
+     "scene": "민지가 거실에서 공을 던지다가 화분을 깨뜨리고 엄마에게 용서를 받아요.",
+     "words": [
+      {
+       "word": "deny",
+       "event": "민지는 '개가 한 거예요' 하고 부인했어요."
+      },
+      {
+       "word": "apologize",
+       "event": "엄마가 '우리 집에는 개가 없는데?' 하고 묻자 민지는 사과했어요."
+      },
+      {
+       "word": "forgive",
+       "event": "엄마가 '다음에는 조심해' 하고 용서했어요."
+      },
+      {
+       "word": "accident",
+       "event": "민지는 그 사고 이후로 거실에서 공을 던지지 않았어요."
+      }
+     ]
+    },
+    {
+     "scene": "민지가 게으름을 이기고 자기 방을 정리해요.",
+     "words": [
+      {
+       "word": "lazy",
+       "event": "민지는 게으른 아이라서 이불로 물건들을 덮어 두었어요."
+      },
+      {
+       "word": "require",
+       "event": "엄마가 '방을 치워라' 하고 요구했어요."
+      },
+      {
+       "word": "arrange",
+       "event": "민지는 옷을 종류별로 나눠서 정리했어요."
+      },
+      {
+       "word": "convenient",
+       "event": "민지는 자주 쓰는 물건을 가까운 서랍에 두는 편리한 방법을 찾았어요."
+      }
+     ]
+    },
+    {
+     "scene": "민지가 학교에서 발표를 해야 하는데 무서워서 망설이다가 결국 발표해요.",
+     "words": [
+      {
+       "word": "hesitate",
+       "event": "민지는 발표대 앞에 서서 망설였어요."
+      },
+      {
+       "word": "refuse",
+       "event": "민지는 '저는 못 해요' 하고 거절했어요."
+      },
+      {
+       "word": "generous",
+       "event": "선생님은 너그러운 사람이라 '괜찮아, 천천히 해' 하고 격려했어요."
+      },
+      {
+       "word": "opinion",
+       "event": "민지는 결국 자기 의견을 말했어요."
+      }
+     ]
+    },
+    {
+     "scene": "민지가 방학에 바다 마을로 여행을 가기 위해 준비해요.",
+     "words": [
+      {
+       "word": "popular",
+       "event": "민지는 인기 있는 바다 마을을 골랐어요."
+      },
+      {
+       "word": "journey",
+       "event": "민지는 그 여행을 준비하기 시작했어요."
+      },
+      {
+       "word": "predict",
+       "event": "민지는 뉴스를 보고 첫날 비가 올 거라고 예측했어요."
+      },
+      {
+       "word": "collect",
+       "event": "민지는 우산과 여벌 옷을 모았어요."
+      }
+     ]
+    },
+    {
+     "scene": "민지가 비 때문에 집에 갇혀서 집 안 물건으로 게임을 만들어 지루함을 해결해요.",
+     "words": [
+      {
+       "word": "curious",
+       "event": "민지는 호기심 많은 아이라서 집 안의 물건들을 이리저리 만져 봤어요."
+      },
+      {
+       "word": "quiet",
+       "event": "민지는 조용한 거실에서 앉아 생각해 봤어요."
+      },
+      {
+       "word": "invent",
+       "event": "민지는 공을 던져서 양말 안에 넣는 게임을 발명했어요."
+      },
+      {
+       "word": "solve",
+       "event": "민지는 밖에 못 나가는 문제를 해결했어요."
+      }
+     ]
+    },
+    {
+     "scene": "민지가 감기에 걸려서 내일 발표를 취소하고 회복한 뒤에 다시 발표해요.",
+     "words": [
+      {
+       "word": "attend",
+       "event": "민지는 내일 학교 발표에 참석해야 했어요."
+      },
+      {
+       "word": "cancel",
+       "event": "민지는 엄마에게 참석을 취소해 달라고 했어요."
+      },
+      {
+       "word": "temporary",
+       "event": "엄마는 민지가 나은 뒤에 발표를 다시 하는 임시의 계획을 세웠어요."
+      },
+      {
+       "word": "recover",
+       "event": "민지는 이틀 뒤에 회복했어요."
+      }
+     ]
+    }
+   ],
+   "problems": [],
+   "missing": [],
+   "leftover": [
+    "contract",
+    "private",
+    "previous"
+   ],
+   "thinking": "을 가기로 했어요. (journey)\n2. 민지는 인기 있는 바다 마을을 골랐어요. (popular)\n3. 민지는 뉴스를 보고 내일 비가 올 거라고 예측했어요. (predict)\n4. 민지는 우산과 여벌 옷을 모으기 시작했어요. (collect)\n5. 엄마가 '잘 준비했네!' 하고 웃었어요.\n6. 민지는 다음 날 행복하게 떠났어요.\n\nWait, sentence 1 has \"여행\" which is the meaning of \"journey.\" But the rule says \"첫 문장과 끝 문장에는 묶음의 단어가 없어요\" - the first and last sentences should not contain the group's words.\n\nLet me fix:\n1. 민지는 방학에 바다로 가기로 했어요.\n2. 민지는 인기 있는 바다 마을을 골랐어요. (popular)\n3. 민지는 뉴스를 보고 내일 비가 올 거라고 예측했어요. (predict)\n4. 민지는 우산과 여벌 옷을 모으기 시작했어요. (collect)\n5. 엄마가 '잘 준비했네!' 하고 웃었어요.\n6. 민지는 다음 날 행복하게 여행을 떠났어요.\n\nWait, now \"여행\" is in the last sentence (sentence 6). The rule says the last sentence shouldn't have the word either.\n\nLet me fix:\n6. 민지는 다음 날 행복하게 떠났어요.\n\nBut then where does \"journey\" go? I need to put it in one of the middle sentences.\n\nLet me restructure:\n1. 민지는 방학에 바다로 가기로 했어요.\n2. 민지는 인기 있는 바다 마을을 여행지로 골랐어요. (popular + journey)\n\nNo, two words in one sentence.\n\nLet me try:\n1. 민지는 방학에 바다로 가기로 했어요.\n2. 민지는 인기 있는 바다 마을을 골랐어요. (popular)\n3. 민지는 그 마을로 여행을 가기로 했어요. (journey)\n\nHmm, this is redundant - sentences 1 and 3 both say they're going to the sea.\n\nLet me try a different structure:\n1. 민지는 방학에 어디를 갈지 고민했어요.\n2. 민지는 인기 있는 바다 마을을 골랐어요. (popular)\n3. 민지는 뉴스를 보고 여행 첫날 비가 올 거라고 예측했어요. (journey + predict)\n\nNo, two words again.\n\nOK let me think differently. What if \"journey\" is in sentence 2 and \"popular\" is elsewhere?\n\n1. 민지는 방학에 바다로 가기로 했어요.\n2. 민지는 그 여행을 준비하기 시작했어요. (journey)\n3. 민지는 인기 있는 바다 마을을 골랐어요. (popular)\n\nHmm, 2→3: \"Started preparing for the trip\" → \"Chose a popular beach village.\" The choosing comes before the preparing logically. Let me swap:\n\n1. 민지는 방학에 바다로 가기로 했어요.\n2. 민지는 인기 있는 바다 마을을 골랐어요. (popular)\n3. 민지는 그 여행을 준비하기 시작했어요. (journey)\n4. 민지는 뉴스를 보고 첫날 비가 올 거라고 예측했어요. (predict)\n5. 민지는 우산과 여벌 옷을 모으기 시작했어요. (collect)\n6. 엄마가 '잘 준비했네!' 하고 웃었어요.\n\nCausal chain:\n1. Decides to go to the sea → 2. Chooses a popular beach village (because going to the sea) → 3. Starts preparing for the trip (because chose a place) → 4. Predicts rain on the first day (because checking weather for the trip) → 5. Collects umbrella and spare clothes (because predicted rain) → 6. Mom praises (because well prepared)\n\nThis works! 6 sentences, 4 words.\n\nCheck:\n- journey (여행): \"그 여행을 준비하기\" ✓\n- popular (인기 있는): \"인기 있는 바다 마을\" ✓\n- predict (예측하다): \"예측했어요\" ✓\n- collect (모으다): \"모으기 시작했어요\" ✓\n\nFirst sentence: \"민지는 방학에 바다로 가기로 했어요\" - no group words. ✓\nLast sentence: \"엄마가 '잘 준비했네!' 하고 웃었어요\" - no group words. ✓\n\n**Group 6: Bored at home**\nWords: curious (호기심 많은), quiet (조용한), invent (발명하다), solve (해결하다)\n\nFrom the memo:\n1. 민지는 비 때문에 밖에 나갈 수 없었어요.\n2. 민지는 호기심 많은 아이라서 집 안의 물건들을 이리저리 만져 봤어요. (curious)\n3. 민지는 조용한 거실에서 앉아 생각해 봤어요. (quiet)\n4. 민지는 양말을 노로 해서 공을 넣는 게임을 발명했어요. (invent)\n5. 민지는 지루한 문제를 해결했어요. (solve)\n6. 엄마가 '재미있겠다!' 하고 같이 놀아 주었어요.\n\nCausal chain:\n1. Can't go outside (rain) → 2. Because curious, fiddles with things → 3. Sits in quiet living room and thinks (because fiddling made them think of something) → 4. Invents a game (because thought about it) → 5. Solves the boredom (because has a game) → 6. Mom joins in (because game is fun)\n\nCheck:\n- curious (호기심 많은): \"호기심 많은 아이라서\" ✓\n- quiet (조용한): \"조용한 거실에서\" ✓\n- invent (발명하다): \"발명했어요\" ✓\n- solve (해결하다): \"해결했어요\" ✓\n\n6 sentences, 4 words. ✓\n\nFirst sentence: no group words. ✓\nLast sentence: no group words. ✓\n\nWait, let me check \"양말을 노로 해서 공을 넣는 게임\" - is this a clear game? \"Using a sock as a goal to put a ball in.\" It's a bit vague. Let me make it clearer: \"민지는 양말에 공을 넣는 게임을 발명했어요\" - a game of putting a ball into a sock. This is simpler and clearer.\n\nActually, \"양말에 공을 넣는 게임\" is still a bit vague - how do you put a ball in a sock as a game? Maybe: \"민지는 양말을 던져서 공을 넣는 게임을 발명했어요\" - a game of throwing a sock to catch a ball? Or \"민지는 공을 던져서 양말 안에 넣는 게임을 발명했어요\" - a game of throwing a ball into a sock.\n\nLet me go with: \"민지는 공을 던져서 양말 안에 넣는 게임을 발명했어요\" - This is clear: throw a ball and try to get it into a sock (like a goal).\n\nLet me also check the 35-character limit for each sentence:\n- \"민지는 호기심 많은 아이라서 집 안의 물건들을 이리저리 만져 봤어요\" - this might be over 35. Let me count: 민지는(3) 호기심(3) 많은(2) 아이라서(4) 집(1) 안의(2) 물건들을(4) 이리저리(4) 만져(2) 봤어요(3) = 28 characters (counting syllables). Actually in Korean, we count characters (글자). Let me count the actual characters: 민지는호기심많은아이라서집안의물건들을이리저리만져봤어요 = 28 characters. Under 35. ✓\n\nWait, I should count more carefully. \"민지는 호기심 많은 아이라서 집 안의 물건들을 이리저리 만져 봤어요\" - let me count each character:\n민(1)지(2)는(3) 호(4)기(5)심(6) 많(7)은(8) 아(9)이(10)라(11)서(12) 집(13) 안(14)의(15) 물(16)건(17)들(18)을(19) 이(20)리(21)저(22)리(23) 만(24)져(25) 봤(26)어(27)요(28) = 28 characters. Under 35. ✓\n\n**Group 7: Sick and canceling**\nWords: attend (참석하다), cancel (취소하다), temporary (임시의), recover (회복하다)\n\nFrom the memo:\n1. 민지는 감기에 걸려서 열이 났어요.\n2. 민지는 내일 학교 발표에 참석해야 했어요. (attend)\n3. 민지는 엄마에게 참석을 취소해 달라고 했어요. (cancel)\n4. 엄마는 민지가 회복한 뒤에 발표를 다시 하는 임시의 계획을 세웠어요. (temporary)\n5. 민지는 이틀 뒤에 회복했어요. (recover)\n6. 민지는 학교에서 발표를 다시 했어요.\n\nWait, sentence 4 has \"회복한\" which contains \"회복\" (recover). But \"회복하다\" is supposed to be in sentence 5. The rule says \"단어마다 한 번씩만 써요\" - each word used only once. If \"회복\" appears in both sentence 4 and 5, that's a problem.\n\nLet me fix sentence 4: \"엄마는 민지가 나은 뒤에 발표를 다시 하는 임시의 계획을 세웠어요\" - using \"나다\" (to get better) instead of \"회복하다.\"\n\nRevised:\n1. 민지는 감기에 걸려서 열이 났어요.\n2. 민지는 내일 학교 발표에 참석해야 했어요. (attend)\n3. 민지는 엄마에게 참석을 취소해 달라고 했어요. (cancel)\n4. 엄마는 민지가 나은 뒤에 발표를 다시 하는 임시의 계획을 세웠어요. (temporary)\n5. 민지는 이틀 뒤에 회복했어요. (recover)\n6. 민지는 학교에서 발표를 다시 했어요.\n\nCausal chain:\n1. Gets sick with fever → 2. Has to attend presentation tomorrow → 3. Asks mom to cancel (because sick) → 4. Mom makes temporary plan to redo later (because cancelled) → 5. Recovers after two days → 6. Does presentation again (because recovered and plan was made)\n\nCheck:\n- attend (참석하다): \"참석해야 했어요\" ✓\n- cancel (취소하다): \"취소해 달라고\" ✓\n\nLet me carefully review each group from the memo and check against all the rules before finalizing.\n\n**Group 1: Cooking**\nWords: ingredient (재료), mix (섞다), taste (맛보다), serve (대접하다)\n\nStory:\n1. 민지는 할머니 생일에 케이크를 만들고 싶었어요.\n2. 민지는 재료를 하나씩 꺼내 놓았어요. (ingredient)\n3. 민지는 재료를 볼에 넣고 섞었어요. (mix)\n4. 민지는 반죽을 한 입 맛보았어요. (taste)\n5. 민지는 케이크를 할머니에게 대접했어요. (serve)\n6. 할머니가 '맛있다!' 하고 웃었어요.\n\nCheck:\n1. Sentence count: 6 sentences, 4 words. 6 = 4 + 2. ✓\n2. First sentence: no group words. ✓ Last sentence: no group words. ✓\n3. Words: 재료 ✓, 섞었어요 ✓, 맛보았어요 ✓, 대접했어요 ✓\n4. Causal chain: wants to make cake → takes out ingredients → mixes → tastes → serves → grandma says delicious. Each step follows from the previous. ✓\n5. All sentences end with ~어요. ✓\n6. \"민지는\" used consistently. ✓\n7. 35 char limit: Let me check each:\n   - \"민지는 할머니 생일에 케이크를 만들고 싶었어요\" = 22 chars ✓\n   - \"민지는 재료를 하나씩 꺼내 놓았어요\" = 15 chars ✓\n   - \"민지는 재료를 볼에 넣고 섞었어요\" = 14 chars ✓\n   - \"민지는 반죽을 한 입 맛보았어요\" = 13 chars ✓\n   - \"민지는 케이크를 할머니에게 대접했어요\" = 17 chars ✓\n   - \"할머니가 '맛있다!' 하고 웃었어요\" = 14 chars ✓\n\nWait, I need to check: \"맛보다\" → \"맛보았어요\" - is this just changing the ending? 맛보다 → 맛보았어요. The base is 맛보다, past tense is 맛보았어요. Yes, just the ending changed. ✓\n\n\"대접하다\" → \"대접했어요\" - just ending changed. ✓\n\nOne issue: sentence 2 and 3 both have \"재료\" - sentence 2 has \"재료를 하나씩 꺼내 놓았어요\" and sentence 3 has \"재료를 볼에 넣고 섞었어요.\" The word \"재료\" appears in both. But \"재료\" is the meaning of \"ingredient\" which is only supposed to be in sentence 2. Having \"재료\" in sentence 3 as well might be confusing.\n\nLet me fix sentence 3: \"민지는 볼에 넣고 섞었어요\" - but this is a bit awkward without an object. How about \"민지는 반죽을 잘 섞었어요\" - Minji mixed the batter well. But then \"반죽\" (batter) appears in sentence 4 too.\n\nActually, let me reconsider. The rule says \"단어마다 한 번씩만 써요\" - each word used only once. This means the English word (and its meaning) should appear only once in the story. So \"재료\" should only appear in sentence 2.\n\nLet me fix:\n3. 민지는 그것들을 볼에 넣고 잘 섞었어요. (mix)\n\n\"그것들\" refers to the ingredients from sentence 2. This avoids repeating \"재료.\"\n\nRevised:\n1. 민지는 할머니 생일에 케이크를 만들고 싶었어요.\n2. 민지는 재료를 하나씩 꺼내 놓았어요. (ingredient)\n3. 민지는 그것들을 볼에 넣고 잘 섞었어요. (mix)\n4. 민지는 반죽을 한 입 맛보았어요. (taste)\n5. 민지는 케이크를 할머니에게 대접했어요. (serve)\n6. 할머니가 '맛있다!' 하고 웃었어요.\n\nThis is better. \"재료\" only appears in sentence 2. ✓\n\n**Group 2: Breaking something**\nWords: accident (사고), deny (부인하다), apologize (사과하다), forgive (용서하다)\n\nStory:\n1. 민지는 거실에서 공을 던지다가 화분을 깨뜨렸어요.\n2. 민지는 '개가 한 거예요' 하고 부인했어요. (deny)\n3. 엄마가 '우리 집에는 개가 없는데?' 하고 묻자 민지는 사과했어요. (apologize)\n4. 엄마가 '다음에는 조심해' 하고 용서했어요. (forgive)\n5. 민지는 그 사고 이후로 거실에서 공을 던지지 않아요. (accident)\n6. 민지는 화분 조각을 치웠어요.\n\nCheck:\n1. 6 sentences, 4 words. 6 = 4 + 2. ✓\n2. First sentence: no group words. ✓ Last sentence: no group words. ✓\n3. Words: 부인했어요 ✓, 사과했어요 ✓, 용서했어요 ✓, 사고 ✓\n4. Causal chain: breaks vase → denies (scared) → mom catches → apologizes → mom forgives → after that accident, doesn't throw in living room → cleans up\n5. All end with ~어요. ✓\n6. 35 char limit:\n   - \"민지는 거실에서 공을 던지다가 화분을 깨뜨렸어요\" = 20 chars ✓\n   - \"민지는 '개가 한 거예요' 하고 부인했어요\" = 16 chars ✓\n   - \"엄마가 '우리 집에는 개가 없는데?' 하고 묻자 민지는 사과했어요\" = 25 chars ✓\n   - \"엄마가 '다음에는 조심해' 하고 용서했어요\" = 17 chars ✓\n   - \"민지는 그 사고 이후로 거실에서 공을 던지지 않아요\" = 21 chars ✓\n   - \"민지는 화분 조각을 치웠어요\" = 12 chars ✓\n\nWait, sentence 5: \"민지는 그 사고 이후로 거실에서 공을 던지지 않아요\" - this is a habitual statement (doesn't throw anymore). It's a result/lesson from the experience. The causal connection from sentence 4 (mom forgave) to sentence 5 (doesn't throw anymore) is: because the whole incident happened (and mom forgave), Minji learns the lesson. This is acceptable.\n\nBut actually, let me reconsider the causal chain more carefully. The rule says \"다음 일은 앞 일 때문에 일어나요.\" Sentence 4 → 5: \"Mom forgave\" → \"Minji doesn't throw in living room anymore.\" The reason Minji doesn't throw is because of the whole incident (the accident), not specifically because mom forgave. But the accident is mentioned in sentence 5 itself (\"그 사고 이후로\"). So the causal link is: the whole sequence of events (culminating in being forgiven) led to the lesson. I think this is acceptable.\n\nActually, I realize there might be an issue. The rule says the first and last sentences should NOT contain the group's words. Let me double-check:\n- First: \"민지는 거실에서 공을 던지다가 화분을 깨뜨렸어요\" - no group words (사고, 부인, 사과, 용서). ✓\n- Last: \"민지는 화분 조각을 치웠어요\" - no group words. ✓\n\nGood.\n\n**Group 3: Cleaning/organizing**\nWords: lazy (게으른), arrange (정리하다), require (요구하다), convenient (편리한)\n\nStory:\n1. 민지는 방이 어질러져 있었어요.\n2. 민지는 게으른 아이라서 이불로 물건들을 덮어 두었어요. (lazy)\n3. 엄마가 '방을 치워라' 하고 요구했어요. (require)\n4. 민지는 옷을 종류별로 나눠서 정리했어요. (arrange)\n5. 민지는 자주 쓰는 물건을 가까운 서랍에 두는 편리한 방법을 찾았어요. (convenient)\n6. 방이 깨끗해져서 엄마가 '잘했어!' 하고 웃었어요.\n\nCheck:\n1. 6 sentences, 4 words. 6 = 4 + 2. ✓\n2. First: no group words. ✓ Last: no group words. ✓\n3. Words: 게으른 ✓, 요구했어요 ✓, 정리했어요 ✓, 편리한 ✓\n4. Causal chain: room messy → lazy, covers with blanket → mom requires cleaning → arranges clothes → finds convenient method → room is clean, mom praises\n5. All end with ~어요. ✓\n6. 35 char limit:\n   - \"민지는 방이 어질러져 있었어요\" = 13 chars ✓\n   - \"민지는 게으른 아이라서 이불로 물건들을 덮어 두었어요\" = 22 chars ✓\n   - \"엄마가 '방을 치워라' 하고 요구했어요\" = 15 chars ✓\n   - \"민지는 옷을 종류별로 나눠서 정리했어요\" = 17 chars ✓\n   - \"민지는 자주 쓰는 물건을 가까운 서랍에 두는 편리한 방법을 찾았어요\" = 27 chars ✓\n   - \"방이 깨끗해져서 엄마가 '잘했어!' 하고 웃었어요\" = 20 chars ✓\n\nCausal chain check:\n1→2: Room is messy → because lazy, covers with blanket. ✓ (The mess is the context, laziness is the reason for not cleaning)\n2→3: Covers with blanket → mom requires cleaning. ✓ (Mom sees the mess and demands cleaning)\n3→4: Mom requires → arranges clothes. ✓ (Responds to the demand)\n4→5: Arranges clothes → finds convenient method. ✓ (Continues organizing, finds a better way)\n5→6: Convenient method → room is clean, mom praises. ✓ (Result of all the organizing)\n\nThis looks good!\n\n**Group 4: Class presentation**\nWords: hesitate (망설이다), refuse (거절하다), generous (너그러운), opinion (의견)\n\nStory:\n1. 민지는 발표를 해야 했어요.\n2. 민지는 발표대 앞에 서서 망설였어요. (hesitate)\n3. 민지는 '저는 못 해요' 하고 거절했어요. (refuse)\n4. 선생님은 너그러운 사람이라 '괜찮아, 천천히 해' 하고 격려했어요. (generous)\n5. 민지는 결국 자기 의견을 말했어요. (opinion)\n6. 친구들이 박수를 쳐 주었어요.\n\nCheck:\n1. 6 sentences, 4 words. 6 = 4 + 2. ✓\n2. First: no group words. ✓ Last: no group words. ✓\n3. Words: 망설였어요 ✓, 거절했어요 ✓, 너그러운 ✓, 의견 ✓\n4. Causal chain: has to present → hesitates → refuses → teacher encourages (showing generosity) → speaks opinion → friends clap\n5. All end with ~어요. ✓\n6. 35 char limit:\n   - \"민지는 발표를 해야 했어요\" = 11 chars ✓\n   - \"민지는 발표대 앞에 서서 망설였어요\" = 15 chars ✓\n   - \"민지는 '저는 못 해요' 하고 거절했어요\" = 16 chars ✓\n   - \"선생님은 너그러운 사람이라 '괜찮아, 천천히 해' 하고 격려했어요\" = 27 chars ✓\n   - \"민지는 결국 자기 의견을 말했어요\" = 14 chars ✓\n   - \"친구들이 박수를 쳐 주었어요\" = 12 chars ✓\n\nCausal chain:\n1→2: Has to present → hesitates (nervous). ✓\n2→3: Hesitates → refuses (hesitation leads to wanting to give up). ✓\n3→4: Refuses → teacher encourages (responds to the refusal with kindness, showing generosity). ✓\n4→5: Teacher encourages → speaks opinion (encouragement gives confidence). ✓\n5→6: Speaks opinion → friends clap (response to the presentation). ✓\n\nFor \"generous\": The rule says \"성질을 나타내는 뜻 낱말로 날짜·날·요일·시간을 꾸미지 않아요\" - not applicable. \"성질을 나타내는 뜻 낱말 앞에는 그 성격이 드러날 일\" - the generosity is shown by encouraging instead of scolding. ✓\n\nWait, I need to check: \"너그러운\" is a character trait. The rule says \"성격 뜻 낱말은 그 성격이 정말 그 행동을 하게 만들 때만 까닭으로 써요.\" Here, \"선생님은 너그러운 사람이라\" - because the teacher is a generous person, they encourage. This makes sense - a generous/kind teacher would encourage rather than scold a child who refuses. ✓\n\n**Group 5: Trip planning**\nWords: journey (여행), popular (인기 있는), predict (예측하다), collect (모으다)\n\nStory:\n1. 민지는 방학에 바다로 가기로 했어요.\n2. 민지는 인기 있는 바다 마을을 골랐어요. (popular)\n3. 민지는 그 여행을 준비하기 시작했어요. (journey)\n4. 민지는 뉴스를 보고 첫날 비가 올 거라고 예측했어요. (predict)\n5. 민지는 우산과 여벌 옷을 모으기 시작했어요. (collect)\n6. 엄마가 '잘 준비했네!' 하고 웃었어요.\n\nCheck:\n1. 6 sentences, 4 words. 6 = 4 + 2. ✓\n2. First: no group words. ✓ Last: no group words. ✓\n3. Words: 인기 있는 ✓, 여행 ✓, 예측했어요 ✓, 모으기 시작했어요 ✓\n4. Causal chain: decides to go to sea → chooses popular beach village → starts preparing for trip → predicts rain → collects umbrella and clothes → mom praises\n5. All end with ~어요. ✓\n6. 35 char limit:\n   - \"민지는 방학에 바다로 가기로 했어요\" = 15 chars ✓\n   - \"민지는 인기 있는 바다 마을을 골랐어요\" = 17 chars ✓\n   - \"민지는 그 여행을 준비하기 시작했어요\" = 16 chars ✓\n   - \"민지는 뉴스를 보고 첫날 비가 올 거라고 예측했어요\" = 21 chars ✓\n   - \"민지는 우산과 여벌 옷을 모으기 시작했어요\" = 18 chars ✓\n   - \"엄마가 '잘 준비했네!' 하고 웃었어요\" = 15 chars ✓\n\nCausal chain:\n1→2: Decides to go to sea → chooses a popular beach village. ✓\n2→3: Chooses village → starts preparing for the trip. ✓\n3→4: Preparing for trip → checks news, predicts rain. ✓ (part of preparation)\n4→5: Predicts rain → collects umbrella and spare clothes. ✓ (responds to prediction)\n5→6: Well prepared → mom praises. ✓\n\nWait, \"예측하다\" - \"예측했어요\" is the past tense. The base is 예측하다 → 예측했어요. Just the ending changed. ✓\n\n\"인기 있는\" - this is the given meaning. \"인기 있는 바다 마을\" - a popular beach village. ✓\n\n\"모으다\" → \"모으기 시작했어요\" - this is \"모으다\" with the ending changed to \"모으기 시작했어요.\" Wait, is this just changing the ending? The base verb is 모으다. \"모으기 시작했어요\" is a compound construction (start to collect). The rule says \"끝만 바꾼\" (only the ending changed). Is \"모으기 시작했어요\" just a changed ending? \n\nHmm, \"모으다\" → \"모으기 시작했어요\" - this adds \"시작했어요\" which is more than just changing the ending. The rule says \"끝(어미)만 바꿔요 (겁먹다 → 겁먹었어요·겁먹어서).\" So it should be like \"모았어요\" or \"모으고 있어요\" etc. \"모으기 시작했어요\" adds a new verb \"시작하다\" which might be considered more than just changing the ending.\n\nLet me change to: \"민지는 우산과 여벌 옷을 모았어요\" - Minji collected an umbrella and spare clothes. This is just \"모으다\" → \"모았어요\" (past tense). ✓\n\nRevised sentence 5: \"민지는 우산과 여벌 옷을 모았어요\"\n\nLet me recount: 민(1)지(2)는(3) 우(4)산(5)과(6) 여(7)벌(8) 옷(9)을(10) 모(11)았(12)어(13)요(14) = 14 chars. ✓\n\n**Group 6: Bored at home**\nWords: curious (호기심 많은), quiet (조용한), invent (발명하다), solve (해결하다)\n\nStory:\n1. 민지는 비 때문에 밖에 나갈 수 없었어요.\n2. 민지는 호기심 많은 아이라서 집 안의 물건들을 이리저리 만져 봤어요. (curious)\n3. 민지는 조용한 거실에서 앉아 생각해 봤어요. (quiet)\n4. 민지는 공을 던져서 양말 안에 넣는 게임을 발명했어요. (invent)\n5. 민지는 지루한 문제를 해결했어요. (solve)\n6. 엄마가 '재미있겠다!' 하고 같이 놀아 주었어요.\n\nCheck:\n1. 6 sentences, 4 words. 6 = 4 + 2. ✓\n2. First: no group words. ✓ Last: no group words. ✓\n3. Words: 호기심 많은 ✓, 조용한 ✓, 발명했어요 ✓, 해결했어요 ✓\n4. Causal chain: can't go outside → because curious, fiddles with things → sits in quiet room and thinks → invents game → solves boredom → mom joins in\n5. All end with ~어요. ✓\n6. 35 char limit:\n   - \"민지는 비 때문에 밖에 나갈 수 없었어요\" = 16 chars ✓\n   - \"민지는 호기심 많은 아이라서 집 안의 물건들을 이리저리 만져 봤어요\" = 28 chars ✓\n   - \"민지는 조용한 거실에서 앉아 생각해 봤어요\" = 18 chars ✓\n   - \"민지는 공을 던져서 양말 안에 넣는 게임을 발명했어요\" = 22 chars ✓\n   - \"민지는 지루한 문제를 해결했어요\" = 14 chars ✓\n   - \"엄마가 '재미있겠다!' 하고 같이 놀아 주었어요\" = 20 chars ✓\n\nCausal chain:\n1→2: Can't go outside → because curious, fiddles with things. ✓\n2→3: Fiddles with things → sits in quiet room and thinks. Hmm, why would fiddling with things lead to sitting in a quiet room and thinking? The connection is a bit weak. Maybe: after fiddling with things, Minji gets an idea and goes to the quiet living room to think it through.\n\nLet me add a causal link: \"민지는 호기심 많은 아이라서 집 안의 물건들을 이리저리 만져 봤어요.\" → \"그런데 양말을 보자 아이디어가 떠올랐어요.\" → \"민지는 조용한 거실에서 앉아 생각해 봤어요.\"\n\nBut that adds a sentence. Let me see if I can make it work with 7 sentences (4 words + 3 extra = 7, which is within 4+2 to 4+5 range).\n\nActually, 6 sentences = 4 + 2, which is the minimum. I could go up to 4 + 5 = 9. Let me add one:\n\n1. 민지는 비 때문에 밖에 나갈 수 없었어요.\n2. 민지는 호기심 많은 아이라서 집 안의 물건들을 이리저리 만져 봤어요. (curious)\n3. 양말을 보자 아이디어가 떠올랐어요.\n4. 민지는 조용한 거실에서 앉아 생각해 봤어요. (quiet)\n5. 민지는 공을 던져서 양말 안에 넣는 게임을 발명했어요. (invent)\n6. 민지는 지루한 문제를 해결했어요. (solve)\n7. 엄마가 '재미있겠다!' 하고 같이 놀아 주었어요.\n\n7 sentences = 4 + 3. ✓\n\nCausal chain:\n1→2: Can't go outside → because curious, fiddles with things. ✓\n2→3: Fiddles with things → sees a sock, gets an idea. ✓\n3→4: Gets an idea → goes to quiet room to think it through. ✓\n4→5: Thinks it through → invents the game. ✓\n5→6: Invents game → solves the boredom problem. ✓\n6→7: Has a fun game → mom joins in. ✓\n\nThis is better! The causal chain is clearer.\n\nWait, but \"지루한 문제를 해결했어요\" - \"solved the boring problem.\" What is the \"boring problem\"? It's the boredom of being stuck inside. This is a bit abstract for a child's story. Let me make it more concrete: \"민지는 지루함을 해결했어요\" - solved the boredom. Or \"민지는 할 일이 없다는 문제를 해결했어요\" - solved the problem of having nothing to do.\n\nActually, \"지루한 문제\" is a bit odd. Let me use: \"민지는 지루함을 해결했어요\" - solved the boredom. This is more natural.\n\nHmm, but \"지루함\" (boredom) as a \"문제\" (problem) that gets \"해결\" (solved) - is this natural? \"지루함을 해결하다\" - to solve boredom. It's a bit of a stretch but acceptable in Korean. Actually, more naturally it would be \"지루함을 잊었어요\" (forgot about boredom) but that's not \"해결하다.\"\n\nLet me try: \"민지는 밖에 못 나가는 문제를 해결했어요\" - solved the problem of not being able to go outside. This is more concrete and connects back to sentence 1.\n\nRevised:\n1. 민지는 비 때문에 밖에 나갈 수 없었어요.\n2. 민지는 호기심 많은 아이라서 집 안의 물건들을 이리저리 만져 봤어요. (curious)\n3. 양말을 보자 아이디어가 떠올랐어요.\n4. 민지는 조용한 거실에서 앉아 생각해 봤어요. (quiet)\n5. 민지는 공을 던져서 양말 안에 넣는 게임을 발명했어요. (invent)\n6. 민지는 밖에 못 나가는 문제를 해결했어요. (solve)\n7. 엄마가 '재미있겠다!' 하고 같이 놀아 주었어요.\n\nCausal chain:\n1→2: Can't go outside → fiddles with things (curious). ✓\n2→3: Fiddles → sees sock, gets idea. ✓\n3→4: Gets idea → thinks in quiet room. ✓\n4→5: Thinks → invents game. ✓\n5→6: Invents game → solves the problem of being stuck inside. ✓\n6→7: Has fun game → mom joins. ✓\n\nThis works well!\n\nCheck 35 char limit for sentence 6: \"민지는 밖에 못 나가는 문제를 해결했어요\" = 17 chars. ✓\n\n**Group 7: Sick and canceling**\nWords: attend (참석하다), cancel (취소하다), temporary (임시의), recover (회복하다)\n\nStory:\n1. 민지는 감기에 걸려서 열이 났어요.\n2. 민지는 내일 학교 발표에 참석해야 했어요. (attend)\n3. 민지는 엄마에게 참석을 취소해 달라고 했어요. (cancel)\n4. 엄마는 민지가 나은 뒤에 발표를 다시 하는 임시의 계획을 세웠어요. (temporary)\n5. 민지는 이틀 뒤에 회복했어요. (recover)\n6. 민지는 학교에서 발표를 다시 했어요.\n\nCheck:\n1. 6 sentences, 4 words. 6 = 4 + 2. ✓\n2. First: no group words. ✓ Last: no group words. ✓\n3. Words: 참석해야 했어요 ✓, 취소해 달라고 했어요 ✓, 임시의 ✓, 회복했어요 ✓\n4. Causal chain: gets sick → has to attend presentation → asks to cancel → mom makes temporary plan → recovers → does presentation again\n5. All end with ~어요. ✓",
+   "raw": "{\"groups\":[{\"scene\":\"민지가 할머니 생일에 케이크를 만들어요.\",\"problem\":\"민지는 할머니 생일에 케이크를 만들어 드리고 싶었어요.\",\"title\":\"할머니 생일 케이크\",\"story\":[\"민지는 할머니 생일에 케이크를 만들고 싶었어요.\",\"민지는 재료를 하나씩 꺼내 놓았어요.\",\"민지는 그것들을 볼에 넣고 잘 섞었어요.\",\"민지는 반죽을 한 입 맛보았어요.\",\"민지는 케이크를 할머니에게 대접했어요.\",\"할머니가 '맛있다!' 하고 웃었어요.\"],\"words\":[{\"word\":\"ingredient\",\"event\":\"민지는 재료를 하나씩 꺼내 놓았어요.\"},{\"word\":\"mix\",\"event\":\"민지는 그것들을 볼에 넣고 잘 섞었어요.\"},{\"word\":\"taste\",\"event\":\"민지는 반죽을 한 입 맛보았어요.\"},{\"word\":\"serve\",\"event\":\"민지는 케이크를 할머니에게 대접했어요.\"}]},{\"scene\":\"민지가 거실에서 공을 던지다가 화분을 깨뜨리고 엄마에게 용서를 받아요.\",\"problem\":\"민지는 화분을 깨뜨리고 엄마에게 혼날까 봐 두려웠어요.\",\"title\":\"깨진 화분\",\"story\":[\"민지는 거실에서 공을 던지다가 화분을 깨뜨렸어요.\",\"민지는 '개가 한 거예요' 하고 부인했어요.\",\"엄마가 '우리 집에는 개가 없는데?' 하고 묻자 민지는 사과했어요.\",\"엄마가 '다음에는 조심해' 하고 용서했어요.\",\"민지는 그 사고 이후로 거실에서 공을 던지지 않았어요.\",\"민지는 화분 조각을 치웠어요.\"],\"words\":[{\"word\":\"deny\",\"event\":\"민지는 '개가 한 거예요' 하고 부인했어요.\"},{\"word\":\"apologize\",\"event\":\"엄마가 '우리 집에는 개가 없는데?' 하고 묻자 민지는 사과했어요.\"},{\"word\":\"forgive\",\"event\":\"엄마가 '다음에는 조심해' 하고 용서했어요.\"},{\"word\":\"accident\",\"event\":\"민지는 그 사고 이후로 거실에서 공을 던지지 않았어요.\"}]},{\"scene\":\"민지가 게으름을 이기고 자기 방을 정리해요.\",\"problem\":\"민지는 방이 어질러졌는데 치울 엄두가 나지 않았어요.\",\"title\":\"방 정리하기\",\"story\":[\"민지는 방이 어질러져 있었어요.\",\"민지는 게으른 아이라서 이불로 물건들을 덮어 두었어요.\",\"엄마가 '방을 치워라' 하고 요구했어요.\",\"민지는 옷을 종류별로 나눠서 정리했어요.\",\"민지는 자주 쓰는 물건을 가까운 서랍에 두는 편리한 방법을 찾았어요.\",\"방이 깨끗해져서 엄마가 '잘했어!' 하고 웃었어요.\"],\"words\":[{\"word\":\"lazy\",\"event\":\"민지는 게으른 아이라서 이불로 물건들을 덮어 두었어요.\"},{\"word\":\"require\",\"event\":\"엄마가 '방을 치워라' 하고 요구했어요.\"},{\"word\":\"arrange\",\"event\":\"민지는 옷을 종류별로 나눠서 정리했어요.\"},{\"word\":\"convenient\",\"event\":\"민지는 자주 쓰는 물건을 가까운 서랍에 두는 편리한 방법을 찾았어요.\"}]},{\"scene\":\"민지가 학교에서 발표를 해야 하는데 무서워서 망설이다가 결국 발표해요.\",\"problem\":\"민지는 친구들 앞에서 발표하는 게 너무 무서웠어요.\",\"title\":\"무서운 발표\",\"story\":[\"민지는 발표를 해야 했어요.\",\"민지는 발표대 앞에 서서 망설였어요.\",\"민지는 '저는 못 해요' 하고 거절했어요.\",\"선생님은 너그러운 사람이라 '괜찮아, 천천히 해' 하고 격려했어요.\",\"민지는 결국 자기 의견을 말했어요.\",\"친구들이 박수를 쳐 주었어요.\"],\"words\":[{\"word\":\"hesitate\",\"event\":\"민지는 발표대 앞에 서서 망설였어요.\"},{\"word\":\"refuse\",\"event\":\"민지는 '저는 못 해요' 하고 거절했어요.\"},{\"word\":\"generous\",\"event\":\"선생님은 너그러운 사람이라 '괜찮아, 천천히 해' 하고 격려했어요.\"},{\"word\":\"opinion\",\"event\":\"민지는 결국 자기 의견을 말했어요.\"}]},{\"scene\":\"민지가 방학에 바다 마을로 여행을 가기 위해 준비해요.\",\"problem\":\"민지는 방학 여행에 잘 준비하고 싶었어요.\",\"title\":\"바다 여행 준비\",\"story\":[\"민지는 방학에 바다로 가기로 했어요.\",\"민지는 인기 있는 바다 마을을 골랐어요.\",\"민지는 그 여행을 준비하기 시작했어요.\",\"민지는 뉴스를 보고 첫날 비가 올 거라고 예측했어요.\",\"민지는 우산과 여벌 옷을 모았어요.\",\"엄마가 '잘 준비했네!' 하고 웃었어요.\"],\"words\":[{\"word\":\"popular\",\"event\":\"민지는 인기 있는 바다 마을을 골랐어요.\"},{\"word\":\"journey\",\"event\":\"민지는 그 여행을 준비하기 시작했어요.\"},{\"word\":\"predict\",\"event\":\"민지는 뉴스를 보고 첫날 비가 올 거라고 예측했어요.\"},{\"word\":\"collect\",\"event\":\"민지는 우산과 여벌 옷을 모았어요.\"}]},{\"scene\":\"민지가 비 때문에 집에 갇혀서 집 안 물건으로 게임을 만들어 지루함을 해결해요.\",\"problem\":\"민지는 비 때문에 집에 갇혀서 지루했어요.\",\"title\":\"집에서 게임\",\"story\":[\"민지는 비 때문에 밖에 나갈 수 없었어요.\",\"민지는 호기심 많은 아이라서 집 안의 물건들을 이리저리 만져 봤어요.\",\"양말을 보자 아이디어가 떠올랐어요.\",\"민지는 조용한 거실에서 앉아 생각해 봤어요.\",\"민지는 공을 던져서 양말 안에 넣는 게임을 발명했어요.\",\"민지는 밖에 못 나가는 문제를 해결했어요.\",\"엄마가 '재미있겠다!' 하고 같이 놀아 주었어요.\"],\"words\":[{\"word\":\"curious\",\"event\":\"민지는 호기심 많은 아이라서 집 안의 물건들을 이리저리 만져 봤어요.\"},{\"word\":\"quiet\",\"event\":\"민지는 조용한 거실에서 앉아 생각해 봤어요.\"},{\"word\":\"invent\",\"event\":\"민지는 공을 던져서 양말 안에 넣는 게임을 발명했어요.\"},{\"word\":\"solve\",\"event\":\"민지는 밖에 못 나가는 문제를 해결했어요.\"}]},{\"scene\":\"민지가 감기에 걸려서 내일 발표를 취소하고 회복한 뒤에 다시 발표해요.\",\"problem\":\"민지는 감기에 걸렸는데 내일 발표가 있었어요.\",\"title\":\"감기와 발표\",\"story\":[\"민지는 감기에 걸려서 열이 났어요.\",\"민지는 내일 학교 발표에 참석해야 했어요.\",\"민지는 엄마에게 참석을 취소해 달라고 했어요.\",\"엄마는 민지가 나은 뒤에 발표를 다시 하는 임시의 계획을 세웠어요.\",\"민지는 이틀 뒤에 회복했어요.\",\"민지는 학교에서 발표를 다시 했어요.\"],\"words\":[{\"word\":\"attend\",\"event\":\"민지는 내일 학교 발표에 참석해야 했어요.\"},{\"word\":\"cancel\",\"event\":\"민지는 엄마에게 참석을 취소해 달라고 했어요.\"},{\"word\":\"temporary\",\"event\":\"엄마는 민지가 나은 뒤에 발표를 다시 하는 임시의 계획을 세웠어요.\"},{\"word\":\"recover\",\"event\":\"민지는 이틀 뒤에 회복했어요.\"}]}],\"leftover\":[\"contract\",\"private\",\"previous\"]}"
+  }
+ ],
+ "stories": [],
+ "steps": [
+  {
+   "step": "group",
+   "model": "@cf/qwen/qwen3.8-27b",
+   "effort": "low",
+   "ms": 300650,
+   "think": 29673,
+   "neurons": 0.290909081697464,
+   "in": 0,
+   "out": 1
+  },
+  {
+   "step": "continue1",
+   "model": "@cf/qwen/qwen3.8-27b",
+   "effort": "low",
+   "ms": 300484,
+   "think": 16716,
+   "neurons": 0.290909081697464,
+   "in": 0,
+   "out": 1
+  },
+  {
+   "step": "continue2",
+   "model": "@cf/qwen/qwen3.8-27b",
+   "effort": "low",
+   "ms": 301020,
+   "think": 14177,
+   "neurons": 0.290909081697464,
+   "in": 0,
+   "out": 1
+  },
+  {
+   "step": "rescue",
+   "model": "@cf/qwen/qwen3.8-27b",
+   "effort": "none",
+   "ms": 207842,
+   "think": 18403,
+   "neurons": 2757.877183288336,
+   "in": 10341,
+   "out": 8026
+  }
+ ],
+ "storyGroups": [
+  {
+   "scene": "민지가 할머니 생일에 케이크를 만들어요.",
+   "problem": "민지는 할머니 생일에 케이크를 만들어 드리고 싶었어요.",
+   "title": "할머니 생일 케이크",
+   "story": [
+    "민지는 할머니 생일에 케이크를 만들고 싶었어요.",
+    "민지는 재료를 하나씩 꺼내 놓았어요.",
+    "민지는 그것들을 볼에 넣고 잘 섞었어요.",
+    "민지는 반죽을 한 입 맛보았어요.",
+    "민지는 케이크를 할머니에게 대접했어요.",
+    "할머니가 '맛있다!' 하고 웃었어요."
+   ],
+   "words": [
+    "ingredient",
+    "mix",
+    "taste",
+    "serve"
+   ]
+  },
+  {
+   "scene": "민지가 거실에서 공을 던지다가 화분을 깨뜨리고 엄마에게 용서를 받아요.",
+   "problem": "민지는 화분을 깨뜨리고 엄마에게 혼날까 봐 두려웠어요.",
+   "title": "깨진 화분",
+   "story": [
+    "민지는 거실에서 공을 던지다가 화분을 깨뜨렸어요.",
+    "민지는 '개가 한 거예요' 하고 부인했어요.",
+    "엄마가 '우리 집에는 개가 없는데?' 하고 묻자 민지는 사과했어요.",
+    "엄마가 '다음에는 조심해' 하고 용서했어요.",
+    "민지는 그 사고 이후로 거실에서 공을 던지지 않았어요.",
+    "민지는 화분 조각을 치웠어요."
+   ],
+   "words": [
+    "deny",
+    "apologize",
+    "forgive",
+    "accident"
+   ]
+  },
+  {
+   "scene": "민지가 게으름을 이기고 자기 방을 정리해요.",
+   "problem": "민지는 방이 어질러졌는데 치울 엄두가 나지 않았어요.",
+   "title": "방 정리하기",
+   "story": [
+    "민지는 방이 어질러져 있었어요.",
+    "민지는 게으른 아이라서 이불로 물건들을 덮어 두었어요.",
+    "엄마가 '방을 치워라' 하고 요구했어요.",
+    "민지는 옷을 종류별로 나눠서 정리했어요.",
+    "민지는 자주 쓰는 물건을 가까운 서랍에 두는 편리한 방법을 찾았어요.",
+    "방이 깨끗해져서 엄마가 '잘했어!' 하고 웃었어요."
+   ],
+   "words": [
+    "lazy",
+    "require",
+    "arrange",
+    "convenient"
+   ]
+  },
+  {
+   "scene": "민지가 학교에서 발표를 해야 하는데 무서워서 망설이다가 결국 발표해요.",
+   "problem": "민지는 친구들 앞에서 발표하는 게 너무 무서웠어요.",
+   "title": "무서운 발표",
+   "story": [
+    "민지는 발표를 해야 했어요.",
+    "민지는 발표대 앞에 서서 망설였어요.",
+    "민지는 '저는 못 해요' 하고 거절했어요.",
+    "선생님은 너그러운 사람이라 '괜찮아, 천천히 해' 하고 격려했어요.",
+    "민지는 결국 자기 의견을 말했어요.",
+    "친구들이 박수를 쳐 주었어요."
+   ],
+   "words": [
+    "hesitate",
+    "refuse",
+    "generous",
+    "opinion"
+   ]
+  },
+  {
+   "scene": "민지가 방학에 바다 마을로 여행을 가기 위해 준비해요.",
+   "problem": "민지는 방학 여행에 잘 준비하고 싶었어요.",
+   "title": "바다 여행 준비",
+   "story": [
+    "민지는 방학에 바다로 가기로 했어요.",
+    "민지는 인기 있는 바다 마을을 골랐어요.",
+    "민지는 그 여행을 준비하기 시작했어요.",
+    "민지는 뉴스를 보고 첫날 비가 올 거라고 예측했어요.",
+    "민지는 우산과 여벌 옷을 모았어요.",
+    "엄마가 '잘 준비했네!' 하고 웃었어요."
+   ],
+   "words": [
+    "popular",
+    "journey",
+    "predict",
+    "collect"
+   ]
+  },
+  {
+   "scene": "민지가 비 때문에 집에 갇혀서 집 안 물건으로 게임을 만들어 지루함을 해결해요.",
+   "problem": "민지는 비 때문에 집에 갇혀서 지루했어요.",
+   "title": "집에서 게임",
+   "story": [
+    "민지는 비 때문에 밖에 나갈 수 없었어요.",
+    "민지는 호기심 많은 아이라서 집 안의 물건들을 이리저리 만져 봤어요.",
+    "양말을 보자 아이디어가 떠올랐어요.",
+    "민지는 조용한 거실에서 앉아 생각해 봤어요.",
+    "민지는 공을 던져서 양말 안에 넣는 게임을 발명했어요.",
+    "민지는 밖에 못 나가는 문제를 해결했어요.",
+    "엄마가 '재미있겠다!' 하고 같이 놀아 주었어요."
+   ],
+   "words": [
+    "curious",
+    "quiet",
+    "invent",
+    "solve"
+   ]
+  },
+  {
+   "scene": "민지가 감기에 걸려서 내일 발표를 취소하고 회복한 뒤에 다시 발표해요.",
+   "problem": "민지는 감기에 걸렸는데 내일 발표가 있었어요.",
+   "title": "감기와 발표",
+   "story": [
+    "민지는 감기에 걸려서 열이 났어요.",
+    "민지는 내일 학교 발표에 참석해야 했어요.",
+    "민지는 엄마에게 참석을 취소해 달라고 했어요.",
+    "엄마는 민지가 나은 뒤에 발표를 다시 하는 임시의 계획을 세웠어요.",
+    "민지는 이틀 뒤에 회복했어요.",
+    "민지는 학교에서 발표를 다시 했어요."
+   ],
+   "words": [
+    "attend",
+    "cancel",
+    "temporary",
+    "recover"
+   ]
+  }
+ ],
+ "neurons": 2759,
+ "final": [
+  {
+   "scene": "민지가 할머니 생일에 케이크를 만들어요.",
+   "words": [
+    {
+     "word": "ingredient",
+     "event": "민지는 재료를 하나씩 꺼내 놓았어요."
+    },
+    {
+     "word": "mix",
+     "event": "민지는 그것들을 볼에 넣고 잘 섞었어요."
+    },
+    {
+     "word": "taste",
+     "event": "민지는 반죽을 한 입 맛보았어요."
+    },
+    {
+     "word": "serve",
+     "event": "민지는 케이크를 할머니에게 대접했어요."
+    }
+   ]
+  },
+  {
+   "scene": "민지가 거실에서 공을 던지다가 화분을 깨뜨리고 엄마에게 용서를 받아요.",
+   "words": [
+    {
+     "word": "deny",
+     "event": "민지는 '개가 한 거예요' 하고 부인했어요."
+    },
+    {
+     "word": "apologize",
+     "event": "엄마가 '우리 집에는 개가 없는데?' 하고 묻자 민지는 사과했어요."
+    },
+    {
+     "word": "forgive",
+     "event": "엄마가 '다음에는 조심해' 하고 용서했어요."
+    },
+    {
+     "word": "accident",
+     "event": "민지는 그 사고 이후로 거실에서 공을 던지지 않았어요."
+    }
+   ]
+  },
+  {
+   "scene": "민지가 게으름을 이기고 자기 방을 정리해요.",
+   "words": [
+    {
+     "word": "lazy",
+     "event": "민지는 게으른 아이라서 이불로 물건들을 덮어 두었어요."
+    },
+    {
+     "word": "require",
+     "event": "엄마가 '방을 치워라' 하고 요구했어요."
+    },
+    {
+     "word": "arrange",
+     "event": "민지는 옷을 종류별로 나눠서 정리했어요."
+    },
+    {
+     "word": "convenient",
+     "event": "민지는 자주 쓰는 물건을 가까운 서랍에 두는 편리한 방법을 찾았어요."
+    }
+   ]
+  },
+  {
+   "scene": "민지가 학교에서 발표를 해야 하는데 무서워서 망설이다가 결국 발표해요.",
+   "words": [
+    {
+     "word": "hesitate",
+     "event": "민지는 발표대 앞에 서서 망설였어요."
+    },
+    {
+     "word": "refuse",
+     "event": "민지는 '저는 못 해요' 하고 거절했어요."
+    },
+    {
+     "word": "generous",
+     "event": "선생님은 너그러운 사람이라 '괜찮아, 천천히 해' 하고 격려했어요."
+    },
+    {
+     "word": "opinion",
+     "event": "민지는 결국 자기 의견을 말했어요."
+    }
+   ]
+  },
+  {
+   "scene": "민지가 방학에 바다 마을로 여행을 가기 위해 준비해요.",
+   "words": [
+    {
+     "word": "popular",
+     "event": "민지는 인기 있는 바다 마을을 골랐어요."
+    },
+    {
+     "word": "journey",
+     "event": "민지는 그 여행을 준비하기 시작했어요."
+    },
+    {
+     "word": "predict",
+     "event": "민지는 뉴스를 보고 첫날 비가 올 거라고 예측했어요."
+    },
+    {
+     "word": "collect",
+     "event": "민지는 우산과 여벌 옷을 모았어요."
+    }
+   ]
+  },
+  {
+   "scene": "민지가 비 때문에 집에 갇혀서 집 안 물건으로 게임을 만들어 지루함을 해결해요.",
+   "words": [
+    {
+     "word": "curious",
+     "event": "민지는 호기심 많은 아이라서 집 안의 물건들을 이리저리 만져 봤어요."
+    },
+    {
+     "word": "quiet",
+     "event": "민지는 조용한 거실에서 앉아 생각해 봤어요."
+    },
+    {
+     "word": "invent",
+     "event": "민지는 공을 던져서 양말 안에 넣는 게임을 발명했어요."
+    },
+    {
+     "word": "solve",
+     "event": "민지는 밖에 못 나가는 문제를 해결했어요."
+    }
+   ]
+  },
+  {
+   "scene": "민지가 감기에 걸려서 내일 발표를 취소하고 회복한 뒤에 다시 발표해요.",
+   "words": [
+    {
+     "word": "attend",
+     "event": "민지는 내일 학교 발표에 참석해야 했어요."
+    },
+    {
+     "word": "cancel",
+     "event": "민지는 엄마에게 참석을 취소해 달라고 했어요."
+    },
+    {
+     "word": "temporary",
+     "event": "엄마는 민지가 나은 뒤에 발표를 다시 하는 임시의 계획을 세웠어요."
+    },
+    {
+     "word": "recover",
+     "event": "민지는 이틀 뒤에 회복했어요."
+    }
+   ]
+  }
+ ],
+ "patched": [],
+ "leftover": [
+  "contract",
+  "private",
+  "previous"
+ ]
+}

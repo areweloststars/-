@@ -1,0 +1,358 @@
+{
+ "name": "v38-1",
+ "title": "단어장 B (시험 묶음 6~10, 31단어) · v38-1 (서버 38판, Qwen 3.8 27B 생각 low, 8단어씩)",
+ "sets": [
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "model": "@cf/qwen/qwen3.8-27b",
+ "effort": "low",
+ "style": "twist",
+ "words": [
+  [
+   "contract",
+   "계약"
+  ],
+  [
+   "private",
+   "개인적인"
+  ],
+  [
+   "popular",
+   "인기 있는"
+  ],
+  [
+   "arrange",
+   "정리하다"
+  ],
+  [
+   "refuse",
+   "거절하다"
+  ],
+  [
+   "apologize",
+   "사과하다"
+  ],
+  [
+   "temporary",
+   "임시의"
+  ],
+  [
+   "convenient",
+   "편리한"
+  ],
+  [
+   "previous",
+   "이전의"
+  ],
+  [
+   "require",
+   "요구하다"
+  ],
+  [
+   "attend",
+   "참석하다"
+  ],
+  [
+   "cancel",
+   "취소하다"
+  ],
+  [
+   "predict",
+   "예측하다"
+  ],
+  [
+   "lazy",
+   "게으른"
+  ],
+  [
+   "opinion",
+   "의견"
+  ],
+  [
+   "solve",
+   "해결하다"
+  ],
+  [
+   "quiet",
+   "조용한"
+  ],
+  [
+   "deny",
+   "부인하다"
+  ],
+  [
+   "hesitate",
+   "망설이다"
+  ],
+  [
+   "generous",
+   "너그러운"
+  ],
+  [
+   "journey",
+   "여행"
+  ],
+  [
+   "collect",
+   "모으다"
+  ],
+  [
+   "accident",
+   "사고"
+  ],
+  [
+   "forgive",
+   "용서하다"
+  ],
+  [
+   "recover",
+   "회복하다"
+  ],
+  [
+   "invent",
+   "발명하다"
+  ],
+  [
+   "curious",
+   "호기심 많은"
+  ],
+  [
+   "ingredient",
+   "재료"
+  ],
+  [
+   "mix",
+   "섞다"
+  ],
+  [
+   "taste",
+   "맛보다"
+  ],
+  [
+   "serve",
+   "대접하다"
+  ]
+ ],
+ "passes": [
+  {
+   "step": "group",
+   "rescued": true,
+   "groups": [
+    {
+     "scene": "민지가 학교 과학 동아리 회의에 가서 실험 장비 문제를 해결하는 이야기",
+     "words": [
+      {
+       "word": "attend",
+       "event": "민지는 회의에 참석했어요."
+      },
+      {
+       "word": "require",
+       "event": "선생님이 실험 장비를 고쳐야 한다고 요구했어요."
+      },
+      {
+       "word": "opinion",
+       "event": "민지는 실험대를 새로 만들자고 의견을 냈어요."
+      },
+      {
+       "word": "solve",
+       "event": "민지는 친구와 함께 문제를 해결했어요."
+      }
+     ]
+    },
+    {
+     "scene": "민지가 친구 생일 파티에 가려다 파티가 취소되고 새 날짜를 묻지 못해서 못 간 이야기",
+     "words": [
+      {
+       "word": "previous",
+       "event": "이전의 파티 날짜는 비가 오는 토요일이었어요."
+      },
+      {
+       "word": "cancel",
+       "event": "그 바람에 친구 엄마가 파티를 취소했어요."
+      },
+      {
+       "word": "predict",
+       "event": "민지는 새 날짜가 곧 정해질 거라고 예측했어요."
+      },
+      {
+       "word": "lazy",
+       "event": "그런데 민지는 게으른 성격이라 친구에게 물어보지 않았어요."
+      }
+     ]
+    }
+   ],
+   "problems": [],
+   "missing": [],
+   "leftover": [
+    "contract",
+    "private",
+    "popular",
+    "arrange",
+    "refuse",
+    "apologize",
+    "temporary",
+    "convenient",
+    "quiet",
+    "deny",
+    "hesitate",
+    "generous",
+    "journey",
+    "collect",
+    "accident",
+    "forgive",
+    "recover",
+    "invent",
+    "curious",
+    "ingredient",
+    "mix",
+    "taste",
+    "serve"
+   ],
+   "thinking": "tup)\n- Wore sneakers to attend (attend)\n- Sky cloudy, predicted rain (predict)\n- Previous plan said it should happen today (previous) - this gives context\n- But teacher cancelled (cancel) - because of the rain prediction\n- Went home disappointed (ending)\n\nHmm, the \"previous\" sentence feels a bit forced. \"이전의 계획대로라면\" is a bit awkward.\n\nLet me try another angle. What about a different scene?\n\n**Scene idea 2: A kid's opinion about something at school**\n- opinion (의견) - expressing an opinion\n- require (요구하다) - requiring something\n- solve (해결하다) - solving a problem\n- lazy (게으른) - being lazy\n\nScene: A kid in class, the teacher asks for opinions on how to solve a problem. Someone is lazy and doesn't want to participate.\n\nLet me think:\n- 민지 had a problem (maybe a broken pencil case or something)\n- 민지 expressed an opinion about how to fix it\n- Someone (or the teacher) required them to do something\n- 민지 solved it\n- But someone was lazy\n\nHmm, this is getting complicated. Let me think about what naturally goes together.\n\n**Scene idea 3: School club meeting**\n- attend (참석하다) - attend the meeting\n- opinion (의견) - share an opinion\n- require (요구하다) - require something\n- solve (해결하다) - solve a problem\n\nScene: A kid attends a school club meeting, shares an opinion, the teacher requires something, and they solve a problem.\n\nLet me try:\n1. (no word) 민지는 학교 과학 동아리 회의에 갔어요.\n2. 민지는 회의에 참석했어요. (attend)\n\nHmm, that's redundant with sentence 1. Let me fix.\n\n1. (no word) 민지는 학교 과학 동아리 회의장에 갔어요.\n2. 민지는 회의에 참석했어요. (attend)\n3. 선생님이 실험 장비를 고쳐야 한다고 요구했어요. (require)\n4. 민지는 실험대를 새로 만들자고 의견을 냈어요. (opinion)\n5. 민지는 친구와 함께 문제를 해결했어요. (solve)\n6. (no word) 선생님이 '잘했다' 하고 웃었어요.\n\nCausal chain:\n- Went to meeting room (setup)\n- Attended the meeting (attend)\n- Teacher required fixing equipment (require) - problem arises\n- 민지 suggested making a new lab table (opinion) - response to the requirement\n- Solved the problem together (solve) - result of the opinion\n- Teacher smiled (ending)\n\nThis works! Let me check:\n- attend → 참석했어요 ✓ (ending changed)\n- require → 요구했어요 ✓\n- opinion → 의견을 냈어요 ✓ (의견 is the noun form, and \"의견을 내다\" is a natural collocation)\n- solve → 해결했어요 ✓\n\nWait, \"의견\" is a noun. The instruction says \"받은 뜻 낱말을 그대로 넣은(끝만 바꾼)\". The meaning is \"의견\" (noun). So I should use \"의견\" as a noun in the sentence. \"의견을 냈어요\" - this uses \"의견\" as is, just adding the particle 을 and the ending. That should be fine.\n\nActually wait, let me re-read: \"단어 문장마다 묶음의 단어 하나를 받은 뜻 낱말 그대로 넣어요 (한 문장에 단어 하나, 단어마다 한 번). 끝(어미)만 바꿔요 (겁먹다 → 겁먹었어요·겁먹어서). 조사나 '못'을 끼우거나...\"\n\nSo I can add particles (조사) but not change the word itself. \"의견\" stays as \"의견\" and I add \"을\" and \"냈어요\". That's fine.\n\nNow let me check the story rules:\n- 6-10 sentences: I have 6. ✓\n- First and last sentences don't contain words: ✓\n- Causal chain: Each word sentence is caused by the previous one ✓\n- One word per sentence: ✓\n- Each word used once: ✓\n- 35 characters per sentence: Let me check\n  - \"민지는 학교 과학 동아리 회의장에 갔어요.\" - 18 chars ✓\n  - \"민지는 회의에 참석했어요.\" - 12 chars ✓\n  - \"선생님이 실험 장비를 고쳐야 한다고 요구했어요.\" - 21 chars ✓\n  - \"민지는 실험대를 새로 만들자고 의견을 냈어요.\" - 20 chars ✓\n  - \"민지는 친구와 함께 문제를 해결했어요.\" - 17 chars ✓\n  - \"선생님이 '잘했다' 하고 웃었어요.\" - 14 chars ✓\n\nWait, I need to check: \"한 문장에 한 가지 일\" - each sentence should have one action. Let me verify.\n\nAlso, I need to make sure the causal chain is clear. Let me re-examine:\n1. 민지는 학교 과학 동아리 회의장에 갔어요. (setup - where)\n2. 민지는 회의에 참석했어요. (attend - what happened there)\n3. 선생님이 실험 장비를 고쳐야 한다고 요구했어요. (require - problem arises)\n4. 민지는 실험대를 새로 만들자고 의견을 냈어요. (opinion - response to the problem)\n5. 민지는 친구와 함께 문제를 해결했어요. (solve - result)\n6. 선생님이 '잘했다' 하고 웃었어요. (ending - resolution)\n\nThe causal chain:\n- Went to meeting room → attended meeting (natural sequence)\n- Attended meeting → teacher made a requirement (what happened at the meeting)\n- Teacher required fixing → 민지 gave an opinion on how (response)\n- Gave opinion → solved the problem (result of the opinion being accepted)\n- Solved → teacher smiled (reaction)\n\nThis works! But wait, between 3 and 4, I need to make sure the \"why\" is clear. Why did 민지 give an opinion? Because the teacher required fixing the equipment. That's clear.\n\nWhy did they solve the problem? Because 민지 gave the opinion (and it was accepted). I should maybe add a sentence showing the opinion was accepted. But I'm limited to 6-10 sentences and I have 4 words + 2 non-word sentences = 6. I could add one more.\n\nLet me add:\n1. 민지는 학교 과학 동아리 회의장에 갔어요.\n2. 민지는 회의에 참석했어요. (attend)\n3. 선생님이 실험 장비를 고쳐야 한다고 요구했어요. (require)\n4. 민지는 실험대를 새로 만들자고 의견을 냈어요. (opinion)\n5. 선생님이 좋다고 하였고 민지는 친구와 함께 문제를 해결했어요.\n\nHmm, that's two actions in one sentence. Let me split:\n5. 선생님이 '좋아' 하고 고개를 끄덕였어요.\n6. 민지는 친구와 함께 문제를 해결했어요. (solve)\n7. (no word) 동아리 회의가 잘 끝났어요.\n\nThat's 7 sentences. Let me check the causal chain:\n- Went to meeting room → attended\n- Attended → teacher required\n- Required → 민지 gave opinion\n- Gave opinion → teacher approved\n- Approved → solved\n- Solved → meeting ended well\n\nThis is better! 7 sentences, 4 words + 3 non-word sentences.\n\nWait, but I need to check: \"첫 문장과 끝 문장에는 묶음의 단어가 없어요\" - first and last sentences should not contain the words. ✓\n\nLet me also check: \"이름이 있는 사람은 주인공 한 명\" - only 민지 has a name. ✓\n\nNow let me check the \"problem\" field: \"주인공이 바라는 것이나 생긴 문제 한 문장\"\nProblem: 실험 장비를 고쳐야 하는데 어떻게 할지 몰랐어요.\n\nNow for the second group, I have:\n- previous (이전의)\n- cancel (취소하다)\n- predict (예측하다)\n- lazy (게으른)\n\nCan these four go together in a natural scene?\n\nScene: A kid was going to do something (maybe a project or activity), predicted something, but was lazy so didn't do it, and the previous attempt was cancelled.\n\nHmm, this is hard. Let me think...\n\nScene: 민지 had a school project. The previous project deadline was cancelled. 민지 predicted the new deadline would be soon. But 민지 was lazy and didn't start.\n\nLet me try:\n1. (no word) 민지는 학교 과학 발표 준비를 해야 했어요.\n2. 이전의 발표 기한이 취소되어서 새 기한을 기다렸어요. (previous + cancel)\n\nNo, two words in one sentence again.\n\nLet me try differently:\n1. (no word) 민지는 학교 과학 발표를 준비해야 했어요.\n2. 이전의 발표 기한이 취소되었어요. (previous)\n3. 민지는 새 기한이 곧 올 거라고 예측했어요. (predict)\n4. 그런데 민지는 게으른 성격이라 준비를 안 했어요. (lazy)\n5. (no word) 기한이 다가오자 민지는 밤늦게까지 준비했어요.\n\nCausal chain:\n- Had to prepare (setup)\n- Previous deadline was cancelled (previous) - context\n- Predicted new deadline coming soon (predict) - response to cancellation\n- But was lazy so didn't prepare (lazy) - problem\n- Deadline approached, worked late (ending)\n\nHmm, this works but feels a bit forced. The \"lazy\" part - \"게으른 성격이라\" - is this natural? \"게으른\" is an adjective meaning \"lazy\". \"게으른 성격\" is a natural collocation. But the instruction says \"성격 뜻 낱말은 그 성격이 정말 그 행동을 하게 만들 때만 까닭으로 써요.\" Being lazy → not preparing, that makes sense.\n\nBut wait, I need to check: \"게으른\" as a modifier. \"민지는 게으른 성격이라 준비를 안 했어요\" - this is natural Korean. ✓\n\nActually, let me reconsider. Is this a scene that would naturally happen to a kid? A kid being lazy about a school project - yes, very natural.\n\nBut the causal chain: Why was the previous deadline cancelled? I don't need to explain that - it's just background. Why did 민지 predict? Because the deadline was cancelled and a new one would come. Why didn't 민지 prepare? Because lazy. What happened? Deadline came, worked hard.\n\nLet me refine:\n1. (no word) 민지는 학교 과학 발표를 준비해야 했어요.\n2. 이전의 발표 기한이 취소되었어요. (previous)\n3. 민지는 새 기한이 곧 올 거라고 예측했어요. (predict)\n4. 그런데 민지는 게으른 성격이라 준비를 안 했어요. (lazy)\n5. (no word) 기한이 다가오자 민지는 밤늦게까지 발표 자료를 만들었어요.\n\n5 sentences, 3 words + 2 non-word sentences. That's within 6-10? No, it's only 5. I need at least 6.\n\nLet me add one more:\n1. (no word) 민지는 학교 과학 발표를 준비해야 했어요.\n2. 이전의 발표 기한이 취소되었어요. (previous)\n3. 민지는 새 기한이 곧 올 거라고 예측했어요. (predict)\n4. 그런데 민지는 게으른 성격이라 준비를 안 했어요. (lazy)\n5. 기한이 다가오자 민지는 밤늦게까지 자료를 만들었어요.\n6. (no word) 발표 날 민지는 친구들 앞에서 발표를 했어요.\n\n6 sentences. ✓\n\nCausal chain:\n- Had to prepare (setup)\n- Previous deadline cancelled (previous) - background\n- Predicted new deadline coming (predict) - because it was cancelled, new one expected\n- But lazy so didn't prepare (lazy) - despite prediction\n- Deadline approached, worked late (consequence of being lazy)\n- Gave presentation (ending)\n\nThis works! Let me check all rules:\n- 6 sentences ✓\n- First and last don't have words ✓\n- One word per sentence ✓\n- Causal chain clear ✓\n- 35 chars per sentence:\n  - \"민지는 학교 과학 발표를 준비해야 했어요.\" - 18 ✓\n  - \"이전의 발표 기한이 취소되었어요.\" - 15 ✓\n  - \"민지는 새 기한이 곧 올 거라고 예측했어요.\" - 19 ✓\n  - \"그런데 민지는 게으른 성격이라 준비를 안 했어요.\" - 21 ✓\n  - \"기한이 다가오자 민지는 밤늦게까지 자료를 만들었어요.\" - 24 ✓\n  - \"발표 날 민지는 친구들 앞에서 발표를 했어요.\" - 19 ✓\n\nWait, I need to double-check: \"이전의 발표 기한이 취소되었어요\" - does this have \"cancel\" (취소하다) in it? Yes! \"취소되었어요\" is the passive form of 취소하다. But wait, I'm using \"previous\" here, not \"cancel\". Let me re-check my word assignments.\n\nGroup 2 words: previous (이전의), cancel (취소하다), predict (예측하다), lazy (게으른)\n\nSo I need all four: 이전의, 취소하다, 예측하다, 게으른\n\nIn my current draft:\n- Sentence 2: \"이전의 발표 기한이 취소되었어요\" - this has BOTH 이전의 AND 취소되었어요!\n\nThat's a problem. I can only have one word per sentence.\n\nLet me fix this. I need to separate \"이전의\" and \"취소하다\" into different sentences.\n\nOption A:\n- \"이전의 발표 기한은 3월이었어요.\" (previous)\n- \"선생님이 그 기한을 취소했어요.\" (cancel)\n\nLet me redo:\n1. (no word) 민지는 학교 과학 발표를 준비해야 했어요.\n2. 이전의 발표 기한은 3월이었어요. (previous)\n3. 그런데 선생님이 그 기한을 취소했어요. (cancel)\n4. 민지는 새 기한이 곧 올 거라고 예측했어요. (predict)\n5. 그런데 민지는 게으른 성격이라 준비를 안 했어요. (lazy)\n6. (no word) 기한이 다가오자 민지는 밤늦게까지 자료를 만들었어요.\n\nWait, that's 6 sentences with 4 words. Let me check:\n- First sentence: no word ✓\n- Last sentence: no word ✓\n- One word per sentence ✓\n\nCausal chain:\n- Had to prepare (setup)\n- Previous deadline was in March (previous) - background\n- But teacher cancelled it (cancel) - because... hmm, why did the teacher cancel? I need a reason.\n\nActually, the \"why\" for cancel should be in the previous sentence. But the previous sentence just says \"the previous deadline was in March.\" That doesn't explain why it was cancelled.\n\nLet me add a reason:\n1. (no word) 민지는 학교 과학 발표를 준비해야 했어요.\n2. 이전의 발표 기한은 3월이었어요. (previous)\n3. 그런데 3월에 비가 많이 와서 선생님이 기한을 취소했어요. (cancel)\n\nHmm, that's a bit long and the reason (rain) is a bit odd for cancelling a deadline. Let me think of a better reason.\n\nActually, maybe I'm overcomplicating this. Let me reconsider whether these 4 words really fit together naturally.\n\nprevious (이전의) + cancel (취소하다) + predict (예측하다) + lazy (게으른)\n\nScene: A kid had a plan. The previous plan was cancelled. The kid predicted a new date. But the kid was lazy.\n\nActually, you know what, let me reconsider the grouping. Maybe these 4 don't fit well together, and I should put some in leftover.\n\nLet me reconsider all 8 words:\n- previous (이전의)\n- require (요구하다)\n- attend (참석하다)\n- cancel (취소하다)\n- predict (예측하다)\n- lazy (게으른)\n- opinion (의견)\n- solve (해결하다)\n\nGroup 1 (school club meeting): attend, require, opinion, solve - this works well.\n\nFor the remaining 4: previous, cancel, predict, lazy\n\nLet me think harder about a natural scene:\n\nScene: A kid was going to do a school project. The previous assignment was cancelled (maybe because of a school event). The kid predicted the new deadline would be soon. But the kid was lazy and procrastinated.\n\nActually, let me try a different angle:\n\nScene: 민지 was planning to go to a friend's birthday party. The previous party invitation was for Saturday. But the party was cancelled. 민지 predicted it would be rescheduled. But 민지 was lazy and didn't ask when the new date was.\n\nHmm, that's a stretch.\n\nLet me try:\n1. (no word) 민지는 친구 생일 파티에 가고 싶었어요.\n2. 이전의 파티 날짜는 토요일이었어요. (previous)\n3. 그런데 친구 엄마가 파티를 취소했어요. (cancel)\n4. 민지는 새 날짜가 곧 정해질 거라고 예측했어요. (predict)\n5. 그런데 민지는 게으른 성격이라 친구에게 물어보지 않았어요. (lazy)\n6. (no word) 결국 민지는 파티에 못 갔어요.\n\nCausal chain:\n- Wanted to go to party (setup/problem)\n- Previous date was Saturday (previous) - background\n- But friend's mom cancelled (cancel) - problem\n- Predicted new date would be set soon (predict) - hope\n- But lazy so didn't ask (lazy) - failure\n- Couldn't go to party (ending)\n\nThis works! Let me check:\n- 6 sentences ✓\n- First and last no words ✓\n- One word per sentence ✓\n- Causal chain: wanted to go → previous date → cancelled → predicted new date → lazy, didn't ask → couldn't go ✓\n- Natural for a kid? Yes ✓\n- 35 chars:\n  - \"민지는 친구 생일 파티에 가고 싶었어요.\" - 18 ✓\n  - \"이전의 파티 날짜는 토요일이었어요.\" - 16 ✓\n  - \"그런데 친구 엄마가 파티를 취소했어요.\" - 18 ✓\n  - \"민지는 새 날짜가 곧 정해질 거라고 예측했어요.\" - 22 ✓\n  - \"그런데 민지는 게으른 성격이라 친구에게 물어보지 않았어요.\" - 26 ✓\n  - \"결국 민지는 파티에 못 갔어요.\" - 14 ✓\n\nWait, I have \"그런데\" twice (sentences 3 and 5). The instruction says \"잇는 말(그래서·그런데·그러자·하지만·그 바람에)은 정말 까닭이거나 뜻밖의 일일 때만 써요.\" \n\nSentence 3: \"그런데 친구 엄마가 파티를 취소했어요\" - this is unexpected (the party was cancelled), so \"그런데\" is appropriate.\nSentence 5: \"그런데 민지는 게으른 성격이라 친구에게 물어보지 않았어요\" - this is also unexpected (despite predicting, the kid didn't follow up). So it's appropriate.\n\nActually, let me reconsider. Is \"게으른 성격이라\" the right usage? The instruction says \"성격 뜻 낱말은 그 성격이 정말 그 행동을 하게 만들 때만 까닭으로 써요.\" Being lazy → not asking the friend about the new date. Yes, that makes sense. A lazy person would avoid the effort of asking.\n\nAlso: \"짐작은 '~ㄹ 거라고'로 쓰고 뒤에서 맞았는지 보여 줘요\" - In sentence 4, \"곧 정해질 거라고 예측했어요\" - this is a prediction. In sentence 5-6, we see it didn't work out (the kid didn't ask, and couldn't go). So the prediction was wrong/unfulfilled. ✓\n\nLet me also check: \"뜻 낱말이 상황과 한국어 짝에 맞고(사전 예문처럼 흔한 짝)\"\n- 이전의 파티 날짜 - natural ✓\n- 파티를 취소했어요 - natural ✓\n- 예측했어요 - a bit formal but acceptable for a prediction context ✓\n- 게으른 성격 - natural ✓\n\nI think both groups work. Let me finalize.\n\n**Group 1: School science club meeting**\n- Scene: 민지가 학교 과학 동아리 회의에 가서 실험 장비 문제를 해결하는 이야기\n- Problem: 실험 장비를 고쳐야 했는데 어떻게 할지 몰랐어요.\n- Title: 과학 동아리 회의\n- Words: attend (참석하다), require (요구하다), opinion (의견), solve (해결하다)\n\nStory:\n1. 민지는 학교 과학 동아리 회의장에 갔어요.\n2. 민지는 회의에 참석했어요. (attend)\n3. 선생님이 실험 장비를 고쳐야 한다고 요구했어요. (require)\n4. 민지는 실험대를 새로 만들자고 의견을 냈어요. (opinion)\n5. 선생님이 '좋아' 하고 고개를 끄덕였어요.\n6. 민지는 친구와 함께 문제를 해결했어요. (solve)\n7. 동아리 회의가 잘 끝났어요.\n\nWait, that's 7 sentences. 4 words + 3 non-word = 7. Within 6-10. ✓\n\nLet me check causal chain:\n- Went to meeting room → attended (natural)\n- Attended → teacher required (what happened at the meeting)\n- Required → 민지 gave opinion (response to the requirement)\n- Gave opinion → teacher approved (reaction)\n- Approved → solved (result)\n- Solved → meeting ended well (ending)\n\n✓\n\n**Group 2: Birthday party cancelled**\n- Scene: 민지가 친구 생일 파티에 가려다 파티가 취소되고 새 날짜를 묻지 못해서 못 간 이야기\n- Problem: 친구 생일 파티에 가고 싶었는데 파티가 취소되었어요.\n- Title: 취소된 생일 파티\n- Words: previous (이전의), cancel (취소하다), predict (예측하다), lazy (게으른)\n\nStory:\n1. 민지는 친구 생일 파티에 가고 싶었어요.\n2. 이전의 파티 날짜는 토요일이었어요. (previous)\n3. 그런데 친구 엄마가 파티를 취소했어요. (cancel)\n4. 민지는 새 날짜가 곧 정해질 거라고 예측했어요. (predict)\n5. 그런데 민지는 게으른 성격이라 친구에게 물어보지 않았어요. (lazy)\n6. 결국 민지는 파티에 못 갔어요.\n\n6 sentences. 4 words + 2 non-word = 6. Within 6-10. ✓\n\nCausal chain:\n- Wanted to go (setup)\n- Previous date was Saturday (background)\n- But cancelled (problem)\n- Predicted new date soon (hope)\n- But lazy, didn't ask (failure)\n- Couldn't go (ending)\n\n✓\n\nNow let me do the final check for both groups:\n\nCheck 1: story sentence count = word count + 2~5\n- Group 1: 7 sentences, 4 words → 7-4=3 ✓ (within 2-5)\n- Group 2: 6 sentences, 4 words → 6-4=2 ✓ (within 2-5)\n\nCheck 2: Word sentences have the meaning word as-is (only ending changed). All sentences end with \"~어요\". Protagonist always called by name.\n- Group 1:\n  - 참석했어요 (참석하다 → 참석했어요) ✓\n  - 요구했어요 (요구하다 → 요구했어요) ✓\n  - 의견을 냈어요 (의견 → 의견을 냈어요) ✓\n  - 해결했어요 (해결하다 → 해결했어요) ✓\n  - All end with ~어요 ✓\n  - 민지 used as name ✓\n\n- Group 2:\n  - 이전의 (이전의 → 이전의) ✓\n  - 취소했어요 (취소하다 → 취소했어요) ✓\n  - 예측했어요 (예측하다 → 예측했어요) ✓\n  - 게으른 (게으른 → 게으른) ✓\n  - All end with ~어요 ✓\n  - 민지 used as name ✓\n\nCheck 3: Each word sentence has \"why?\" answered by the previous sentence.\n- Group 1:\n  - attend: why attend? Because went to meeting room ✓\n  - require: why require? Because at the meeting (context) ✓\n  - opinion: why give opinion? Because teacher required fixing ✓\n  - solve: why solve? Because teacher approved the opinion ✓\n\n- Group 2:\n  - previous: why mention previous date? Background for the story ✓ (it's setting up context)\n  - cancel: why cancelled? Hmm, the previous sentence just says \"the previous date was Saturday.\" It doesn't explain WHY it was cancelled. \n\nThis is a problem. I need to add a reason for the cancellation. Let me fix:\n\nOption: Add a sentence explaining why it was cancelled.\n1. 민지는 친구 생일 파티에 가고 싶었어요.\n2. 이전의 파티 날짜는 토요일이었어요. (previous)\n3. 그런데 그날 친구 집이 이사하는 날이라 파티를 취소했어요. (cancel)\n\nHmm, \"친구 집이 이사하는 날이라\" - is this natural? A family moving on the day of the party. That's a plausible reason.\n\nBut wait, that makes sentence 3 longer. Let me count: \"그런데 그날 친구 집이 이사하는 날이라 파티를 취소했어요.\" - that's about 25 characters. Under 35. ✓\n\nActually, let me reconsider. Do I need to explain WHY it was cancelled? The instruction says \"다음 일은 앞 일 때문에 일어나요.\" The cancellation is the problem that drives the story. It doesn't necessarily need a cause within the story - it can just be a fact that happened. Like in the example: \"민지는 거실에서 그림을 그리다가 소파에 물을 쏟았어요\" - the spilling doesn't need a cause.\n\nBut the rule says \"다음 일은 앞 일 때문에 일어나요\" - the NEXT event is caused by the PREVIOUS event. So:\n- Previous date was Saturday → (this doesn't cause the cancellation)\n- The cancellation → causes the prediction of a new date\n\nHmm, actually the \"previous date was Saturday\" is just background information, not a cause. The cancellation is a new event that happens. I think it's OK for the cancellation to be a new event without a specific cause in the story, similar to how \"물을 쏟았어요\" doesn't need a cause.\n\nBut to be safe, let me add a brief reason. Actually, looking at the example again: \"민지는 거실에서 그림을 그리다가 소파에 물을 쏟았어요\" - this is the first event and doesn't need a cause. In my story, the cancellation is the key problem event. I think it's fine to just state it.\n\nActually, re-reading the rules: \"다음 일은 앞 일 때문에 일어나요. 단어 문장마다 '왜?'의 답이 바로 앞 문장에 있어야 하고, 없으면 그 사이에 까닭 문장을 넣어요.\"\n\nSo for the cancel sentence, the \"why\" should be in the previous sentence. The previous sentence is \"이전의 파티 날짜는 토요일이었어요.\" This doesn't explain why it was cancelled.\n\nI should either:\nA) Change the previous sentence to include a reason, or\nB) Add a sentence between them explaining the reason.\n\nLet me go with B:\n1. 민지는 친구 생일 파티에 가고 싶었어요.\n2. 이전의 파티 날짜는 토요일이었어요. (previous)\n3. 그런데 그날 친구가 병원에 가야 해서 파티를 취소했어요. (cancel)\n\nHmm, \"친구가 병원에 가야 해서\" - the friend needs to go to the hospital. That's a reason. But it makes the sentence longer. Let me count: \"그런데 그날 친구가 병원에 가야 해서 파티를 취소했어요.\" - about 24 chars. OK.\n\nActually, wait. Let me reconsider the whole structure. Maybe I should make \"이전의\" modify something that naturally leads to the cancellation.\n\nWhat if: \"이전의 파티는 토요일에 열릴 예정이었어요.\" (The previous party was scheduled for Saturday.)\nThen: \"그런데 친구 엄마가 파티를 취소했어요.\" (But friend's mom cancelled the party.)\n\nThe \"why\" for cancellation is still not clear. \n\nYou know what, I think in a kid's story, it's natural to just say \"the party was cancelled\" without explaining why. Kids experience cancellations without always knowing the full reason. The \"why\" rule is about the causal chain of events, not about explaining every single fact. The key causal chain is:\n- Party was going to happen (previous date)\n- It was cancelled (cancel) → this causes the next event\n- 민지 predicted new date (predict) → caused by the cancellation\n- 민지 was lazy, didn't ask (lazy) → this is a character trait causing inaction\n- Couldn't go (ending)\n\nI think the \"why\" for the cancellation can be implicit. The story is about what happens AFTER the cancellation. Let me keep it simple.\n\nActually, let me re-read the rule one more time: \"단어 문장마다 '왜?'의 답이 바로 앞 문장에 있어야 하고, 없으면 그 사이에 까닭 문장을 넣어요.\"\n\nThis says EVERY word sentence needs a \"why\" in the previous sentence. So:\n- previous: \"이전의 파티 날짜는 토요일이었어요\" - why is this mentioned? Because 민지 wanted to go to the party (sentence 1). ✓\n- cancel: \"친구 엄마가 파티를 취소했어요\" - why was it cancelled? The previous sentence just says the date was Saturday.",
+   "raw": "{\"groups\":[{\"scene\":\"민지가 학교 과학 동아리 회의에 가서 실험 장비 문제를 해결하는 이야기\",\"problem\":\"실험 장비를 고쳐야 했는데 어떻게 할지 몰랐어요.\",\"title\":\"과학 동아리 회의\",\"story\":[\"민지는 학교 과학 동아리 회의장에 갔어요.\",\"민지는 회의에 참석했어요.\",\"선생님이 실험 장비를 고쳐야 한다고 요구했어요.\",\"민지는 실험대를 새로 만들자고 의견을 냈어요.\",\"선생님이 '좋아' 하고 고개를 끄덕였어요.\",\"민지는 친구와 함께 문제를 해결했어요.\",\"동아리 회의가 잘 끝났어요.\"],\"words\":[{\"word\":\"attend\",\"event\":\"민지는 회의에 참석했어요.\"},{\"word\":\"require\",\"event\":\"선생님이 실험 장비를 고쳐야 한다고 요구했어요.\"},{\"word\":\"opinion\",\"event\":\"민지는 실험대를 새로 만들자고 의견을 냈어요.\"},{\"word\":\"solve\",\"event\":\"민지는 친구와 함께 문제를 해결했어요.\"}]},{\"scene\":\"민지가 친구 생일 파티에 가려다 파티가 취소되고 새 날짜를 묻지 못해서 못 간 이야기\",\"problem\":\"친구 생일 파티에 가고 싶었는데 파티가 취소되었어요.\",\"title\":\"취소된 생일 파티\",\"story\":[\"민지는 친구 생일 파티에 가고 싶었어요.\",\"이전의 파티 날짜는 비가 오는 토요일이었어요.\",\"그 바람에 친구 엄마가 파티를 취소했어요.\",\"민지는 새 날짜가 곧 정해질 거라고 예측했어요.\",\"그런데 민지는 게으른 성격이라 친구에게 물어보지 않았어요.\",\"결국 민지는 파티에 못 갔어요.\"],\"words\":[{\"word\":\"previous\",\"event\":\"이전의 파티 날짜는 비가 오는 토요일이었어요.\"},{\"word\":\"cancel\",\"event\":\"그 바람에 친구 엄마가 파티를 취소했어요.\"},{\"word\":\"predict\",\"event\":\"민지는 새 날짜가 곧 정해질 거라고 예측했어요.\"},{\"word\":\"lazy\",\"event\":\"그런데 민지는 게으른 성격이라 친구에게 물어보지 않았어요.\"}]}],\"leftover\":[\"contract\",\"private\",\"popular\",\"arrange\",\"refuse\",\"apologize\",\"temporary\",\"convenient\",\"quiet\",\"deny\",\"hesitate\",\"generous\",\"journey\",\"collect\",\"accident\",\"forgive\",\"recover\",\"invent\",\"curious\",\"ingredient\",\"mix\",\"taste\",\"serve\"]}",
+   "chunk": 8,
+   "raws": [
+    "{\"groups\":[{\"scene\":\"민지가 학교 과학 동아리 회의에 가서 실험 장비 문제를 해결하는 이야기\",\"problem\":\"실험 장비를 고쳐야 했는데 어떻게 할지 몰랐어요.\",\"title\":\"과학 동아리 회의\",\"story\":[\"민지는 학교 과학 동아리 회의장에 갔어요.\",\"민지는 회의에 참석했어요.\",\"선생님이 실험 장비를 고쳐야 한다고 요구했어요.\",\"민지는 실험대를 새로 만들자고 의견을 냈어요.\",\"선생님이 '좋아' 하고 고개를 끄덕였어요.\",\"민지는 친구와 함께 문제를 해결했어요.\",\"동아리 회의가 잘 끝났어요.\"],\"words\":[{\"word\":\"attend\",\"event\":\"민지는 회의에 참석했어요.\"},{\"word\":\"require\",\"event\":\"선생님이 실험 장비를 고쳐야 한다고 요구했어요.\"},{\"word\":\"opinion\",\"event\":\"민지는 실험대를 새로 만들자고 의견을 냈어요.\"},{\"word\":\"solve\",\"event\":\"민지는 친구와 함께 문제를 해결했어요.\"}]},{\"scene\":\"민지가 친구 생일 파티에 가려다 파티가 취소되고 새 날짜를 묻지 못해서 못 간 이야기\",\"problem\":\"친구 생일 파티에 가고 싶었는데 파티가 취소되었어요.\",\"title\":\"취소된 생일 파티\",\"story\":[\"민지는 친구 생일 파티에 가고 싶었어요.\",\"이전의 파티 날짜는 비가 오는 토요일이었어요.\",\"그 바람에 친구 엄마가 파티를 취소했어요.\",\"민지는 새 날짜가 곧 정해질 거라고 예측했어요.\",\"그런데 민지는 게으른 성격이라 친구에게 물어보지 않았어요.\",\"결국 민지는 파티에 못 갔어요.\"],\"words\":[{\"word\":\"previous\",\"event\":\"이전의 파티 날짜는 비가 오는 토요일이었어요.\"},{\"word\":\"cancel\",\"event\":\"그 바람에 친구 엄마가 파티를 취소했어요.\"},{\"word\":\"predict\",\"event\":\"민지는 새 날짜가 곧 정해질 거라고 예측했어요.\"},{\"word\":\"lazy\",\"event\":\"그런데 민지는 게으른 성격이라 친구에게 물어보지 않았어요.\"}]}],\"leftover\":[]}"
+   ]
+  }
+ ],
+ "stories": [],
+ "steps": [
+  {
+   "step": "group",
+   "model": "@cf/qwen/qwen3.8-27b",
+   "effort": "low",
+   "ms": 155022,
+   "think": 24059,
+   "neurons": 2432.9408287405968,
+   "in": 2583,
+   "out": 8000
+  },
+  {
+   "step": "rescue",
+   "model": "@cf/qwen/qwen3.8-27b",
+   "effort": "none",
+   "ms": 97806,
+   "think": 5390,
+   "neurons": 1055.6454307436943,
+   "in": 9250,
+   "out": 2328
+  }
+ ],
+ "storyGroups": [
+  {
+   "scene": "민지가 학교 과학 동아리 회의에 가서 실험 장비 문제를 해결하는 이야기",
+   "problem": "실험 장비를 고쳐야 했는데 어떻게 할지 몰랐어요.",
+   "title": "과학 동아리 회의",
+   "story": [
+    "민지는 학교 과학 동아리 회의장에 갔어요.",
+    "민지는 회의에 참석했어요.",
+    "선생님이 실험 장비를 고쳐야 한다고 요구했어요.",
+    "민지는 실험대를 새로 만들자고 의견을 냈어요.",
+    "선생님이 '좋아' 하고 고개를 끄덕였어요.",
+    "민지는 친구와 함께 문제를 해결했어요.",
+    "동아리 회의가 잘 끝났어요."
+   ],
+   "words": [
+    "attend",
+    "require",
+    "opinion",
+    "solve"
+   ]
+  },
+  {
+   "scene": "민지가 친구 생일 파티에 가려다 파티가 취소되고 새 날짜를 묻지 못해서 못 간 이야기",
+   "problem": "친구 생일 파티에 가고 싶었는데 파티가 취소되었어요.",
+   "title": "취소된 생일 파티",
+   "story": [
+    "민지는 친구 생일 파티에 가고 싶었어요.",
+    "이전의 파티 날짜는 비가 오는 토요일이었어요.",
+    "그 바람에 친구 엄마가 파티를 취소했어요.",
+    "민지는 새 날짜가 곧 정해질 거라고 예측했어요.",
+    "그런데 민지는 게으른 성격이라 친구에게 물어보지 않았어요.",
+    "결국 민지는 파티에 못 갔어요."
+   ],
+   "words": [
+    "previous",
+    "cancel",
+    "predict",
+    "lazy"
+   ]
+  }
+ ],
+ "neurons": 3489,
+ "final": [
+  {
+   "scene": "민지가 학교 과학 동아리 회의에 가서 실험 장비 문제를 해결하는 이야기",
+   "words": [
+    {
+     "word": "attend",
+     "event": "민지는 회의에 참석했어요."
+    },
+    {
+     "word": "require",
+     "event": "선생님이 실험 장비를 고쳐야 한다고 요구했어요."
+    },
+    {
+     "word": "opinion",
+     "event": "민지는 실험대를 새로 만들자고 의견을 냈어요."
+    },
+    {
+     "word": "solve",
+     "event": "민지는 친구와 함께 문제를 해결했어요."
+    }
+   ]
+  },
+  {
+   "scene": "민지가 친구 생일 파티에 가려다 파티가 취소되고 새 날짜를 묻지 못해서 못 간 이야기",
+   "words": [
+    {
+     "word": "previous",
+     "event": "이전의 파티 날짜는 비가 오는 토요일이었어요."
+    },
+    {
+     "word": "cancel",
+     "event": "그 바람에 친구 엄마가 파티를 취소했어요."
+    },
+    {
+     "word": "predict",
+     "event": "민지는 새 날짜가 곧 정해질 거라고 예측했어요."
+    },
+    {
+     "word": "lazy",
+     "event": "그런데 민지는 게으른 성격이라 친구에게 물어보지 않았어요."
+    }
+   ]
+  }
+ ],
+ "patched": [],
+ "leftover": [
+  "contract",
+  "private",
+  "popular",
+  "arrange",
+  "refuse",
+  "apologize",
+  "temporary",
+  "convenient",
+  "quiet",
+  "deny",
+  "hesitate",
+  "generous",
+  "journey",
+  "collect",
+  "accident",
+  "forgive",
+  "recover",
+  "invent",
+  "curious",
+  "ingredient",
+  "mix",
+  "taste",
+  "serve"
+ ]
+}

@@ -574,7 +574,7 @@ test('story server v40: the checklist is read once and the answer must come in t
   const w = await load();
   const ask = w._.groupAsk(DECK.slice(0, 8), null, null, 4, false, true);
   assert.match(ask, /답하기 전에 묶음마다 점검해요 \(한 번만 봐요\. 아니면 그 문장만 고치고, 처음부터 다시 쓰지 않고 바로 답해요\):/);
-  assert.match(ask, /다시 묻지 않아요\. 이번 답에 JSON을 끝까지 꼭 써요\./);
+  assert.match(ask, /다시 묻지 않아요\. 이번 답에 JSON을 끝까지 꼭 써요\)/);
 });
 
 // 38판 (2026-12-23): 37판(생각 low) 시험이 두 번 다 0편 → 사용자가 정함: 8단어씩 나눠 쓰기·생각 low·요청 글에 '생각은 짧게'
@@ -583,9 +583,9 @@ test('story server v38: story grouping asks for short thinking; a small part (10
   const eight = DECK.slice(0, 8);
   const ask = w._.groupAsk(eight, null, null, 4, false, true);
   assert.match(ask, /^요청 \(단어 8개 → 정말 잘 어울리는 4개씩만 묶어요 \(묶음은 1~2개\)\. 안 맞는 단어는 남은 단어로\):/);
-  assert.match(ask, /생각은 짧게 해요: .*생각 글은 1,500자 안에서 끝내고 바로 JSON을 써요\.\n다시 묻지 않아요\. 이번 답에 JSON을 끝까지 꼭 써요\.\n답하기 전에/);
+  assert.match(ask, /생각은 짧게, 이 차례로 한 번씩만 해요 \(다시 묻지 않아요\. 이번 답에 JSON을 끝까지 꼭 써요\):\n1\. 단어를 묶음으로 한 번 나눠요\. 나눈 뒤에는 바꾸지 않아요\.\n2\. 묶음마다 장면을 하나만 정해요\. 다른 장면을 찾지 않아요\.\n3\. 문장을 한 번 쓰고, 아래 점검표로 한 번만 봐요\.\n4\. 맞지 않는 문장은 한 번만 고쳐요\. 그래도 어색한 단어는 더 고치지 말고 leftover로 빼요\.\n규칙을 다시 읽거나 같은 문장을 여러 번 고쳐 쓰지 않아요\. 생각 글은 1,500자 안에서 끝내요\.\n답하기 전에/);
   // 이어 생각(notes)에도 붙어요. 이야기 없는 묶기·많은 단어에는 '1~2개'가 없어요
-  assert.match(w._.groupAsk(eight, null, '메모', 4, false, true), /생각은 짧게 해요/);
+  assert.match(w._.groupAsk(eight, null, '메모', 4, false, true), /생각은 짧게, 이 차례로/);
   assert.doesNotMatch(w._.groupAsk(eight, null, null, 4, false, false), /생각은 짧게|1~2개/);
   assert.doesNotMatch(w._.groupAsk(DECK, null, null, 4, false, true), /1~2개/);
 });

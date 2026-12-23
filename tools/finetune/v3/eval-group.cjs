@@ -103,10 +103,10 @@ async function main() {
     const ask = async (route, body, label) => {
       try {
         const r = await c.ask(route, body);
-        res.steps.push(...(r.steps || []));
+        res.steps.push(...(r.steps || []).map(s => ({ ...s, label })));
         return r;
       } catch (e) {
-        res.steps.push(...(e.steps || (e.step ? [e.step] : [])));
+        res.steps.push(...(e.steps || (e.step ? [e.step] : [])).map(s => ({ ...s, label })));
         throw Object.assign(e, { label });
       }
     };
@@ -162,11 +162,15 @@ async function main() {
             const j = W.parseJSON(x.text) || {};
             merged.groups.push(...(Array.isArray(j.groups) ? j.groups : [])); merged.leftover.push(...(Array.isArray(j.leftover) ? j.leftover : []));
             raws.push(x.text); thinks.push(x.rescued ? x.notes : x.reasoning); rescued = rescued || !!x.rescued;
+            // 자세한 기록 (12-23): 조각마다 단어·시간·생각 글 전체·답 글을 따로 남겨요 (다시 쓰기면 그 묻기의 생각 글도)
+            (res.parts = res.parts || []).push({ part: i + 1, words: part.map(w => w[0]), ms: Date.now() - t0, groups: (j.groups || []).length, rescued: !!x.rescued, thinking: x.rescued ? x.notes : x.reasoning, rescueThinking: x.rescued ? x.reasoning : '', text: x.text });
             say(`(조각 ${i + 1}/${parts.length}: 단어 ${part.length}개 → 묶음 ${(j.groups || []).length}개, ${Math.round((Date.now() - t0) / 1000)}초${x.rescued ? ', 메모로 다시 씀' : ''})`);
           } catch (e) {
             // 하루 한도면 멈춰요. 그때까지 받은 조각은 그대로 써요
             if (e.stop) { if (!merged.groups.length) throw e; merged.leftover.push(...parts.slice(i).flat().map(w => w[0])); say(`(조각 ${i + 1}/${parts.length}: 멈춤 — ${String(e.message || e).slice(0, 160)}. 받은 조각까지만 써요)`); break; }
             failed++; merged.leftover.push(...part.map(w => w[0]));
+            // 답을 못 받은 조각도 생각 글을 남겨요 (토큰을 어디에 썼는지 보려고)
+            (res.failedParts = res.failedParts || []).push({ part: i + 1, words: part.map(w => w[0]), ms: Date.now() - t0, error: String(e.message || e).slice(0, 300), thinking: e.reasoning || e.notes || '', rescueThinking: e.rescueThinking || '', text: e.text || '' });
             say(`(조각 ${i + 1}/${parts.length}: 받지 못함 — ${String(e.message || e).slice(0, 160)})`);
           }
         }

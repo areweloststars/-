@@ -15,7 +15,7 @@ const CONT_OUT = 12000, RESCUE_OUT = 12000;
 
 // 흘려 받기 글: 답 글(content)과 생각 글(reasoning_content)을 따로 모아요. 쓴 토큰은 마지막 조각(usage)에
 function readSSE(raw) {
-  let text = '', usage = null, think = 0, reasoning = '', err = '';
+  let text = '', usage = null, think = 0, reasoning = '', err = '', finish = '';
   for (const line of String(raw).split(/\r?\n/)) {
     const m = line.match(/^data:\s?(.*)$/), d = m && m[1].trim();
     if (!d || d === '[DONE]') continue;
@@ -23,11 +23,40 @@ function readSSE(raw) {
     try { j = JSON.parse(d); } catch { continue; }
     if (j.error || j.errors) err = JSON.stringify(j.error || j.errors).slice(0, 300);
     const c = j.choices && j.choices[0], dl = c && (c.delta || c.message);
+    if (c && c.finish_reason) finish = c.finish_reason;
     if (dl) { if (typeof dl.content === 'string') text += dl.content; const t = String(dl.reasoning_content || dl.reasoning || ''); think += t.length; reasoning += t; }
     else if (typeof j.response === 'string') text += j.response;
     if (j.usage) usage = j.usage;
   }
-  return { text, usage, think, reasoning, err };
+  return { text, usage, think, reasoning, err, finish };
+}
+// 2026-12-23 (사용자가 정함: 시험은 기록을 자세히): 흘려 받기를 조각마다 읽어 첫 글자·생각 시작·답 시작 시각(ms)을 적어요
+async function readTimed(r, t0) {
+  const rd = r.body.getReader(), dec = new TextDecoder();
+  let raw = '', buf = '', first = 0, think = 0, answer = 0;
+  for (;;) {
+    const { value, done } = await rd.read();
+    if (done) break;
+    const now = Date.now(), piece = dec.decode(value, { stream: true });
+    if (!first) first = now - t0;
+    raw += piece;
+    if (think && answer) continue;
+    buf += piece;
+    const lines = buf.split(/\r?\n/);
+    buf = lines.pop();
+    for (const line of lines) {
+      const m = line.match(/^data:\s?(.*)$/);
+      if (!m || m[1].trim() === '[DONE]') continue;
+      let j;
+      try { j = JSON.parse(m[1]); } catch { continue; }
+      const c = j.choices && j.choices[0], dl = c && (c.delta || c.message);
+      if (!dl) continue;
+      if (!think && (dl.reasoning_content || dl.reasoning)) think = now - t0;
+      if (!answer && typeof dl.content === 'string' && dl.content.trim()) answer = now - t0;
+    }
+  }
+  raw += dec.decode();
+  return { raw, first, think, answer };
 }
 
 // api: 서버 주소, token: 열쇠, W: 서버 코드의 _ (clean·broken·parseJSON·MAX_NOTES·MODELS), rescue: 끊기면 생각 메모로 다시 쓰기
@@ -48,12 +77,14 @@ function client({ api, token, W, rescue = true, keepThinking = 2, budget = Infin
     const t0 = Date.now();
     const r = await fetch(api + route, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token }, body: JSON.stringify(body) });
     if (r.ok && /event-stream/i.test(r.headers.get('content-type') || '')) {
-      const s = readSSE(await r.text()), u = s.usage || {};
+      const tm = await readTimed(r, t0), s = readSSE(tm.raw), u = s.usage || {};
       // 생각 끔(effort none)이면 Nemotron의 답 글이 생각 칸(reasoning)으로 와요 (2026-11-08 확인: content는 비고 reasoning에 이야기 글)
       if (!s.text.trim() && body.effort === 'none' && s.reasoning.trim()) { s.text = s.reasoning; s.reasoning = ''; s.think = 0; }
       if (u.prompt_tokens && !body.notes) lastIn = u.prompt_tokens;
       const step = { step: route === '/group' ? (body.draft ? 'review' : 'group') : route === '/fix' ? 'fix' : 'write', model: body.model || W.MODELS[0], effort: body.effort, ms: Date.now() - t0, think: s.think, ...(u.neurons != null ? { neurons: u.neurons } : {}),
-        in: u.prompt_tokens ?? (body.notes ? lastIn + Math.round(body.notes.length / 3.2) : lastIn), out: u.completion_tokens ?? Math.round(s.think / 3.2 + s.text.length / 1.5), ...(s.usage ? {} : { est: true }) };
+        in: u.prompt_tokens ?? (body.notes ? lastIn + Math.round(body.notes.length / 3.2) : lastIn), out: u.completion_tokens ?? Math.round(s.think / 3.2 + s.text.length / 1.5), ...(s.usage ? {} : { est: true }),
+        // 자세한 기록 (12-23): 첫 글자·생각 시작·답 시작(ms), 끝난 까닭(stop 다 씀·length 글자 한도), 답 글 길이, Cloudflare가 준 usage 그대로
+        first: tm.first, thinkAt: tm.think || null, answerAt: tm.answer || null, finish: s.finish || null, answer: s.text.length, usage: s.usage || null };
       spent += neurons([step]);
       if (!s.text.trim()) throw Object.assign(new Error(`흘려 받은 답이 비었어요${s.err ? ': ' + s.err : ''} (생각 글 ${s.think}자, ${(step.ms / 1000).toFixed(0)}초)`), { server: true, cut: true, reasoning: s.reasoning, step });
       return { text: route === '/group' ? s.text.trim() : W.clean(s.text), stream: true, reasoning: s.reasoning, steps: [step] };
@@ -110,7 +141,7 @@ function client({ api, token, W, rescue = true, keepThinking = 2, budget = Infin
       return again(route, body, e.reasoning, [e.step]);
     }
     if (!r.stream || !useless(route, r.text)) return r;
-    if (once) throw Object.assign(new Error('한 번 물어 쓸 수 있는 답을 받지 못했어요 (다시 묻지 않아요)'), { server: true, steps: r.steps });
+    if (once) throw Object.assign(new Error('한 번 물어 쓸 수 있는 답을 받지 못했어요 (다시 묻지 않아요)'), { server: true, steps: r.steps, reasoning: r.reasoning, text: r.text });
     if (rescue && route !== '/fix') return again(route, body, r.reasoning, r.steps);
     const x = await post(route, body);
     return { ...x, steps: [...r.steps, ...x.steps.map(s => ({ ...s, step: s.step + '-again' }))] };

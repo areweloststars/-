@@ -1,0 +1,268 @@
+{
+ "name": "v36-2",
+ "title": "단어장 B (시험 묶음 6~10, 31단어) · v36-2 (서버 36판, Qwen 3.8 27B 생각 보통)",
+ "sets": [
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "model": "@cf/qwen/qwen3.8-27b",
+ "effort": "medium",
+ "style": "twist",
+ "words": [
+  [
+   "contract",
+   "계약"
+  ],
+  [
+   "private",
+   "개인적인"
+  ],
+  [
+   "popular",
+   "인기 있는"
+  ],
+  [
+   "arrange",
+   "정리하다"
+  ],
+  [
+   "refuse",
+   "거절하다"
+  ],
+  [
+   "apologize",
+   "사과하다"
+  ],
+  [
+   "temporary",
+   "임시의"
+  ],
+  [
+   "convenient",
+   "편리한"
+  ],
+  [
+   "previous",
+   "이전의"
+  ],
+  [
+   "require",
+   "요구하다"
+  ],
+  [
+   "attend",
+   "참석하다"
+  ],
+  [
+   "cancel",
+   "취소하다"
+  ],
+  [
+   "predict",
+   "예측하다"
+  ],
+  [
+   "lazy",
+   "게으른"
+  ],
+  [
+   "opinion",
+   "의견"
+  ],
+  [
+   "solve",
+   "해결하다"
+  ],
+  [
+   "quiet",
+   "조용한"
+  ],
+  [
+   "deny",
+   "부인하다"
+  ],
+  [
+   "hesitate",
+   "망설이다"
+  ],
+  [
+   "generous",
+   "너그러운"
+  ],
+  [
+   "journey",
+   "여행"
+  ],
+  [
+   "collect",
+   "모으다"
+  ],
+  [
+   "accident",
+   "사고"
+  ],
+  [
+   "forgive",
+   "용서하다"
+  ],
+  [
+   "recover",
+   "회복하다"
+  ],
+  [
+   "invent",
+   "발명하다"
+  ],
+  [
+   "curious",
+   "호기심 많은"
+  ],
+  [
+   "ingredient",
+   "재료"
+  ],
+  [
+   "mix",
+   "섞다"
+  ],
+  [
+   "taste",
+   "맛보다"
+  ],
+  [
+   "serve",
+   "대접하다"
+  ]
+ ],
+ "passes": [
+  {
+   "step": "group",
+   "rescued": true,
+   "groups": [],
+   "problems": [
+    "빠진 단어: contract, private, popular, arrange, refuse, apologize, temporary, convenient, previous, require, attend, cancel, predict, lazy, opinion, solve, quiet, deny, hesitate, generous, journey, collect, accident, forgive, recover, invent, curious, ingredient, mix, taste, serve"
+   ],
+   "missing": [
+    "contract",
+    "private",
+    "popular",
+    "arrange",
+    "refuse",
+    "apologize",
+    "temporary",
+    "convenient",
+    "previous",
+    "require",
+    "attend",
+    "cancel",
+    "predict",
+    "lazy",
+    "opinion",
+    "solve",
+    "quiet",
+    "deny",
+    "hesitate",
+    "generous",
+    "journey",
+    "collect",
+    "accident",
+    "forgive",
+    "recover",
+    "invent",
+    "curious",
+    "ingredient",
+    "mix",
+    "taste",
+    "serve"
+   ],
+   "leftover": [],
+   "thinking": "\" instead: \"선생님이 발표회를 취소하셨어요.\" This is 취소하다 → 취소하셨어요 (ending change only). ✓\n\nLet me redo sentence 5: \"그런데 비가 와서 선생님이 발표회를 취소하셨어요.\" = 25 chars ✓\n\nUpdated story:\n1. 민지는 학교 발표회를 준비하고 있었어요. (no word)\n2. 발표회는 이전의 계획대로 금요일에 있었어요. (previous - 이전의)\n3. 선생님이 발표회에 참석해야 한다고 말씀하셨어요. (attend - 참석하다)\n4. 선생님이 준비물을 요구하셨어요. (require - 요구하다)\n5. 그런데 비가 와서 선생님이 발표회를 취소하셨어요. (cancel - 취소하다)\n6. 민지는 아쉬웠지만 준비물을 집에 가져갔어요. (no word)\n7. 다음 주에 발표회가 다시 열렸어요. (no word)\n\n7 sentences, 4 words. ✓\n\nCausal chain:\n- Preparing → Friday per previous plan → must attend → requires prep → rain, teacher cancels → disappointed → next week\n\nWhy preparing → Friday plan? The presentation is scheduled. ✓\nWhy Friday plan → must attend? Because it's coming up. ✓\nWhy must attend → requires prep? Because attending needs preparation. ✓\nWhy requires prep → rain cancels? Unexpected event (rain). \"그런데\" ✓\nWhy cancels → disappointed? Because she was looking forward to it. ✓\nWhy disappointed → next week? Resolution. ✓\n\nSentence lengths:\n1. \"민지는 학교 발표회를 준비하고 있었어요.\" = 19 ✓\n2. \"발표회는 이전의 계획대로 금요일에 있었어요.\" = 21 ✓\n3. \"선생님이 발표회에 참석해야 한다고 말씀하셨어요.\" = 24 ✓\n4. \"선생님이 준비물을 요구하셨어요.\" = 16 ✓\n5. \"그런데 비가 와서 선생님이 발표회를 취소하셨어요.\" = 25 ✓\n6. \"민지는 아쉬웠지만 준비물을 집에 가져갔어요.\" = 22 ✓\n7. \"다음 주에 발표회가 다시 열렸어요.\" = 16 ✓\n\nAll under 35. ✓\n\n**Group 4: Inventing - curious, collect, invent, solve**\nScene: A child is curious about rain, collects materials, invents something, and solves a problem.\nProblem: 민지 gets wet every time it rains and wants to solve it.\n\nFrom the memo, this is about inventing an umbrella. Let me construct:\n\n1. 민지는 비가 오면 늘 옷이 젖어서 속상했어요. (no word)\n2. 민지는 호기심 많은 아이였어요. (curious - 호기심 많은)\n3. 민지는 비를 맞지 않는 방법을 생각했어요. (no word)\n4. 민지는 우산 재료를 모으기 시작했어요. (collect - 모으다)\n\nWait, \"우산 재료\" - but umbrella isn't something you make at home. The rule says \"아이가 새로 만드는 것은 집·학교에서 만들 수 있는 작은 것(종이컵 전화기)이고, 무엇으로 어떻게 만들었는지 보여 줘요. 가게에서 이미 파는 물건을 처음 만든 것처럼 쓰지 않아요.\"\n\nSo I can't make an umbrella (it's a store-bought item). Let me think of something else a child can invent/make at home.\n\nWhat can a child invent that solves a problem?\n- A way to keep books dry from rain (a cover made from plastic bag + stick)\n- A paper phone (종이컵 전화기)\n- A way to reach something high (a stick with a hook)\n- A simple water filter\n\nLet me go with: 민지 is curious about how things work, collects materials, invents a simple device, and solves a problem.\n\nProblem: 민지 can't reach the top shelf where the books are. She's curious and wants to solve it.\n\n1. 민지는 책장 맨 위의 책을 못 꺼내서 속상했어요. (no word)\n2. 민지는 호기심 많은 아이였어요. (curious - 호기심 많은)\n3. 민지는 막대기와 고무줄을 모으기 시작했어요. (collect - 모으다)\n4. 민지는 막대기 끝에 고무줄을 묶어 책을 집는 도구를 발명했어요. (invent - 발명하다)\n5. 민지는 그 도구로 책을 꺼내서 문제를 해결했어요. (solve - 해결하다)\n6. 민지는 기뻐서 춤을 췄어요. (no word)\n\n6 sentences, 4 words. 6 = 4 + 2. ✓\nFirst sentence: no words ✓\nLast sentence: no words ✓\n\nCausal chain:\n- Can't reach top shelf → is curious (personality) → collects materials → invents a tool → solves the problem → dances happily\n\nWhy \"can't reach\" → \"is curious\"? The curiosity is what makes her want to figure it out. But the rule says \"성격 뜻 낱말은 그 성격이 정말 그 행동을 하게 만들 때만 까닭으로 써요.\" So the curiosity should be the REASON for the next action. Let me restructure:\n\n1. 민지는 책장 맨 위의 책을 못 꺼내서 속상했어요. (no word)\n2. 민지는 호기심 많은 아이였어요. (curious - 호기심 많은)\n3. 그래서 민지는 막대기와 고무줄을 모으기 시작했어요. (collect - 모으다)\n4. 민지는 막대기 끝에 고무줄을 묶어 책을 집는 도구를 발명했어요. (invent - 발명하다)\n5. 민지는 그 도구로 책을 꺼내서 문제를 해결했어요. (solve - 해결하다)\n6. 민지는 기뻐서 춤을 췄어요. (no word)\n\nCausal chain:\n- Can't reach → is curious (personality) → because curious, collects materials → makes tool → solves problem → dances\n\nWhy \"can't reach\" → \"is curious\"? The problem triggers her curiosity. ✓\nWhy \"is curious\" → \"collects materials\"? Because she's curious, she wants to figure it out. \"그래서\" connects them. ✓\nWhy \"collects materials\" → \"invents tool\"? After collecting, she assembles. ✓\nWhy \"invents tool\" → \"solves problem\"? She uses the tool. ✓\nWhy \"solves problem\" → \"dances\"? She's happy. ✓\n\nWait, the rule says \"그래서\" is only for \"정말 까닭이거나 뜻밖의 일.\" Here, \"그래서\" is used because curiosity is the reason for collecting. That's a real cause. ✓\n\nBut wait - \"성격 뜻 낱말 앞에는 그 성격이 드러날 일(귀찮은 일·무서운 일)이 있어요.\" The personality word should be preceded by an event that reveals the personality. In sentence 1, 민지 can't reach the book - this is a \"problem\" that reveals her curiosity (she wants to figure it out rather than just giving up). ✓\n\nLet me check:\n- curious: \"호기심 많은\" - used as is ✓\n- collect: \"모으기 시작했어요\" - 모으다 → 모으기 시작했어요. Hmm, \"모으기 시작했어요\" adds \"시작했어요.\" Is this just an ending change? 모으다 → 모으- + 기 시작했어요. This adds a new verb \"시작하다.\" \n\nLet me change to: \"민지는 막대기와 고무줄을 모았어요.\" (모으다 → 모았어요) ✓\n\nUpdated:\n3. 그래서 민지는 막대기와 고무줄을 모았어요. (collect - 모으다)\n4. 민지는 막대기 끝에 고무줄을 묶어 책을 집는 도구를 발명했어요. (invent - 발명하다)\n\nWait, sentence 4 is long: \"민지는 막대기 끝에 고무줄을 묶어 책을 집는 도구를 발명했어요.\" Let me count: 민지는 막대기 끝에 고무줄을 묶어 책을 집는 도구를 발명했어요 = 28 chars. Under 35. ✓\n\nBut \"한 문장에 한 가지 일\" - this sentence has both \"묶어\" (tying) and \"발명했어요\" (inventing). That's two actions. Let me split or simplify.\n\n\"민지는 막대기와 고무줄로 책을 집는 도구를 발명했어요.\" = 26 chars. This is one action (inventing). The \"how\" is described in the object. ✓\n\nUpdated story:\n1. 민지는 책장 맨 위의 책을 못 꺼내서 속상했어요. (no word)\n2. 민지는 호기심 많은 아이였어요. (curious - 호기심 많은)\n3. 그래서 민지는 막대기와 고무줄을 모았어요. (collect - 모으다)\n4. 민지는 막대기와 고무줄로 책을 집는 도구를 발명했어요. (invent - 발명하다)\n5. 민지는 그 도구로 책을 꺼내서 문제를 해결했어요. (solve - 해결하다)\n6. 민지는 기뻐서 춤을 췄어요. (no word)\n\nCausal chain:\n- Can't reach → curious → collects materials → invents tool → solves problem → dances\n\nThis works! Let me verify the \"왜?\" chain:\n- Why is she curious? Because she can't reach the book (problem triggers curiosity). ✓\n- Why does she collect? Because she's curious (그래서). ✓\n- Why does she invent? Because she has the materials. ✓\n- Why does she solve? Because she uses the tool she invented. ✓\n- Why does she dance? Because she solved the problem. ✓\n\n**Group 5: Cleaning room - lazy, refuse, quiet, arrange**\nScene: A child is lazy and refuses to clean, but the room is quiet and she arranges it.\nProblem: 민지's room is messy and she needs to clean it.\n\nHmm, let me think about how these words fit naturally:\n- lazy - 게으른: the child is lazy\n- refuse - 거절하다: refuses to do something\n- quiet - 조용한: quiet\n- arrange - 정리하다: to organize/tidy up\n\nScene: Mom asks 민지 to clean her room. 민지 is lazy and refuses. But the room is quiet (no one is around), so she arranges it.\n\nWait, that doesn't make great causal sense. Let me think differently.\n\nScene: 민지 is in her quiet room. She's lazy and refuses to tidy up. But then something happens (maybe a friend is coming) and she arranges it.\n\n1. 민지는 조용한 방에서 쉬고 있었어요. (quiet - 조용한)\n2. 엄마가 방을 정리하라고 하셨어요. (no word)\n3. 민지는 게으른 아이가 방을 치우기를 거절했어요. (lazy + refuse)\n\nNo, one word per sentence! Let me separate.\n\n1. 민지는 조용한 방에서 그림을 그리고 있었어요. (quiet - 조용한)\n2. 엄마가 방을 치우라고 하셨어요. (no word)\n3. 민지는 게으른 아이였어요. (lazy - 게으른)\n4. 민지는 방을 치우기를 거절했어요. (refuse - 거절하다)\n5. 그런데 친구가 곧 온다고 했어요. (no word)\n6. 민지는 서둘러 방을 정리했어요. (arrange - 정리하다)\n7. 친구가 '방이 깔끔하다' 하고 웃었어요. (no word)\n\n7 sentences, 4 words. 7 = 4 + 3. ✓\nFirst sentence: has \"조용한\" - wait, the rule says first sentence should NOT have words!\n\nLet me fix:\n1. 민지는 방에서 그림을 그리고 있었어요. (no word)\n2. 방은 조용했어요. (quiet - 조용한)\n\nHmm, \"조용했어요\" - is this \"조용한\" with ending changed? 조용한 → 조용했어요. Yes, the adjective ending changes. ✓\n\nActually wait, \"조용한\" is the given meaning. \"조용했어요\" = 조용하 + 였어요. The stem is \"조용하\" and the ending is \"였어요.\" The given form is \"조용한\" (adjective with -는 ending). Changing \"조용한\" to \"조용했어요\" - is this just an ending change? 조용하 + 는 → 조용하 + 였어요. Yes, I think so. ✓\n\nLet me redo:\n1. 민지는 방에서 그림을 그리고 있었어요. (no word)\n2. 방은 조용했어요. (quiet - 조용한)\n3. 엄마가 방을 치우라고 하셨어요. (no word)\n4. 민지는 게으른 아이였어요. (lazy - 게으른)\n5. 민지는 방을 치우기를 거절했어요. (refuse - 거절하다)\n6. 그런데 친구가 곧 온다고 했어요. (no word)\n7. 민지는 서둘러 방을 정리했어요. (arrange - 정리하다)\n8. 친구가 '방이 깔끔하다' 하고 웃었어요. (no word)\n\n8 sentences, 4 words. 8 = 4 + 4. ✓\nFirst sentence: no words ✓\nLast sentence: no words ✓\n\nCausal chain:\n- Drawing in room → room is quiet → mom says clean → is lazy → refuses → friend coming → hurries to tidy → friend compliments\n\nWhy \"drawing\" → \"room is quiet\"? Setting the scene. ✓\nWhy \"room is quiet\" → \"mom says clean\"? The quiet means mom can be heard / no excuse. Actually, this is a bit weak. Let me think...\n\nActually, \"방은 조용했어요\" just sets the scene. Then mom comes in and asks. The quiet is just the environment. I think it's okay as a scene-setting sentence.\n\nWhy \"mom says clean\" → \"is lazy\"? The laziness is revealed by her response. ✓\nWhy \"is lazy\" → \"refuses\"? Because she's lazy, she refuses. ✓ (성격이 행동을 하게 만들 때)\nWhy \"refuses\" → \"friend coming\"? New event (unexpected). \"그런데\" ✓\nWhy \"friend coming\" → \"tidies\"? Because friend is coming, she needs to clean. ✓\nWhy \"tidies\" → \"friend compliments\"? Result of tidying. ✓\n\nThis works!\n\nLet me check sentence lengths:\n1. \"민지는 방에서 그림을 그리고 있었어요.\" = 18 ✓\n2. \"방은 조용했어요.\" = 9 ✓\n3. \"엄마가 방을 치우라고 하셨어요.\" = 16 ✓\n4. \"민지는 게으른 아이였어요.\" = 13 ✓\n5. \"민지는 방을 치우기를 거절했어요.\" = 17 ✓\n6. \"그런데 친구가 곧 온다고 했어요.\" = 16 ✓\n7. \"민지는 서둘러 방을 정리했어요.\" = 16 ✓\n8. \"친구가 '방이 깔끔하다' 하고 웃었어요.\" = 19 ✓\n\nAll under 35. ✓\n\nWait, \"게으른 아이였어요\" - is \"게으른\" used naturally? Yes, \"게으른 아이\" is natural Korean. ✓\n\n**Group 6: Diary - private, hesitate, deny, convenient**\nScene: A child writes a private diary, sibling asks to see, child hesitates, denies, and hides it.\nProblem: 민지's diary gets discovered by her younger sibling.\n\nFrom the memo:\n1. 민지는 개인적인 일기를 쓰고 있었어요. (private - 개인적인)\n2. 동생이 '일기 보여 줄래?' 하고 물었어요. (no word)\n3. 민지는 망설였어요. (hesitate - 망설이다)\n4. 민지는 '일기가 없어요' 하고 부인했어요. (deny - 부인하다)\n5. 민지는 일기를 편리한 서랍에 넣었어요. (convenient - 편리한)\n6. 동생은 '있잖아!' 하고 웃었어요. (no word)\n\n6 sentences, 4 words. 6 = 4 + 2. ✓\nFirst sentence: has \"개인적인\" - wait, the rule says first sentence should NOT have words!\n\nLet me fix:\n1. 민지는 방에서 일기를 쓰고 있었어요. (no word)\n2. 민지는 개인적인 생각을 일기에 썼어요. (private - 개인적인)\n3. 동생이 '일기 보여 줄래?' 하고 물었어요. (no word)\n4. 민지는 망설였어요. (hesitate - 망설이다)\n5. 민지는 '일기가 없어요' 하고 부인했어요. (deny - 부인하다)\n6. 민지는 일기를 편리한 서랍에 넣었어요. (convenient - 편리한)\n7. 동생은 '있잖아!' 하고 웃었어요. (no word)\n\n7 sentences, 4 words. 7 = 4 + 3. ✓\nFirst sentence: no words ✓\nLast sentence: no words ✓\n\nCausal chain:\n- Writing diary → writes personal thoughts → sibling asks to see → hesitates → denies having diary → hides in convenient drawer → sibling teases\n\nWhy \"writing diary\" → \"writes personal thoughts\"? She's writing personal stuff. ✓\nWhy \"personal thoughts\" → \"sibling asks\"? The sibling sees her writing. ✓\nWhy \"sibling asks\" → \"hesitates\"? Because it's personal, she hesitates. ✓\nWhy \"hesitates\" → \"denies\"? After hesitating, she denies. ✓\nWhy \"denies\" → \"hides in drawer\"? Because she denied, she needs to hide it. ✓\nWhy \"hides in drawer\" → \"sibling teases\"? Sibling knows she has it. ✓\n\nThis works!\n\nLet me check:\n- private: \"개인적인 생각을\" ✓\n- hesitate: \"망설였어요\" - 망설이다 → 망설였어요 ✓\n- deny: \"부인했어요\" - 부인하다 → 부인했어요 ✓\n- convenient: \"편리한 서랍에\" - 편리한 ✓\n\n\"편리한 서랍\" - is this natural? \"편리한\" means convenient/easy to use. \"편리한 서랍\" = a convenient drawer (easy to access). I think this is okay in context - 민지 wants to be able to easily access her diary later, so she puts it in a drawer that's convenient for her. ✓\n\nSentence lengths:\n1. \"민지는 방에서 일기를 쓰고 있었어요.\" = 17 ✓\n2. \"민지는 개인적인 생각을 일기에 썼어요.\" = 19 ✓\n3. \"동생이 '일기 보여 줄래?' 하고 물었어요.\" = 20 ✓\n4. \"민지는 망설였어요.\" = 9 ✓\n5. \"민지는 '일기가 없어요' 하고 부인했어요.\" = 20 ✓\n6. \"민지는 일기를 편리한 서랍에 넣었어요.\" = 19 ✓\n7. \"동생은 '있잖아!' 하고 웃었어요.\" = 16 ✓\n\nAll under 35. ✓\n\n**Group 7: Beach trip - journey, generous, opinion, temporary**\nScene: A family trip to the beach. Grandma is generous, suggests a temporary tent, family follows her opinion.\nProblem: The family needs a place to rest at the beach.\n\nFrom the memo:\n1. 민지는 가족과 함께 바닷가로 여행을 갔어요. (journey - 여행)\n2. 할머니는 너그러운 분이셔서 민지가 원하는 것을 다 해 주셨어요. (generous - 너그러운)\n3. 할머니가 '임시의 텐트를 치자' 하고 말씀하셨어요. (temporary - 임시의)\n4. 할머니의 의견대로 가족은 텐트를 쳤어요. (opinion - 의견)\n5. 민지는 텐트에서 쉬다가 물놀이를 했어요. (no word)\n6. 그날은 정말 즐거웠어요. (no word)\n\n6 sentences, 4 words. 6 = 4 + 2. ✓\nFirst sentence: has \"여행\" - wait, the rule says first sentence should NOT have words!\n\nLet me fix:\n1. 민지는 가족과 함께 바닷가로 갔어요. (no word)\n2. 민지는 가족과 함께 여행을 떠났어요. (journey - 여행)\n\nNo, that's redundant. Let me restructure:\n\n1. 민지는 가족과 함께 바닷가로 갔어요. (no word)\n2. 이번 여행은 민지가 제일 기대했어요. (journey - 여행)\n\nHmm, \"이번 여행\" - is \"여행\" used naturally? Yes. ✓\n\nBut wait, the causal chain: \"went to beach\" → \"this trip was most anticipated.\" The second sentence doesn't follow from the first as a cause. Let me think differently.\n\nActually, for the first sentence, I just need to set the scene without using any of the group's words. Let me try:\n\n1. 민지는 주말에 가족과 바닷가로 갔어요. (no word)\n2. 민지는 이 여행을 정말 기대했어요. (journey - 여행)\n3. 할머니는 너그러운 분이셔서 민지가 물놀이를 하고 싶으면 언제든 허락하셨어요. (generous - 너그러운)\n4. 할머니가 '임시의 텐트를 치자' 하고 말씀하셨어요. (temporary - 임시의)\n5. 할머니의 의견대로 가족은 텐트를 쳤어요. (opinion - 의견)\n6. 민지는 텐트에서 쉬다가 물놀이를 했어요. (no word)\n7. 그날은 정말 즐거웠어요. (no word)\n\n7 sentences, 4 words. 7 = 4 + 3. ✓\nFirst sentence: no words ✓\nLast sentence: no words ✓\n\nCausal chain:\n- Went to beach → looked forward to trip → grandma is generous (lets her do what she wants) → grandma suggests temporary tent → family follows grandma's opinion → rests and plays → fun day\n\nWhy \"went to beach\" → \"looked forward to trip\"? She was excited. ✓\nWhy \"looked forward\" → \"grandma is generous\"? The trip context shows grandma's generosity. ✓\nWhy \"grandma is generous\" → \"suggests tent\"? Grandma is making suggestions for the trip. ✓\nWhy \"suggests tent\" → \"family follows opinion\"? Because it's grandma's idea. ✓\nWhy \"follows opinion\" → \"rests and plays\"? They set up the tent and use it. ✓\nWhy \"rests and plays\" → \"fun day\"? Result. ✓\n\nHmm, the connection between \"looked forward to trip\" and \"grandma is generous\" is a bit weak. Let me add a connection:\n\n1. 민지는 주말에 가족과 바닷가로 갔어요. (no word)\n2. 민지는 이 여행을 정말 기대했어요. (journey - 여행)\n3. 물놀이를 하고 싶어서 할머니에게 허락을 받았어요. (no word)\n4. 할머니는 너그러운 분이셔서 언제든 허락하셨어요. (generous - 너그러운)\n5. 할머니가 '임시의 텐트를 치자' 하고 말씀하셨어요. (temporary - 임시의)\n6. 할머니의 의견대로 가족은 텐트를 쳤어요. (opinion - 의견)\n7. 민지는 텐트에서 쉬다가 물놀이를 했어요. (no word)\n8. 그날은 정말 즐거웠어요. (no word)\n\n8 sentences, 4 words. 8 = 4 + 4. ✓\n\nCausal chain:\n- Went to beach → looked forward → wanted to play in water, asked grandma → grandma is generous, always allows → suggests temporary tent → family follows → rests and plays → fun day\n\nWhy \"looked forward\" → \"wanted to play, asked grandma\"? Because she was excited, she wanted to play. ✓\nWhy \"asked grandma\" → \"grandma is generous, allows\"? Because grandma is generous, she says yes. ✓ (성격이 행동을 하게 만들 때)\nWhy \"grandma allows\" → \"suggests tent\"? Grandma is being helpful/generous, suggests a place to rest. ✓\nWhy \"suggests tent\" → \"family follows\"? It's grandma's opinion. ✓\nWhy \"follows\" → \"rests and plays\"? They use the tent. ✓\nWhy \"rests and plays\" → \"fun day\"? Result. ✓\n\nThis is better!\n\nLet me check:\n- journey: \"이 여행을\" - 여행 ✓\n- generous: \"너그러운 분이셔서\" - 너그러운 ✓\n- temporary: \"임시의 텐트를\" - 임시의 ✓\n- opinion: \"의견대로\" - 의견 ✓\n\n\"임시의 텐트\" - is this natural? \"임시의\" means temporary. \"임시의 텐트\" = a temporary tent. In the context of a beach trip, setting up a temporary tent (as opposed to a permanent structure) makes sense. ✓\n\nSentence lengths:\n1. \"민지는 주말에 가족과 바닷가로 갔어요.\" = 19 ✓\n2. \"민지는 이 여행을 정말 기대했어요.\" = 17 ✓\n3. \"물놀이를 하고 싶어서 할머니에게 허락을 받았어요.\" = 24 ✓\n4. \"할머니는 너그러운 분이셔서 언제든 허락하셨어요.\" = 23 ✓\n5. \"할머니가 '임시의 텐트를 치자' 하고 말씀하셨어요.\" = 24 ✓\n6. \"할머니의 의견대로 가족은 텐트를 쳤어요.\" = 20 ✓\n7. \"민지는 텐트에서 쉬다가 물놀이를 했어요.\" = 20 ✓\n8. \"그날은 정말 즐거웠어요.\" = 12 ✓\n\nAll under 35. ✓\n\nNow let me identify the leftovers:\nTotal 31 words. Used in groups:\n- Group 1: ingredient, mix, taste, serve (4)\n- Group 2: accident, apologize, forgive, recover (4)\n- Group 3: attend, cancel, previous, require (4)\n- Group 4: curious, collect, invent, solve (4)\n- Group 5: lazy, refuse, quiet, arrange (4)\n- Group 6: private, hesitate, deny, convenient (4)\n- Group 7: journey, generous, opinion, temporary (4)\n\nTotal used: 28 words.\nLeftovers: contract, popular, predict (3 words)\n\nLet me verify: \ncontract - 계약\npopular - 인기 있는\npredict - 예측하다\n\nCan I make a group with these three? I need 4 words. I don't have a 4th word that fits. So they stay as leftovers.\n\nActually, let me double-check if any of these could fit into existing groups:\n- contract (계약): A child making a \"contract\" with a friend? Like a \"no-fighting contract\"? This is a bit forced for a child's story.\n- popular (인기 있는): A popular game, a popular snack? Could fit in many scenes but I don't have a spare slot.\n- predict (예측하다): Predicting the weather? Could fit in the beach trip (predicting rain) but that group is full.\n\nI'll keep them as leftovers.\n\nNow let me do a final check on all groups:\n\n**Final check on Group 1:**\n- \"민지는 반죽을 한 입 맛보았어요.\" - Wait, is \"반죽을 맛보다\" natural? You taste dough to check the flavor. Yes, this is natural in baking. ✓\n\n**Final check on Group 2:**\n- \"민지는 자전거를 타고 동네를 돌고 있었어요.\" - natural ✓\n- \"그런데 할머니를 치고 사고가 났어요.\" - \"그런데\" for unexpected event ✓\n- \"민지는 무서워서 할머니에게 사과했어요.\" - scared so apologizes ✓\n- \"할머니는 '괜찮아' 하고 민지를 용서하셨어요.\" - grandma says \"it's okay\" and forgives ✓\n- \"민지는 다친 무릎이 아파서 며칠을 쉬었어요.\" - injured knee, rests ✓\n- \"다행히 민지는 한 주 뒤에 회복했어요.\" - recovers after a week ✓\n- \"민지는 할머니와 함께 산책을 했어요.\" - walks with grandma ✓\n\n**Final check on Group 3:**\n- \"발표회는 이전의 계획대로 금요일에 있었어요.\" - \"이전의 계획대로\" is natural ✓\n- \"선생님이 발표회에 참석해야 한다고 말씀하셨어요.\" - \"참석해야 한다고\" ✓\n- \"선생님이 준비물을 요구하셨어요.\" - \"요구하셨어요\" ✓\n- \"그런데 비가 와서 선생님이 발표회를 취소하셨어요.\" - \"취소하셨어요\" ✓\n\n**Final check on Group 4:**\n- \"민지는 호기심 많은 아이였어요.\" - \"호기심 많은\" ✓\n- \"그래서 민지는 막대기와 고무줄을 모았어요.\" - \"모았어요\" ✓\n- \"민지는 막대기와 고무줄로 책을 집는 도구를 발명했어요.\" - \"발명했어요\" ✓\n- \"민지는 그 도구로 책을 꺼내서 문제를 해결했어요.\" - \"해결했어요\" ✓\n\nWait, \"책을 집는 도구\" - \"집다\" means to pick up/grab. A tool that grabs books. This is like a simple grabber tool made from a stick and rubber band. A child could make this. ✓\n\n**Final check on Group 5:**\n- \"방은 조용했어요.\" - \"조용했어요\" from \"조용한\" ✓\n- \"민지는 게으른 아이였어요.\" - \"게으른\" ✓\n- \"민지는 방을 치우기를 거절했어요.\" - \"거절했어요\" ✓\n- \"민지는 서둘러 방을 정리했어요.\" - \"정리했어요\" ✓\n\n**Final check on Group 6:**\n- \"민지는 개인적인 생각을 일기에 썼어요.\" - \"개인적인\" ✓\n- \"민지는 망설였어요.\" - \"망설였어요\" ✓\n- \"민지는 '일기가 없어요' 하고 부인했어요.\" - \"부인했어요\" ✓\n- \"민지는 일기를 편리한 서랍에 넣었어요.\" - \"편리한\" ✓\n\n**Final check on Group 7:**\n- \"민지는 이 여행을 정말 기대했어요.\" - \"여행\" ✓\n- \"할머니는 너그러운 분이셔서 언제든 허락하셨어요.\" - \"너그러운\" ✓\n- \"할머니가 '임시의 텐트를 치자' 하고 말씀하셨어요.\" - \"임시의\" ✓\n- \"할머니의 의견대로 가족은 텐트를 쳤어요.\" - \"의견\" ✓\n\nNow let me think about the \"problem\" for each group:\n1. Baking: 민지 wants to make cookies for mom's birthday.\n2. Accident: 민지 hits grandma on a bike and is scared.\n3. Presentation: 민지 has to prepare for a school presentation but it gets cancelled.\n4. Inventing: 민지 can't reach the top shelf and wants to solve it.\n5. Cleaning: 민지's room is messy and she needs to clean it before a friend comes.\n6. Diary: 민지's private diary gets discovered by her younger sibling.\n7. Beach trip: The family needs a place to rest at the beach.\n\nWait, for the \"problem\" field, it should be \"주인공이 바라는 것이나 생긴 문제 한 문장.\" Let me write these:\n1. \"민지는 엄마 생일에 쿠키를 만들어 드리고 싶어요.\"\n2. \"민지는 자전거를 타다가 할머니를 치고 무서워요.\"\n3. \"민지는 발표회 준비를 했는데 취소가 되었어요.\"\n4. \"민지는 책장 맨 위의 책을 꺼내지 못해요.\"\n5. \"민지는 방이 지저분한데 친구가 곧 온다고 했어요.\"\n6. \"민지의 개인적인 일기를 동생이 보려고 해요.\"\n7. \"민지는 바닷가에서 쉴 곳이 필요해요.\"\n\nNow let me write the titles (12 characters max):\n1. \"엄마 생일 쿠키\" (8 chars) ✓\n2. \"자전거 사고\" (6 chars) ✓\n3. \"취소된 발표회\" (7 chars) ✓\n4. \"책을 집는 도구\" (8 chars) ✓\n5. \"방 치우기\" (5 chars) ✓\n6. \"일기장 숨기기\" (7 chars) ✓\n7. \"바닷가 여행\" (6 chars) ✓\n\nAll under 12. ✓\n\nNow let me format the final JSON. Let me also double-check that I'm using \"민지\" consistently as the protagonist name, and that other characters are referred to by relationship (엄마, 할머니, 동생, 친구, 선생님).\n\nLet me also verify the \"event\" field for each word - it should be the exact sentence from the story where that word appears.\n\nGroup 1 events:\n- ingredient: \"민지는 재료를 한 그릇에 담았어요.\"\n- mix: \"민지는 재료를 잘 섞었어요.\"\n- taste: \"민지는 반죽을 한 입 맛보았어요.\"\n- serve: \"민지는 쿠키를 접시에 담고 엄마에게 대접했어요.\"\n\nGroup 2 events:\n- accident: \"그런데 할머니를 치고 사고가 났어요.\"\n- apologize: \"민지는 무서워서 할머니에게 사과했어요.\"\n- forgive: \"할머니는 '괜찮아' 하고 민지를 용서하셨어요.\"\n- recover: \"다행히 민지는 한 주 뒤에 회복했어요.\"\n\nGroup 3 events:\n- attend: \"선생님이 발표회에 참석해야 한다고 말씀하셨어요.\"\n- require: \"선생님이 준비물을 요구하셨어요.\"",
+   "raw": "{\"groups\":[{\"scene\":\"민지가 엄마 생일에 쿠키를 만들어요.\",\"problem\":\"민지는 엄마 생일에 쿠키를 만들어 드리고 싶어요.\",\"title\":\"엄마 생일 쿠키\",\"story\":[\"민지는 엄마 생일을 위해 쿠키를 만들기로 했어요.\",\"민지는 재료를 한 그릇에 담았어요.\",\"민지는 재료를 잘 섞었어요.\",\"민지는 반죽을 한 입"
+  }
+ ],
+ "stories": [],
+ "steps": [
+  {
+   "step": "group",
+   "model": "@cf/qwen/qwen3.8-27b",
+   "effort": "medium",
+   "ms": 300720,
+   "think": 31594,
+   "neurons": 0.290909081697464,
+   "in": 0,
+   "out": 1
+  },
+  {
+   "step": "continue1",
+   "model": "@cf/qwen/qwen3.8-27b",
+   "effort": "medium",
+   "ms": 300565,
+   "think": 13914,
+   "neurons": 0.290909081697464,
+   "in": 0,
+   "out": 1
+  },
+  {
+   "step": "continue2",
+   "model": "@cf/qwen/qwen3.8-27b",
+   "effort": "medium",
+   "ms": 300615,
+   "think": 31717,
+   "neurons": 0.290909081697464,
+   "in": 0,
+   "out": 1
+  },
+  {
+   "step": "rescue",
+   "model": "@cf/qwen/qwen3.8-27b",
+   "effort": "none",
+   "ms": 300568,
+   "think": 19779,
+   "neurons": 0.290909081697464,
+   "in": 0,
+   "out": 1
+  }
+ ],
+ "storyGroups": [],
+ "neurons": 1,
+ "final": [],
+ "patched": [
+  "AI가 빠뜨린 contract, private, popular, arrange, refuse, apologize, temporary, convenient, previous, require, attend, cancel, predict, lazy, opinion, solve, quiet, deny, hesitate, generous, journey, collect, accident, forgive, recover, invent, curious, ingredient, mix, taste, serve → 남은 단어로"
+ ],
+ "leftover": [
+  "contract",
+  "private",
+  "popular",
+  "arrange",
+  "refuse",
+  "apologize",
+  "temporary",
+  "convenient",
+  "previous",
+  "require",
+  "attend",
+  "cancel",
+  "predict",
+  "lazy",
+  "opinion",
+  "solve",
+  "quiet",
+  "deny",
+  "hesitate",
+  "generous",
+  "journey",
+  "collect",
+  "accident",
+  "forgive",
+  "recover",
+  "invent",
+  "curious",
+  "ingredient",
+  "mix",
+  "taste",
+  "serve"
+ ]
+}

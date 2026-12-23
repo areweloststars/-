@@ -1,0 +1,248 @@
+{
+ "name": "v34-2",
+ "title": "단어장 B (시험 묶음 6~10, 31단어) · v34-2 (서버 34판, Qwen 3.8 27B 생각 보통)",
+ "sets": [
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "model": "@cf/qwen/qwen3.8-27b",
+ "effort": "medium",
+ "style": "twist",
+ "words": [
+  [
+   "contract",
+   "계약"
+  ],
+  [
+   "private",
+   "개인적인"
+  ],
+  [
+   "popular",
+   "인기 있는"
+  ],
+  [
+   "arrange",
+   "정리하다"
+  ],
+  [
+   "refuse",
+   "거절하다"
+  ],
+  [
+   "apologize",
+   "사과하다"
+  ],
+  [
+   "temporary",
+   "임시의"
+  ],
+  [
+   "convenient",
+   "편리한"
+  ],
+  [
+   "previous",
+   "이전의"
+  ],
+  [
+   "require",
+   "요구하다"
+  ],
+  [
+   "attend",
+   "참석하다"
+  ],
+  [
+   "cancel",
+   "취소하다"
+  ],
+  [
+   "predict",
+   "예측하다"
+  ],
+  [
+   "lazy",
+   "게으른"
+  ],
+  [
+   "opinion",
+   "의견"
+  ],
+  [
+   "solve",
+   "해결하다"
+  ],
+  [
+   "quiet",
+   "조용한"
+  ],
+  [
+   "deny",
+   "부인하다"
+  ],
+  [
+   "hesitate",
+   "망설이다"
+  ],
+  [
+   "generous",
+   "너그러운"
+  ],
+  [
+   "journey",
+   "여행"
+  ],
+  [
+   "collect",
+   "모으다"
+  ],
+  [
+   "accident",
+   "사고"
+  ],
+  [
+   "forgive",
+   "용서하다"
+  ],
+  [
+   "recover",
+   "회복하다"
+  ],
+  [
+   "invent",
+   "발명하다"
+  ],
+  [
+   "curious",
+   "호기심 많은"
+  ],
+  [
+   "ingredient",
+   "재료"
+  ],
+  [
+   "mix",
+   "섞다"
+  ],
+  [
+   "taste",
+   "맛보다"
+  ],
+  [
+   "serve",
+   "대접하다"
+  ]
+ ],
+ "passes": [
+  {
+   "step": "group",
+   "rescued": true,
+   "groups": [],
+   "problems": [
+    "빠진 단어: contract, private, popular, arrange, refuse, apologize, temporary, convenient, previous, require, attend, cancel, predict, lazy, opinion, solve, quiet, deny, hesitate, generous, journey, collect, accident, forgive, recover, invent, curious, ingredient, mix, taste, serve"
+   ],
+   "missing": [
+    "contract",
+    "private",
+    "popular",
+    "arrange",
+    "refuse",
+    "apologize",
+    "temporary",
+    "convenient",
+    "previous",
+    "require",
+    "attend",
+    "cancel",
+    "predict",
+    "lazy",
+    "opinion",
+    "solve",
+    "quiet",
+    "deny",
+    "hesitate",
+    "generous",
+    "journey",
+    "collect",
+    "accident",
+    "forgive",
+    "recover",
+    "invent",
+    "curious",
+    "ingredient",
+    "mix",
+    "taste",
+    "serve"
+   ],
+   "leftover": [],
+   "thinking": ")\n\nThis flows well! ✓\n\nWait, but \"호기심 많은\" is a personality trait. The rule says: \"성격을 나타내는 뜻 낱말로 까닭을 댈 때('~한 편이라', '~한 분이라')는 그 성격이 정말 그 행동을 하게 만드는지 봐요\" and \"성격만으로는 까닭이 다 보이지 않아요. 그 성격이 드러날 일(귀찮은 일·무서운 일·처음 해 보는 일)을 바로 앞 문장에 먼저 써요\"\n\nSo I need an event that triggers the curiosity. Let me adjust:\nS1 should be a setup without the word, and S2 should introduce the event that triggers curiosity.\n\nActually, let me re-read: \"성격 뜻 낱말 앞에는 그 성격이 드러날 일이\"\n\nSo the sentence with the personality word should come AFTER the event that triggers it. Let me restructure:\n\n1. 학교에서 '집에서 불편한 것 하나를 고쳐 보자' 하고 숙제를 냈어요. (no word)\n2. 민지는 호기심 많은 편이라 집에 있는 것들로 실험을 좋아했어요. (curious)\n\nHmm, but S2 doesn't directly follow from S1 as a cause. The homework doesn't CAUSE the curiosity. The curiosity is a trait that makes 민지 want to do the homework enthusiastically.\n\nActually, re-reading the rule: \"성격만으로는 까닭이 다 보이지 않아요. 그 성격이 드러날 일(귀찮은 일·무서운 일·처음 해 보는 일)을 바로 앞 문장에 먼저 써요\"\n\nSo the event (the homework) should come first, then the personality word explains WHY 민지 responds a certain way to that event.\n\n1. 학교에서 '집에서 불편한 것 하나를 고쳐 보자' 하고 숙제를 냈어요. (no word)\n2. 민지는 호기심 많은 편이라 바로 실험을 시작했어요. (curious)\n3. 민지는 화분에 물을 주는 게 귀찮아서 빈 병을 모으기 시작했어요. (collect)\n4. 민지는 병에 구멍을 뚫어 물을 천천히 내리는 장치를 발명했어요. (invent)\n5. 이 장치로 매일 물을 줘야 하는 문제를 해결했어요. (solve)\n6. 선생님은 '정말 잘했어' 하고 칭찬했어요. (no word)\n\nThis is better! S1 gives the event, S2 shows the personality trait in action (because curious, immediately starts experimenting). S3: because watering is tedious, collects bottles. S4: because collected bottles, invents device. S5: because of invention, solves problem. S6: resolution.\n\n6 sentences, 4 word sentences. ✓\n\n**Group 4: Let me think about another scene...**\n\nRemaining: contract, private, popular, arrange, refuse, temporary, convenient, previous, require, attend, cancel, predict, lazy, opinion, quiet, deny, hesitate, generous, journey\n\nHmm, let me think about a school meeting or class discussion:\n- opinion - 의견\n- refuse - 거절하다\n- deny - 부인하다\n- hesitate - 망설이다\n\nScene: A class vote or discussion where a kid has an opinion, hesitates to speak, gets asked, refuses/denies something.\n\nActually, let me think:\n- opinion - 의견\n- hesitate - 망설이다\n- deny - 부인하다\n- refuse - 거절하다\n\nScene: In class, the teacher asks for opinions about a plan. A kid hesitates to share their opinion. When asked, they deny having a problem. Then they refuse a suggestion.\n\n1. 선생님이 '소풍 장소에 의견이 있는 사람?' 하고 물었어요. (no word)\n2. 민지는 의견이 있었는데 망설여졌어요. (opinion, hesitate)\n\nWait, one word per sentence! Let me redo.\n\n1. 선생님이 '소풍 장소에 의견이 있는 사람?' 하고 물었어요. (no word)\n2. 민지는 의견을 말하려고 했는데 망설여졌어요. (opinion, hesitate)\n\nNo, still two words. Let me be more careful.\n\n1. 선생님이 '소풍 장소에 의견이 있는 사람?' 하고 물었어요. (no word)\n2. 민지는 손을 들려고 했는데 망설여졌어요. (hesitate)\n3. '민지, 너 의견이 있지?' 하고 선생님이 물었어요.\n4. 민지는 '아니요, 없어요' 하고 부인했어요. (deny)\n5. 선생님이 '그래도 말해 봐' 하고 말하자 민지는 '저는 여기 말고 다른 데 가고 싶어요' 하고 거절했어요. (refuse)\n\nHmm, this is getting complicated. Let me think of a simpler scene.\n\nActually, what about:\n- opinion - 의견\n- hesitate - 망설이다\n- deny - 부인하다\n- apologize - ... no, I used apologize already.\n\nLet me try:\n- opinion - 의견\n- hesitate - 망설이다\n- deny - 부인하다\n- refuse - 거절하다\n\nScene: A kid is asked to lead a group project. They hesitate, deny wanting to, and refuse.\n\n1. 선생님이 '이번 프로젝트는 누가 리더를 할래?' 하고 물었어요. (no word)\n2. 민지는 리더를 하고 싶었는데 망설여졌어요. (hesitate)\n3. '민지, 너 하고 싶었지?' 하고 친구가 물었어요.\n4. 민지는 '아니야, 나 안 해' 하고 부인했어요. (deny)\n5. 선생님이 '민지, 너 리더 해 줄래?' 하고 물었어요.\n6. 민지는 '저는 못 해요' 하고 거절했어요. (refuse)\n7. (need opinion)\n\nHmm, where does \"opinion\" fit? Maybe:\n1. 선생님이 '이번 프로젝트 주제에 의견이 있는 사람?' 하고 물었어요. (no word)\n2. 민지는 의견을 말하려고 했는데 망설여졌어요. (opinion, hesitate) - NO, two words!\n\nOK let me be very careful. One word per sentence.\n\n1. 선생님이 '이번 프로젝트 주제에 의견이 있는 사람?' 하고 물었어요. (no word)\n2. 민지는 손을 들려고 했는데 망설여졌어요. (hesitate)\n3. '민지, 너 의견 있어?' 하고 친구가 물었어요.\n4. 민지는 '아니, 없어' 하고 부인했어요. (deny)\n5. '그럼 민지가 발표를 해 줄래?' 하고 친구가 물었어요.\n6. 민지는 '저는 안 할래요' 하고 거절했어요. (refuse)\n7. (need opinion somewhere)\n\nHmm, \"opinion\" is in sentence 1 but that's not a \"word sentence\" since it's in the teacher's question. Wait, actually the rule says the word must be used in the story. Let me re-read: \"단어 문장마다 묶음의 단어 하나를 받은 뜻 낱말 그대로(끝만 바꿔) 넣어요.\"\n\nSo I need a sentence that uses \"의견\" as the word. Let me restructure:\n\n1. 선생님이 '이번 프로젝트 주제에 대해 이야기해 보자' 하고 말했어요. (no word)\n2. 민지는 의견을 말하려고 했는데 망설여졌어요. (opinion) - wait, this has \"의견\" AND \"망설여졌어요\" (hesitate). Two words in one sentence!\n\nI need to separate them:\n1. 선생님이 '이번 프로젝트 주제에 대해 이야기해 보자' 하고 말했어요. (no word)\n2. 민지는 의견을 말하려고 했어요. (opinion)\n3. 그런데 민지는 망설여졌어요. (hesitate)\n4. '민지, 너 뭐라고?' 하고 친구가 물었어요.\n5. 민지는 '아니, 아무 말 안 했어' 하고 부인했어요. (deny)\n6. '그럼 발표는 누가 할래?' 하고 친구가 물었어요.\n7. 민지는 '저는 안 할래요' 하고 거절했어요. (refuse)\n8. (last sentence without words)\n\nThat's 8 sentences, 4 word sentences. 8 = 4 + 4. ✓\n\nBut wait, does this flow naturally? Let me check:\n- S1: Teacher says let's talk about project topic\n- S2: 민지 wanted to share an opinion (opinion)\n- S3: But 민지 hesitated (hesitate) - WHY? Because wanted to share but was nervous\n- S4: Friend asks \"what were you going to say?\"\n- S5: 민지 denies saying anything (deny) - WHY? Because hesitated in S3\n- S6: Friend asks who will present\n- S7: 민지 refuses (refuse) - WHY? Because already denied/hesitated\n- S8: Resolution\n\nHmm, this is a bit weak. The \"opinion\" → \"hesitate\" → \"deny\" → \"refuse\" chain is a bit forced. Let me think of a better scene.\n\nWhat about a scene where a kid is asked to do something and the chain is more natural?\n\nActually, let me think about this differently. What 4 words naturally go together in a child's scene?\n\nLet me look at the remaining words again:\ncontract, private, popular, arrange, refuse, temporary, convenient, previous, require, attend, cancel, predict, lazy, opinion, quiet, deny, hesitate, generous, journey, collect, invent, curious\n\nWait, I already used collect, invent, curious in group 3. Let me recheck.\n\nGroup 1: ingredient, mix, taste, serve ✓\nGroup 2: accident, apologize, forgive, recover ✓\nGroup 3: curious, collect, invent, solve ✓\n\nRemaining (20): contract, private, popular, arrange, refuse, temporary, convenient, previous, require, attend, cancel, predict, lazy, opinion, quiet, deny, hesitate, generous, journey\n\nLet me think about more natural groupings:\n\n**Group 4: A school trip that gets cancelled and rescheduled**\n- journey - 여행\n- cancel - 취소하다\n- convenient - 편리한\n- attend - 참석하다\n\nScene: A school trip is planned, gets cancelled, and they find a convenient new date to attend.\n\n1. 민지는 다음 주에 학교 여행에 가기로 했어요. (no word)\n2. 그런데 비가 온다고 해서 여행이 취소되었어요. (journey, cancel) - NO, two words!\n\nLet me separate:\n1. 민지는 다음 주에 학교 여행에 가기로 했어요. (journey)\n2. 그런데 비가 온다고 해서 취소되었어요. (cancel)\n3. 선생님이 '다음 주 수요일이 편할 것 같아' 하고 말했어요. (convenient)\n4. 민지는 수요일에 참석하겠다고 했어요. (attend)\n5. (last sentence)\n\nThat's 5 sentences, 4 word sentences. 5 = 4 + 1. Hmm, minimum is 6 (4+2). Let me add one.\n\n1. 민지는 다음 주에 학교 여행에 가기로 했어요. (journey)\n2. 그런데 비가 온다고 해서 취소되었어요. (cancel)\n3. 민지는 '아쉽다' 하고 아쉬워했어요.\n4. 선생님이 '다음 주 수요일이 편할 것 같아' 하고 말했어요. (convenient)\n5. 민지는 수요일에 참석하겠다고 했어요. (attend)\n6. 민지는 여행 준비를 다시 시작했어요. (no word)\n\n6 sentences, 4 word sentences. 6 = 4 + 2. ✓\n\nLet me check logic:\n- S1: School trip planned (journey)\n- S2: Cancelled because of rain (cancel) - WHY? Rain\n- S3: 민지 feels disappointed (emotional reaction)\n- S4: Teacher suggests Wednesday is convenient (convenient) - WHY? Because cancelled in S2\n- S5: 민지 agrees to attend on Wednesday (attend) - WHY? Because teacher suggested in S4\n- S6: 민지 starts preparing again (resolution)\n\nThis works! ✓\n\nBut wait - \"여행\" in S1: \"학교 여행\" - is this natural for kids? In Korean, \"소풍\" or \"학교 여행\" or \"체험 학습\" might be more natural. \"학교 여행\" is acceptable. Actually, for elementary school, \"소풍\" or \"체험 학습\" is more common. But \"여행\" works for a slightly older kid or a longer trip. Let me keep it.\n\nActually, \"journey - 여행\" - in Korean, \"여행\" is more like a trip/journey. \"학교 여행\" is a bit unusual. Maybe \"체험 학습\" or just \"여행\" would work. Let me use \"여행\" more naturally:\n\n\"민지는 다음 주에 바다 여행에 가기로 했어요.\" - a trip to the beach.\n\nOr: \"민지는 가족과 함께 여행에 가기로 했어요.\" - family trip.\n\nHmm, but for a school context, \"소풍\" is more natural. But the word is \"여행\" not \"소풍.\" Let me think...\n\nActually, \"journey\" can be any trip. For a kid, it could be a family trip or a school trip. Let me use a family trip:\n\n1. 민지는 다음 주에 가족과 함께 바다 여행에 가기로 했어요. (journey)\n2. 그런데 비가 온다고 해서 엄마가 취소했어요. (cancel)\n3. 민지는 '아쉽다' 하고 아쉬워했어요.\n4. 엄마가 '다음 주 수요일이 편할 것 같아' 하고 말했어요. (convenient)\n5. 민지는 수요일에 가겠다고 참석했어요.\n\nWait, \"참석하다\" (attend) doesn't work well with a family trip. You \"go\" to a trip, you don't \"attend\" it. \"참석하다\" is for meetings, events, ceremonies.\n\nLet me reconsider. \"attend - 참석하다\" is for: meetings, events, classes, ceremonies, parties.\n\nSo maybe a school event is better:\n- attend: 학교 행사에 참석하다\n- cancel: 행사가 취소되다\n- convenient: 편한 날\n- journey: hmm, journey doesn't fit a school event well.\n\nLet me try a different grouping. Maybe journey goes with a different set.\n\nWhat about:\n- journey - 여행\n- temporary - 임시의\n- convenient - 편리한\n- arrange - 정리하다\n\nScene: A kid is planning a trip and needs to arrange things, finds a temporary convenient place.\n\nHmm, this is getting complicated. Let me step back and think about what scenes are truly natural for kids.\n\nNatural kid scenes:\n1. Cooking/baking ✓ (done)\n2. Getting hurt/apologizing ✓ (done)\n3. School project/invention ✓ (done)\n4. School event/meeting\n5. Family trip\n6. Playing with friends\n7. Dealing with a lazy/habit issue\n8. Weather/outdoor activity\n9. Reading/quiet time\n10. Sharing/generosity\n\nLet me try:\n\n**Group 4: A class meeting about a school event**\n- attend - 참석하다\n- cancel - 취소하다\n- convenient - 편리한\n- previous - 이전의\n\nScene: A school event was previously scheduled, got cancelled, and they find a convenient new time.\n\n1. 민지는 학교 운동회일에 가기로 했어요. (no word)\n2. 그런데 비가 온다고 해서 운동회가 취소되었어요. (cancel)\n3. 선생님이 '이전에는 5월에 했었는데, 이번에는 6월이 좋을까?' 하고 물었어요. (previous)\n4. '6월 10일이 편할 것 같아요' 하고 친구가 말했어요. (convenient)\n5. 민지는 6월 10일에 참석하겠다고 했어요. (attend)\n6. (last sentence)\n\n6 sentences, 4 word sentences. ✓\n\nLogic:\n- S1: 민지 planned to go to sports day\n- S2: Cancelled due to rain (cancel)\n- S3: Teacher asks about rescheduling, mentions previous timing (previous)\n- S4: Friend suggests a convenient date (convenient)\n- S5: 민지 agrees to attend (attend)\n- S6: Resolution\n\nThis works! Let me write it out properly.\n\nWait, \"이전의\" - \"이전에는 5월에 했었는데\" - this uses \"이전\" naturally. ✓\n\"편할 것 같아요\" - uses \"편한\" (convenient). ✓\n\"참석하겠다고\" - uses \"참석\" (attend). ✓\n\"취소되었어요\" - uses \"취소\" (cancel). ✓\n\nGood!\n\n**Group 5: Let me think about another group...**\n\nRemaining: contract, private, popular, arrange, refuse, temporary, require, predict, lazy, opinion, quiet, deny, hesitate, generous, journey\n\nHmm, let me think...\n\n**Group 5: A quiet reading scene / library**\n- quiet - 조용한\n- arrange - 정리하다\n- require - 요구하다\n- lazy - 게으른\n\nScene: In the library, a lazy kid is required to organize books, and the quiet atmosphere...\n\n1. 민지는 학교 도서관에 갔어요. (no word)\n2. 도서관은 조용한 편이라 민지는 소리를 내지 않았어요. (quiet)\n3. 선생님이 '책을 정리해 줘' 하고 요구했어요. (arrange, require) - NO, two words!\n\nLet me separate:\n1. 민지는 학교 도서관에 갔어요. (no word)\n2. 도서관은 조용한 편이라 민지는 소리를 내지 않았어요. (quiet)\n3. 선생님이 '책을 정리해 줘' 하고 말했어요. (arrange)\n4. 민지는 게으른 편이라 귀찮았어요. (lazy)\n5. 그런데 선생님이 '정리해야 다음에 빌릴 수 있어' 하고 요구했어요. (require)\n6. 민지는 결국 책을 정리했어요.\n7. (last sentence)\n\n7 sentences, 4 word sentences. 7 = 4 + 3. ✓\n\nLogic:\n- S1: 민지 goes to library\n- S2: Library is quiet, so 민지 stays quiet (quiet)\n- S3: Teacher asks to arrange books (arrange)\n- S4: 민지 is lazy, finds it tedious (lazy) - WHY does this matter? Because asked to arrange in S3\n- S5: Teacher requires it (require) - WHY? Because 민지 is being lazy in S4\n- S6: 민지 arranges books (resolution)\n- S7: Last sentence\n\nHmm, but S6 \"민지는 결국 책을 정리했어요\" repeats \"정리\" from S3. That's OK since it's not a word sentence (the word sentence is S3). Wait, actually S3 IS the word sentence for \"arrange.\" S6 is just a regular sentence. But it uses the same word... that's fine, the rule says each word is used once as a word sentence, but the word can appear in other sentences.\n\nActually wait, re-reading: \"단어 문장마다 묶음의 단어 하나를 받은 뜻 낱말 그대로(끝만 바꿔) 넣어요. 한 문장에 단어 하나, 단어마다 한 번씩이에요.\"\n\nThis means each word appears in exactly one \"word sentence.\" But can the word appear in other sentences? I think it's fine as long as the word sentence is clearly identified. But to be safe, let me avoid repeating the exact word in other sentences.\n\nLet me revise S6: \"민지는 결국 책을 제자리에 놓았어요.\" (avoids repeating 정리)\n\nActually, I realize the story might be a bit weak. Let me think of a better scene.\n\nWhat about:\n- quiet - 조용한\n- lazy - 게으른\n- require - 요구하다\n- arrange - 정리하다\n\nScene: A kid is supposed to clean their room (arrange), is lazy, mom requires it, and the quiet evening...\n\n1. 저녁에 민지는 방에서 놀고 있었어요. (no word)\n2. 방은 조용한 편이라 민지는 TV를 조용히 보고 있었어요. (quiet)\n\nHmm, this is getting convoluted. Let me try a different approach.\n\n**Group 5: A kid who is lazy and needs to do something**\n- lazy - 게으른\n- refuse - 거절하다\n- require - 요구하다\n- solve - 해결하다\n\nWait, I used \"solve\" in group 3. Let me recheck... Yes, solve is in group 3.\n\nRemaining: contract, private, popular, arrange, refuse, temporary, require, predict, lazy, opinion, quiet, deny, hesitate, generous, journey\n\nLet me try:\n- lazy - 게으른\n- refuse - 거절하다\n- require - 요구하다\n- arrange - 정리하다\n\nScene: A kid is lazy, refuses to clean, mom requires it, kid arranges.\n\n1. 민지는 방이 어질러져 있었어요. (no word)\n2. 민지는 게으른 편이라 치우는 게 귀찮았어요. (lazy)\n3. 엄마가 '방을 치워' 하고 말하자 민지는 거절했어요. (refuse)\n4. 엄마가 '내일 반 친구들이 오면 어떡해' 하고 요구했어요. (require)\n5. 민지는 결국 책을 정리했어요. (arrange)\n6. (last sentence)\n\n6 sentences, 4 word sentences. 6 = 4 + 2. ✓\n\nLogic:\n- S1: Room is messy (setup)\n- S2: 민지 is lazy, doesn't want to clean (lazy) - WHY? Room is messy in S1\n- S3: Mom says clean up, 민지 refuses (refuse) - WHY? Because lazy in S2\n- S4: Mom requires it because friends are coming (require) - WHY? Because refused in S3\n- S5: 민지 arranges books (arrange) - WHY? Because required in S4\n- S6: Resolution\n\nThis works! But wait, \"require - 요구하다\" - is it natural for a mom to \"요구하다\" to her kid? In Korean, \"요구하다\" is a bit formal. A mom would say \"해\" or \"해야 해\" not \"요구해요.\" \n\nHmm, but the rule says: \"뜻 낱말은 그 상황에 꼭 맞게 써요. 부탁할 자리에 '명령했어요'를 쓰는 것처럼 상황에 안 맞는 말로 쓰지 않아요.\"\n\nSo \"요구하다\" for a mom telling her kid to clean might be too formal. Let me think of a better context for \"require.\"\n\n\"require\" could work in a school context: \"선생님이 요구했어요\" or a rule: \"도서관에서는 조용히 하는 것을 요구해요.\"\n\nLet me try:\n- lazy - 게으른\n- refuse - 거절하다\n- require - 요구하다\n- arrange - 정리하다\n\nScene: At school, a kid is lazy, refuses a task, teacher requires it.\n\n1. 민지는 교실 책상이 어질러져 있었어요. (no word)\n2. 민지는 게으른 편이라 치우는 게 귀찮았어요. (lazy)\n3. 선생님이 '책상을 치워' 하고 말하자 민지는 거절했어요. (refuse)\n4. 선생님이 '내일 부모님 방문이 있어서 정리해야 해' 하고 요구했어요. (require)\n5. 민지는 결국 책을 정리했어요. (arrange)\n6. (last sentence)\n\nHmm, \"요구하다\" from a teacher is more natural. But \"정리해야 해\" and then \"요구했어요\" is a bit redundant. Let me restructure:\n\n1. 민지는 교실 책상이 어질러져 있었어요. (no word)\n2. 민지는 게으른 편이라 치우는 게 귀찮았어요. (lazy)\n3. 선생님이 '책상을 치워' 하고 말하자 민지는 거절했어요. (refuse)\n4. 선생님이 '내일 부모님 방문이 있어, 꼭 치워야 해' 하고 요구했어요. (require)\n5. 민지는 결국 책을 정리했어요. (arrange)\n6. 선생님은 '잘했어' 하고 웃었어요. (no word)\n\n6 sentences, 4 word sentences. ✓\n\nActually, I realize \"require\" (요구하다) is still a bit awkward for a teacher to a student. In Korean, a teacher would say \"해야 해\" or \"반드시 해\" not \"요구해요.\" But the rule says I must use the word as given. Let me see if there's a more natural context.\n\nWhat about: \"도서관 규칙에는 조용히 하는 것을 요구해요\" - library rules require quiet. Or: \"숙제에는 책을 3권 읽는 것을 요구해요\" - homework requires reading 3 books.\n\nLet me try a different scene:\n- lazy - 게으른\n- refuse - 거절하다\n- require - 요구하다\n- arrange - 정리하다\n\nScene: A kid has a project that requires organizing, is lazy, refuses at first.\n\n1. 선생님이 '과제에 자료를 정리해서 내야 해' 하고 말했어요. (no word)\n2. 민지는 게으른 편이라 자료가 많아 귀찮았어요. (lazy)\n3. '민지, 과제 언제 내?' 하고 친구가 물었어요.\n4. 민지는 '아직 안 했어, 안 할래' 하고 거절했어요. (refuse)\n5. 과제에는 자료를 3개 이상 정리하는 것을 요구했어요. (require)\n6. 민지는 급하게 자료를 정리했어요. (arrange)\n7. (last sentence)\n\n7 sentences, 4 word sentences. 7 = 4 + 3. ✓\n\nLogic:\n- S1: Teacher says homework requires organizing materials (setup)\n- S2: 민지 is lazy, finds it tedious (lazy) - WHY? Because of S1\n- S3: Friend asks about homework\n- S4: 민지 refuses (refuse) - WHY? Because lazy in S2, and friend asked in S3\n- S5: The homework requires organizing 3+ materials (require) - this explains WHY they must do it\n- S6: 민지 rushes to organize (arrange) - WHY? Because of the requirement in S5\n- S7: Resolution\n\nHmm, S5 feels a bit out of place. It's explaining a rule after the fact. Let me restructure:\n\n1. 선생님이 '과제에 자료를 3개 이상 정리해서 내야 해' 하고 말했어요. (no word)\n2. 민지는 게으른 편이라 자료가 많아 귀찮았어요. (lazy)\n3. '민지, 과제 언제 내?' 하고 친구가 물었어요.\n4. 민지는 '아직 안 했어, 안 할래' 하고 거절했어요. (refuse)\n5. 과제에는 자료를 3개 이상 정리하는 것을 요구했어요. (require)\n6. 민지는 급하게 자료를 정리했어요. (arrange)\n7. (last sentence)\n\nActually, S1 and S5 are redundant (both mention the requirement). Let me fix:\n\n1. 선생님이 '이번 주에 과제 내야 해' 하고 말했어요. (no word)\n2. 민지는 게으른 편이라 자료가 많아 귀찮았어요. (lazy)\n3. '민지, 과제 언제 내?' 하고 친구가 물었어요.\n4. 민지는 '아직 안 했어, 안 할래' 하고 거절했어요. (refuse)\n5. 과제에는 자료를 3개 이상 정리하는 것을 요구했어요. (require)\n6. 민지는 급하게 자료를 정리했어요. (arrange)\n7. (last sentence)\n\nThis is better. S1 sets up the deadline, S2 shows laziness, S3 friend asks, S4 refuses, S5 explains the specific requirement, S6 does it.\n\nBut wait, S4 \"거절했어요\" - refusing what? The friend asked \"when are you going to turn it in?\" and 민지 says \"I haven't done it yet, I don't want to do it.\" Is that really \"거절\"? \"거절하다\" means to refuse/reject a request or offer. Saying \"I don't want to do it\" to a friend's question is more like \"부인하다\" (deny) or just \"거부하다.\" \n\nHmm, \"거절하다\" is more like refusing an invitation or request. \"친구가 같이 하자고 했을 때 거절하다\" or \"선생님이 해라고 했을 때 거절하다.\"\n\nLet me adjust: The friend asks \"Let's do it together!\" and 민지 refuses.\n\n1. 선생님이 '이번 주에 과제 내야 해' 하고 말했어요. (no word)\n2. 민지는 게으른 편이라 자료가 많아 귀찮았어요. (lazy)\n3. '민지, 나랑 같이 과제 하자!' 하고 친구가 말했어요.\n4. 민지는 '아니야, 나 혼자 할게' 하고 거절했어요. (refuse)\n5. 과제에는 자료를 3개 이상 정리하는 것을 요구했어요. (require)\n6. 민지는 급하게 자료를 정리했어요. (arrange)\n7. (last sentence)\n\nBetter! S3: Friend invites to work together. S4: 민지 refuses (because lazy in S2). S5: The requirement. S6: Does it.\n\nThis works! ✓\n\n**Group 6: Let me think about another group...**\n\nRemaining: contract, private, popular, temporary, predict, opinion, quiet, deny, hesitate, generous, journey\n\nHmm, that's 11 words. Let me see if I can find another group of 4.\n\n**Group 6: A kid's opinion about a popular thing**\n- popular - 인기 있는\n- opinion - 의견\n- hesitate - 망설이다\n- deny - 부인하다\n\nScene: In class, there's a discussion about a popular show/game. A kid hesitates to share their opinion, then denies having one.\n\n1. 선생님이 '요즘 인기 있는 프로그램에 대해 이야기해 보자' 하고 말했어요. (no word)\n2. 민지는 의견을 말하려고 했는데 망설여졌어요. (opinion, hesitate) - NO, two words!\n\nLet me separate:\n1. 선생님이 '요즘 인기 있는 프로그램에 대해 이야기해 보자' 하고 말했어요. (popular)\n2. 민지는 의견을 말하려고 했어요. (opinion)\n3. 그런데 망설여졌어요. (hesitate)\n4. '민지, 너 뭐라고?' 하고 친구가 물었어요.\n5. 민지는 '아니, 아무 말 안 했어' 하고 부인했어요. (deny)\n6. (last sentence)\n\n6 sentences, 4 word sentences. 6 = 4 + 2. ✓\n\nLogic:\n- S1: Teacher starts discussion about popular programs (popular)\n- S2: 민지 wanted to share an opinion (opinion) - WHY? Because of S1\n- S3: But 민지 hesitated (hesitate) - WHY? Because wanted to share in S2 but was nervous\n- S4: Friend asks what they were going to say\n- S5: 민지 denies saying anything (deny) - WHY? Because hesitated in S3\n- S6: Resolution\n\nThis works! ✓\n\nWait, but \"popular\" in S1: \"인기 있는 프로그램\" - this is natural. ✓\n\"opinion\" in S2: \"의견을 말하려고\" - natural. ✓\n\"hesitate\" in S3: \"망설여졌어요\" - natural. ✓\n\"deny\" in S5: \"부인했어요\" - natural. ✓\n\nGood!\n\n**Group 7: Let me see what's left...**\n\nRemaining: contract, private, temporary, predict, quiet, generous, journey\n\nThat's 7 words. Can I make another group of 4?\n\n- contract - 계약\n- private - 개인적인\n- temporary - 임시의\n- predict - 예측하다\n- quiet - 조용한\n- generous - 너그러운\n- journey - 여행\n\nHmm, these are hard to group naturally for a kid's scene.\n\n\"contract\" (계약) - for a kid, this could be a \"promise/contract\" between friends",
+   "raw": "Let me carefully work through the 31 words and create natural groups of 4 (or up to 5) that fit together in a single scene with a child protagonist.\n\nWords:\n1. contract - 계약\n2. private - 개인적인\n3. popular - 인기 있는\n4. arrange - 정리하다\n5. refuse - 거절하다\n6. apologize - 사과하다\n7. temporary - 임시의\n8. convenient - 편리한\n9. previous - 이전의\n10. require - 요구하다\n11. attend - 참석하다\n12. cancel - 취소하다\n13. predict - 예측하다\n14. lazy - 게으른\n15. opinion - 의견\n16. solve - 해결하다\n17. quiet - 조용한\n18. deny - 부인하다\n19. hesitate - 망설이다\n20. generous - 너그러운\n21. journey - 여행\n22. collect - 모으다\n23. accident - 사고\n24. forgive - 용서하다\n25. recover - 회복하다\n26. invent - 발명하다\n27. curious - 호기심 많은\n28. ingredient - 재료\n29. mix - 섞다\n30. taste - 맛보다\n31. serve - 대접하다\n\nLet me think about natural groupings:\n\n**Group 1: Cooking scene**\n- ingredient - 재료\n- mix - 섞다\n- taste - 맛보다\n- serve - 대접하다\n\nScene: A kid is helping make food at home.\n- They gather ingredients, mix them, taste the result, and serve it.\n\nLet me write this:\n1. 민지는 엄마와 함께 케이크를 만들었어요. (no word)\n2. 민지는 재료를 하나씩 꺼냈어요. (ingredient)\n3. 민지는 재료를 볼에 넣고 섞었어요. (mix)\n4. 민지는 한 입 맛보았어요. (taste)\n5. 엄마가 '맛있네, 식탁에 대접해 줘' 하고 말했어요. (serve)\n6. 민지는 케이크를 식탁에 놓았어요. (no word)\n\nWait, \"대접하다\" means to serve (food to guests, or to treat someone). Let me think of a more natural use. \"대접하다\" is often used when serving food to guests or treating someone. \n\nLet me restructure:\n1. 민지는 엄마와 함께 케이크를 만들었어요. (no word)\n2. 민지는 재료를 하나씩 꺼냈어요. (ingredient)\n3. 민지는 재료를 볼에 넣고 섞었어요. (mix)\n4. 민지는 한 입 맛보았어요. (taste)\n5. 엄마가 '내일 친구들이 오면 이걸 대접하자' 하고 말했어요. (serve)\n6. 민지는 '좋아요!' 하고 웃었어요. (no word)\n\nThis works! 6 sentences, 4 word sentences. ✓\n\nLet me check:\n- S1: Setup (no word)\n- S2: ingredient - \"재료를 하나씩 꺼냈어요\" ✓\n- S3: mix - \"섞었어요\" ✓\n- S4: taste - \"맛보았어요\" ✓\n- S5: serve - \"대접하자\" ✓\n- S6: Resolution (no word)\n\nLogic flow:\n- Making cake → gather ingredients → mix → taste → mom says to serve to friends tomorrow → 민지 agrees\n- Each step follows naturally from the previous. ✓\n\n**Group 2: Accident scene**\n- accident - 사고\n- apologize - 사과하다\n- forgive - 용서하다\n- recover - 회복하다\n\nScene: A kid has an accident, apologizes, gets forgiven, and recovers.\n\n1. 민지는 운동장에서 뛰어놀다가 넘어져서 다쳤어요. (no word)\n2. 친구가 '미안해, 내가 밀친 줄 알았어' 하고 말했어요.\n\nWait, that doesn't make sense. Let me rethink.\n\nActually, let me think about a scene where a kid causes an accident (like bumping into someone), apologizes, gets forgiven, and recovers from the injury.\n\n1. 민지는 복도에서 달리다가 친구를 부딪쳤어요. (no word)\n2. 친구가 '아!' 하고 넘어졌어요.\n3. 민지는 '정말 미안해' 하고 사과했어요. (apologize)\n4. 친구는 '괜찮아' 하고 용서했어요. (forgive)\n5. 민지는 다친 친구를 보건실까지 데려갔어요.\n6. 다음 날 친구는 완전히 회복했어요. (recover)\n\nWait, \"사고\" (accident) needs to be used. Let me restructure:\n\n1. 민지는 복도에서 달리다가 친구를 부딪쳤어요. (no word)\n2. 그 사고로 친구가 손목을 다쳤어요. (accident)\n3. 민지는 '정말 미안해' 하고 사과했어요. (apologize)\n4. 친구는 '괜찮아, 네 잘못이 아니야' 하고 용서했어요. (forgive)\n5. 민지는 친구를 보건실까지 데려갔어요.\n6. 며칠 뒤 친구의 손목은 완전히 회복했어요. (recover)\n\n6 sentences, 4 word sentences. ✓\n\nLogic:\n- Bumping into friend → accident causes injury → apologize → forgive → take to nurse → recover\n- Each follows naturally. ✓\n\nLet me check word usage:\n- \"사고로\" - \"그 사고로 친구가 손목을 다쳤어요\" ✓ (accident)\n- \"사과했어요\" ✓ (apologize)\n- \"용서했어요\" ✓ (forgive)\n- \"회복했어요\" ✓ (recover)\n\nGood!\n\n**Group 3: Invention/curiosity scene**\n- curious - 호기심 많은\n- collect - 모으다\n- invent - 발명하다\n- solve - 해결하다\n\nScene: A curious kid collects things and invents something to solve a problem.\n\nFrom the memo, the idea was:\n1. 학교에서 '집에서 불편한 것 하나를 고쳐 보자' 하고 숙제를 냈어요. (no word)\n2. 민지는 호기심 많은 편이라 바로 실험을 시작했어요. (curious)\n3. 민지는 화분에 물을 주는 게 귀찮아서 빈 병을 모으기 시작했어요. (collect)\n4. 민지는 병에 구멍을 뚫어 물을 천천히 내리는 장치를 발명했어요. (invent)\n5. 이 장치로 매일 물을 줘야 하는 문제를 해결했어요. (solve)\n6. 선생님은 '정말 잘했어' 하고 칭찬했어요. (no word)\n\nLet me check:\n- S1: Setup (no word)\n- S2: curious - \"호기심 많은 편이라\" ✓\n- S3: collect - \"모으기 시작했어요\" ✓\n- S4: invent - \"발명했어요\" ✓\n- S5: solve - \"해결했어요\" ✓\n- S6: Resolution (no word)\n\nLogic:\n- Homework to fix something → curious so starts experimenting → collects bottles (because watering is tedious) → invents device → solves problem → teacher praises\n\nWait, S3: \"화분에 물을 주는 게 귀찮아서 빈 병을 모으기 시작했어요\" - Why does collecting bottles relate to watering? The connection isn't clear. Let me fix:\n\nS3 should explain WHY collecting bottles. The kid wants to make an automatic waterer, so they collect bottles as materials.\n\nLet me restructure:\n1. 학교에서 '집에서 불편한 것 하나를 고쳐 보자' 하고 숙제를 냈어요. (no word)\n2. 민지는 호기심 많은 편이라 바로 실험을 시작했어요. (curious)\n3. 민지는 화분에 매일 물을 주는 게 귀찮아서 빈 병을 모으기 시작했어요. (collect)\n\nHmm, \"빈 병을 모으기 시작했어요\" - why collect bottles? Because they want to make something from them. But that's not stated yet. Let me add a connecting thought:\n\nActually, the flow could be:\n- S2: Curious, starts experimenting\n- S3: Decides to solve the watering problem, collects bottles as materials\n- S4: Invents the device\n- S5: Solves the problem\n\nLet me try:\n1. 학교에서 '집에서 불편한 것 하나를 고쳐 보자' 하고 숙제를 냈어요. (no word)\n2. 민지는 호기심 많은 편이라 바로 실험을 시작했어요. (curious)\n3. 민지는 화분에 매일 물을 주는 게 귀찮아서 빈 병을 모으기 시작했어요. (collect)\n4. 민지는 병에 구멍을 뚫어 물을 천천히 내리는 장치를 발명했어요. (invent)\n5. 이 장치로 매일 물을 줘야 하는 문제를 해결했어요. (solve)\n6. 선생님은 '정말 잘했어' 하고 칭찬했어요. (no word)\n\nActually, S3 is a bit unclear. Why collect bottles? The reader might wonder. Let me make it clearer:\n\n3. 민지는 화분에 매일 물을 주는 게 귀찮아서 빈 병으로 장치를 만들려고 병을 모으기 시작했어요.\n\nThat's too long (over 35 chars). Let me try:\n3. 민지는 빈 병을 모으기 시작했어요. (collect)\n\nBut then why? The previous sentence says \"바로 실험을 시작했어요\" which doesn't directly lead to collecting bottles.\n\nLet me try a different approach:\n1. 학교에서 '집에서 불편한 것 하나를 고쳐 보자' 하고 숙제를 냈어요. (no word)\n2. 민지는 화분에 매일 물을 주는 게 귀찮았어요.\n3. 민지는 호기심 많은 편이라 빈 병으로 장치를 만들기로 했어요. (curious)\n\nHmm, \"호기심 많은 편이라 빈 병으로 장치를 만들기로 했어요\" - does being curious make you decide to make a device from bottles? Not really the most natural connection. Curiosity would make you want to experiment or try new things.\n\nLet me try:\n1. 학교에서 '집에서 불편한 것 하나를 고쳐 보자' 하고 숙제를 냈어요. (no word)\n2. 민지는 화분에 매일 물을 주는 게 귀찮았어요.\n3. 민지는 호기심 많은 편이라 새로운 방법을 찾아 보았어요. (curious)\n4. 민지는 빈 병을 모으기 시작했어요. (collect)\n5. 민지는 병에 구멍을 뚫어 물을 천천히 내리는 장치를 발명했어요. (invent)\n6. 이 장치로 매일 물을 줘야 하는 문제를 해결했어요. (solve)\n7. 선생님은 '정말 잘했어' 하고 칭찬했어요. (no word)\n\n7 sentences, 4 word sentences. 7 = 4 + 3. ✓\n\nLogic:\n- S1: Homework\n- S2: Problem (watering is tedious)\n- S3: Curious, looks for new method (WHY? Because S2 problem)\n- S4: Collects bottles (WHY? Because looking for method in S3, bottles are materials)\n- S5: Invents device (WHY? Because collected bottles in S4)\n- S6: Solves problem (WHY? Because of device in S5)\n- S7: Teacher praises (resolution)\n\nThis flows well! ✓\n\nBut wait, S4 \"빈 병을 모으기 시작했어요\" - why bottles specifically? The reader might wonder. Maybe I should connect it better:\n\n3. 민지는 호기심 많은 편이라 빈 병으로 물을 천천히 내리는 방법을 생각해 보았어요. (curious)\n4. 민지는 빈 병을 모으기 시작했어요. (collect)\n\nNow S3 explains the idea (use bottles to drip water slowly), and S4 is collecting the materials. This is better!\n\nLet me finalize:\n1. 학교에서 '집에서 불편한 것 하나를 고쳐 보자' 하고 숙제를 냈어요. (no word)\n2. 민지는 화분에 매일 물을 주는 게 귀찮았어요.\n3. 민지는 호기심 많은 편이라 빈 병으로 물을 천천히 내리는 방법을 생각해 보았어요. (curious)\n4. 민지는 빈 병을 모으기 시작했어요. (collect)\n5. 민지는 병에 구멍을 뚫어 물을 천천히 내리는 장치를 발명했어요. (invent)\n6. 이 장치로 매일 물을 줘야 하는 문제를 해결했어요. (solve)\n7. 선생님은 '정말 잘했어' 하고 칭찬했어요. (no word)\n\nCheck sentence lengths:\n- S3: \"민지는 호기심 많은 편이라 빈 병으로 물을 천천히 내리는 방법을 생각해 보았어요.\" - let me count: 민지는(3) 호기심(3) 많은(2) 편이라(3) 빈(1) 병으로(3) 물을(2) 천천히(3) 내리는(3) 방법을(3) 생각해(3) 보았어요(4) = about 31 chars without spaces. With spaces it's longer. Let me count characters: \"민지는 호기심 많은 편이라 빈 병으로 물을 천천히 내리는 방법을 생각해 보았어요\" - that's 35 characters (including spaces). Hmm, the rule says 35자 안 (under 35 characters). Let me count more carefully:\n\n민지는 호기심 많은 편이라 빈 병으로 물을 천천히 내리는 방법을 생각해 보았어요\n12345678901234567890123456789012345\n\nLet me count: 민(1)지(2)는(3) (4)호(5)기(6)심(7) (8)많(9)은(10) (11)편(12)이(13)라(14) (15)빈(16) (17)병(18)으(19)로(20) (21)물(22)을(23) (24)천(25)천(26)히(27) (28)내(29)리(30)는(31) (32)방(33)법(34)을(35) (36)생(37)각(38)해(39) (40)보(41)았(42)어(43)요(44)\n\nThat's 44 characters with spaces. The rule says 35자 안. I think \"자\" here means characters (including spaces) or maybe just the Korean characters without spaces. Let me re-read: \"한 문장은 35자 안이에요.\"\n\nIn Korean, \"자\" typically refers to characters. If we count without spaces:\n민지는호기심많은편라빈병으로물을천천히내리는방법을생각해보았어요 = 35 characters exactly.\n\nHmm, that's borderline. Let me shorten:\n\"민지는 호기심 많은 편이라 빈 병으로 장치를 만들기로 했어요.\"\n민지는호기심많은편라빈병으로장치를만들기로했어요 = 28 characters. Better.\n\nBut then S4 \"빈 병을 모으기 시작했어요\" follows naturally from \"장치를 만들기로 했어요\" (decided to make a device → collects bottles).\n\nLet me revise:\n1. 학교에서 '집에서 불편한 것 하나를 고쳐 보자' 하고 숙제를 냈어요. (no word)\n2. 민지는 화분에 매일 물을 주는 게 귀찮았어요.\n3. 민지는 호기심 많은 편이라 빈 병으로 장치를 만들기로 했어요. (curious)\n4. 민지는 빈 병을 모으기 시작했어요. (collect)\n5. 민지는 병에 구멍을 뚫어 물을 천천히 내리는 장치를 발명했어요. (invent)\n6. 이 장치로 매일 물을 줘야 하는 문제를 해결했어요. (solve)\n7. 선생님은 '정말 잘했어' 하고 칭찬했어요. (no word)\n\nS5: \"민지는 병에 구멍을 뚫어 물을 천천히 내리는 장치를 발명했어요.\" \n민지는병에구멍을뚫어물을천천히내리는장치를발명했어요 = 30 characters. OK.\n\nGood! This works.\n\n**Group 4: School event cancelled and rescheduled**\nFrom the memo: attend, cancel, convenient, previous\n\n1. 민지는 다음 주에 학교 운동회에 가기로 했어요. (no word)\n2. 그런데 비가 온다고 해서 운동회가 취소되었어요. (cancel)\n3. 선생님이 '이전에는 5월에 했었는데, 이번에는 6월이 좋을까?' 하고 물었어요. (previous)\n4. '6월 10일이 편할 것 같아요' 하고 친구가 말했어요. (convenient)\n5. 민지는 6월 10일에 참석하겠다고 했어요. (attend)\n6. 민지는 운동회 준비를 다시 시작했어요. (no word)\n\nWait, let me check: \"이전에는 5월에 했었는데\" - \"이전\" is used as \"이전에는\" which is natural. ✓\n\"편할 것 같아요\" - uses \"편한\" (convenient). ✓\n\"참석하겠다고\" - uses \"참석\" (attend). ✓\n\"취소되었어요\" - uses \"취소\" (cancel). ✓\n\nBut wait - \"6월 10일\" is a date. The rule says \"성질을 나타내는 뜻 낱말로 날짜·날·요일·시간을 꾸미지 않아요.\" But \"편할 것 같아요\" is not directly modifying the date - it's saying the date will be convenient. \"6월 10일이 편할 것 같아요\" = \"June 10th will be convenient.\" This is using \"편한\" as a predicate, not as an adjective modifying the date. I think this is OK.\n\nActually, let me re-read the rule: \"성질을 나타내는 뜻 낱말로 날짜·날·요일·시간을 꾸미지 않아요.\" This means don't use adjectives to modify dates. \"편한 6월 10일\" would be wrong, but \"6월 10일이 편할 것 같아요\" is a predicate, not a modifier. So it's fine.\n\nLet me also check: \"이전에는 5월에 했었는데\" - \"이전\" here is used as an adverb \"이전에는\" (previously). The given meaning is \"이전의\" (previous, as an adjective). Can I use \"이전에는\"? The rule says \"끝만 바꿔요\" (only change the ending). \"이전의\" → \"이전에는\" - I'm adding \"에는\" which is a particle. Hmm, that might be an issue.\n\nActually, \"이전의\" is an adjective form. \"이전\" is the noun/adjective stem. \"이전에는\" uses the stem + particle. I think this is acceptable as \"changing the ending\" since \"의\" is removed and \"에는\" is added. But the rule says \"사이에 조사나 '못'을 끼우지 않아요.\" Adding \"에는\" is adding a particle after the word...\n\nLet me think about this differently. \"이전의\" → the stem is \"이전\". I can use \"이전\" + various endings. \"이전에는\" = \"이전\" + \"에는\" (particle). The rule says don't insert particles BETWEEN the word's characters, but adding a particle after is normal Korean grammar. I think \"이전에는\" is fine.\n\nActually, re-reading the rule: \"낱말 사이에 조사나 '못'을 끼우지 않아요 ('겁을 먹었어요'가 아니라 '겁먹었어요', '청소 못 했어요'가 아니라 '청소하지 못했어요').\" This is about not inserting particles INSIDE the word. Adding a particle after the word is normal. So \"이전에는\" is fine.\n\nOK, let me keep this group. But let me reconsider whether \"이전에는 5월에 했었는데\" is natural. In Korean, you'd more naturally say \"이전에는 5월에 했었는데\" or \"그전에는 5월에 했었는데.\" \"이전에는\" is a bit formal but acceptable.\n\nActually, for a teacher speaking to kids, \"이전에는\" might sound a bit formal. But it's not wrong. Let me keep it.\n\nLet me also reconsider the scene. A sports day (운동회) being cancelled due to rain and rescheduled - this is very natural for Korean schools. ✓\n\n**Group 5: Lazy kid and homework**\nFrom the memo: lazy, refuse, require, arrange\n\n1. 선생님이 '이번 주에 과제 내야 해' 하고 말했어요. (no word)\n2. 민지는 게으른 편이라 자료가 많아 귀찮았어요. (lazy)\n3. '민지, 나랑 같이 과제 하자!' 하고 친구가 말했어요.\n4. 민지는 '아니야, 나 혼자 할게' 하고 거절했어요. (refuse)\n5. 과제에는 자료를 3개 이상 정리하는 것을 요구했어요. (require)\n6. 민지는 급하게 자료를 정리했어요. (arrange)\n7. (last sentence)\n\nWait, I need a last sentence. Let me add:\n7. 민지는 밤늦게까지 과제를 끝냈어요. (no word)\n\n7 sentences, 4 word sentences. ✓\n\nLogic:\n- S1: Teacher announces deadline\n- S2: 민지 is lazy, finds it tedious (WHY? Because S1)\n- S3: Friend invites to work together\n- S4: 민지 refuses (WHY? Because lazy in S2)\n- S5: The homework requires organizing 3+ materials (this explains the specific task)\n- S6: 민지 rushes to organize (WHY? Because of requirement in S5 and deadline in S1)\n- S7: Finishes late (resolution)\n\nHmm, S5 feels a bit like an information dump. It's stating a fact about the homework. Let me see if I can make it flow better.\n\nActually, the issue is: S4 (refuse) → S5 (require) → S6 (arrange). Why does S5 follow S4? The friend asked to work together, 민지 refused. Then suddenly we learn about the requirement. It's a bit of a non-sequitur.\n\nLet me restructure:\n1. 선생님이 '이번 주에 과제 내야 해' 하고 말했어요. (no word)\n2. 민지는 게으른 편이라 자료가 많아 귀찮았어요. (lazy)\n3. 과제에는 자료를 3개 이상 정리하는 것을 요구했어요. (require)\n4. '민지, 나랑 같이 과제 하자!' 하고 친구가 말했어요.\n5. 민지는 '아니야, 나 혼자 할게' 하고 거절했어요. (refuse)\n6. 민지는 결국 혼자 자료를 정리했어요. (arrange)\n7. 민지는 밤늦게까지 과제를 끝냈어요. (no word)\n\nNow:\n- S1: Deadline\n- S2: Lazy (WHY? S1)\n- S3: Requirement (this is additional info about the homework, explaining what it involves)\n- S4: Friend invites\n- S5: Refuses (WHY? Because lazy in S2)\n- S6: Arranges (WHY? Because of requirement in S3 and deadline in S1)\n- S7: Resolution\n\nThis is better! S3 comes right after S2 as additional context about the homework. Then S4-S5 is the friend interaction, and S6 is the result.\n\nBut wait, does S3 flow from S2? S2 says \"자료가 많아 귀찮았어요\" and S3 says \"과제에는 자료를 3개 이상 정리하는 것을 요구했어요.\" S3 explains WHY there are many materials - because the homework requires it. So S3 is the reason for S2's \"자료가 많아.\" Actually, S3 should come before S2 or be integrated.\n\nLet me try:\n1. 선생님이 '이번 주에 과제 내야 해' 하고 말했어요. (no word)\n2. 과제에는 자료를 3개 이상 정리하는 것을 요구했어요. (require)\n3. 민지는 게으른 편이라 자료가 많아 귀찮았어요. (lazy)\n4. '민지, 나랑 같이 과제 하자!' 하고 친구가 말했어요.\n5. 민지는 '아니야, 나 혼자 할게' 하고 거절했어요. (refuse)\n6. 민지는 결국 혼자 자료를 정리했어요. (arrange)\n7. 민지는 밤늦게까지 과제를 끝냈어요. (no word)\n\nNow:\n- S1: Deadline\n- S2: Requirement (explains what the homework involves)\n- S3: Lazy, finds it tedious (WHY? Because of requirement in S2)\n- S4: Friend invites\n- S5: Refuses (WHY? Because lazy in S3)\n- S6: Arranges (WHY? Because of deadline in S1 and requirement in S2)\n- S7: Resolution\n\nThis flows well! ✓\n\nLet me check word usage:\n- \"요구했어요\" ✓ (require)\n- \"게으른 편이라\" ✓ (lazy)\n- \"거절했어요\" ✓ (refuse)\n- \"정리했어요\" ✓ (arrange)\n\nGood!\n\n**Group 6: Popular show discussion**\nFrom the memo: popular, opinion, hesitate, deny\n\n1. 선생님이 '요즘 인기 있는 프로그램에 대해 이야기해 보자' 하고 말했어요. (popular)\n2. 민지는 의견을 말하려고 했어요. (opinion)\n3. 그런데 망설여졌어요. (hesitate)\n4. '민지, 너 뭐라고?' 하고 친구가 물었어요.\n5. 민지는 '아니, 아무 말 안 했어' 하고 부인했어요. (deny)\n6. (last sentence)\n\nI need a last sentence. Let me add:\n6. 민지는 결국 아무 말도 하지 않았어요. (no word)\n\nWait, that's a bit weak. Let me think of a better ending.\n\nActually, the problem is: what's the \"problem\" in this story? The kid wants to share their opinion but is too shy. The resolution could be that they eventually speak up, or that they learn to be braver.\n\nLet me try:\n1. 선생님이 '요즘 인기 있는 프로그램에 대해 이야기해 보자' 하고 말했어요. (popular)\n2. 민지는 의견을 말하려고 했어요. (opinion)\n3. 그런데 망설여졌어요. (hesitate)\n4. '민지, 너 뭐라고?' 하고 친구가 물었어요.\n5. 민지는 '아니, 아무 말 안 했어' 하고 부인했어요. (deny)\n6. 민지는 결국 의견을 말하지 못했어요. (no word)\n\nHmm, \"의견\" appears in S6 but it's not a word sentence (the word sentence is S2). Is that OK? The rule says each word is used once as a word sentence, but can it appear elsewhere? I think it's fine, but to be safe, let me avoid it:\n\n6. 민지는 결국 아무 말도 하지 않았어요. (no word)\n\nBut this is a weak ending. The \"problem\" (wanting to share but being shy) isn't really resolved. Let me think...\n\nActually, for this game, the story just needs to be a coherent narrative. It doesn't have to have a \"happy ending.\" The problem can be left unresolved or resolved in a simple way.\n\nLet me try a different approach - maybe the kid eventually speaks up:\n1. 선생님이 '요즘 인기 있는 프로그램에 대해 이야기해 보자' 하고 말했어요. (popular)\n2. 민지는 의견을 말하려고 했어요. (opinion)\n3. 그런데 망설여졌어요. (hesitate)\n4. '민지, 너 뭐라고?' 하고 친구가 물었어요.\n5. 민지는 '아니, 아무 말 안 했어' 하고 부인했어요. (deny)\n6. 선생님이 '괜찮아, 다들 들어줄 거야' 하고 말하자 민지는 의견을 말했어요. (no word)\n\nWait, S6 has \"의견\" again. Let me avoid:\n6. 선생님이 '괜찮아, 다들 들어줄 거야' 하고 말하자 민지는 입을 열었어요. (no word)\n\n6 sentences, 4 word sentences. ✓\n\nLogic:\n- S1: Teacher starts discussion (popular)\n- S2: 민지 wants to share opinion (opinion) - WHY? Because of S1\n- S3: But hesitates (hesitate) - WHY? Because wanted to share in S2 but nervous\n- S4: Friend asks what they were going to say\n- S5: Denies saying anything (deny) - WHY? Because hesitated in S3\n- S6: Teacher encourages, 민지 speaks up (resolution)\n\nThis works! ✓\n\nLet me check:\n- \"인기 있는\" ✓ (popular)\n- \"의견을\" ✓ (opinion)\n- \"망설여졌어요\" ✓ (hesitate)\n- \"부인했어요\" ✓ (deny)\n\nGood!\n\nNow let me see what's left:\nUsed: ingredient, mix, taste, serve, accident, apologize, forgive, recover, curious, collect, invent, solve, cancel, previous, convenient, attend, lazy, refuse, require, arrange, popular, opinion, hesitate, deny\n\nRemaining: contract, private, temporary, predict, quiet, generous, journey\n\nThat's 7 words. Can I make another group of 4?\n\nLet me think...\n- contract - 계약\n- private - 개인적인\n- temporary - 임시의\n- predict - 예측하다\n- quiet - 조용한\n- generous - 너그러운\n- journey - 여행\n\nHmm, these are tough. Let me think of scenes:\n\n\"contract\" (계약) - for a kid, this could be a promise/agreement between friends or siblings. Like a \"contract\" to do something.\n\n\"private\" (개인적인) - a private matter, personal opinion, private space.\n\n\"temporary\" (임시의) - temporary arrangement, temporary solution.\n\n\"predict\" (예측하다) - predict the weather, predict a result.\n\n\"quiet\" (조용한) - quiet place, quiet time.\n\n\"generous\" (너그러운) - generous person, generous with sharing.\n\n\"journey\" (여행) - trip, journey.\n\nCan I find 4 that go together?\n\nIdea 1: A family trip planning scene\n- journey - 여행\n- predict - 예측하다\n- temporary - 임시의\n- convenient - already used\n\nIdea 2: A quiet study scene\n- quiet - 조용한\n- predict - 예측하다\n- generous - 너그러운\n- private - 개인적인\n\nHmm, these don't naturally go together.\n\nIdea 3: A friend who is generous and makes a contract\n- contract - 계약\n- generous - 너그러운\n- private - 개인적인\n- temporary - 임시의\n\nScene: Friends make a \"contract\" (promise) to share something, one is generous, it's a temporary arrangement about a private matter.\n\nThis feels forced. Let me think more carefully.\n\nIdea 4: Weather prediction and a trip\n- journey - 여행\n- predict - 예측하다\n- temporary - 임시의\n- quiet - 조용한\n\nScene: A kid predicts the weather for a trip, the trip is temporary (short), and they find a quiet place.\n\nHmm, \"임시의\" (temporary) doesn't naturally modify a trip. \"임시의 여행\" is not natural Korean.\n\nIdea 5: A quiet library scene\n- quiet - 조용한\n- private - 개인적인\n- predict - 예측하다\n- generous - 너그러운\n\nScene: In a quiet library, a kid has a private thought, predicts something, and a generous librarian...\n\nThis is getting too forced. Let me be honest - these 7 words don't naturally group into a set of 4 for a child's scene. They should be left as leftovers.\n\nActually, wait. Let me reconsider. Can I find any natural combination?\n\n\"generous\" (너그러운) + \"quiet\" (조용한) + \"predict\" (예측하다) + \"journey\" (여행)?\n\nNo, these don't go together.\n\n\"contract\" (계약) + \"temporary\" (임시의) + \"require\" (already used)...\n\nI think these 7 words are genuinely hard to group naturally for a child's scene. Let me leave them as leftovers.\n\nWait, actually let me reconsider \"predict\" (예측하다). Where could this fit?\n\n\"예측하다\" - to predict. A kid predicting the weather, predicting a test score, predicting how much food they'll need...\n\nWhat about a cooking scene? But I already used the cooking words.\n\nWhat about: \"민지는 내일 비가 올 거라고 예측했어요\" - a kid predicting rain.\n\nCould I make a group with predict?\n- predict - 예측하다\n- journey - 여행\n- quiet - 조용한\n- temporary - 임시의\n\nScene: A kid predicts rain, so a trip becomes temporary/short, and they stay in a quiet place.\n\n1. 민지는 내일 비가 올 거라고 예측했어요. (predict)\n2. 그래서 가족 여행이 취소되었어요.\n\nWait, \"취소\" is already used in group 4. I can't reuse it.\n\nLet me try:\n1. 민지는 내일 비가 많이 올 거라고 예측했어요. (predict)\n2. 그래서 가족의 바닷가 여행이 하루만 하기로 했어요. (journey, temporary) - NO, two words!\n\nLet me separate:\n1. 민지는 내일 비가 많이 올 거라고 예측했어요. (predict)\n2. 그래서 가족의 바닷가 여행은 하루로 줄였어요. (journey)\n3. 아빠가 '임시로 하루만 하자' 하고 말했어요. (temporary)\n4. 민지는 조용한 집에서 책을 읽었어요. (quiet)\n\nHmm, this doesn't flow well. S4 is a non-sequitur.\n\nLet me try a different approach:\n1. 엄마가 '내일 비가 올 것 같아' 하고 말했어요. (no word)\n2. 민지는 날씨 예보를 보고 비가 많이 올 거라고 예측했어요. (predict)\n3. 그래서 가족의 바닷가 여행은 하루로 줄였어요. (journey)\n4. 아빠가 '임시로 하루만 하자' 하고 말했어요. (temporary)\n5. 민지는 '그래도 좋아요' 하고 웃었어요. (no word)\n\n5 sentences, 3 word sentences. I need 4. Where does the 4th word go?\n\nIf I add \"quiet\":\n5. 민지는 조용한 집에서 하루를 보냈어요. (quiet)\n\nBut that changes the story - they're not going to the beach anymore? Or they go for one day and then come home?\n\nThis is getting complicated and forced. Let me abandon this and leave these words as leftovers.\n\nActually, let me reconsider. The instruction says \"정말 잘 어울리는 단어 4개씩만 묶어요\" and \"어느 묶음에도 자연스럽게 맞지 않는 단어는 억지로 넣지 말고 남은 단어(leftover)로 따로 적어요.\"\n\nSo I should be honest and leave words that don't fit as leftovers.\n\nLet me finalize my groups:\n\n**Group 1: Cooking** (ingredient, mix, taste, serve)\n**Group 2: Accident** (accident, apologize, forgive, recover)\n**Group 3: Invention** (curious, collect, invent, solve)\n**Group 4: Sports day rescheduled** (cancel, previous, convenient, attend)\n**Group 5: Lazy homework** (lazy, refuse, require, arrange)\n**Group 6: Class discussion** (popular, opinion, hesitate, deny)\n\nLeftovers: contract, private, temporary, predict, quiet, generous, journey\n\nThat's 6 groups × 4 words = 24 words used, 7 leftovers. Total: 31. ✓\n\nNow let me write out each story carefully, checking all the rules.\n\n**Group 1: Cooking**\nScene: 민지가 엄마와 함께 케이크를 만드는 장면\nProblem: 민지는 친구들을 위해 케이크를 만들고 싶어요.\n\nStory:\n1. 민지는 엄마와 함께 케이크를 만들었어요. (no word)\n2. 민지는 재료를 하나씩 꺼냈어요. (ingredient)\n3. 민지는 재료를 볼에 넣고 섞었어요. (mix)\n4. 민지는 한 입 맛보았어요. (taste)\n5. 엄마가 '내일 친구들이 오면 이걸 대접하자' 하고 말했어요. (serve)\n6. 민지는 '좋아요!' 하고 웃었어요. (no word)\n\nCheck:\n- 6 sentences, 4 word sentences ✓\n- First and last sentences have no words ✓\n- Words used correctly: 재료, 섞었어요, 맛보았어요, 대접"
+  }
+ ],
+ "stories": [],
+ "steps": [
+  {
+   "step": "group",
+   "model": "@cf/qwen/qwen3.8-27b",
+   "effort": "medium",
+   "ms": 297409,
+   "think": 32924,
+   "neurons": 3687.313521683216,
+   "in": 4801,
+   "out": 12000
+  },
+  {
+   "step": "rescue",
+   "model": "@cf/qwen/qwen3.8-27b",
+   "effort": "none",
+   "ms": 300666,
+   "think": 0,
+   "neurons": 0.290909081697464,
+   "in": 0,
+   "out": 1
+  }
+ ],
+ "storyGroups": [],
+ "neurons": 3688,
+ "final": [],
+ "patched": [
+  "AI가 빠뜨린 contract, private, popular, arrange, refuse, apologize, temporary, convenient, previous, require, attend, cancel, predict, lazy, opinion, solve, quiet, deny, hesitate, generous, journey, collect, accident, forgive, recover, invent, curious, ingredient, mix, taste, serve → 남은 단어로"
+ ],
+ "leftover": [
+  "contract",
+  "private",
+  "popular",
+  "arrange",
+  "refuse",
+  "apologize",
+  "temporary",
+  "convenient",
+  "previous",
+  "require",
+  "attend",
+  "cancel",
+  "predict",
+  "lazy",
+  "opinion",
+  "solve",
+  "quiet",
+  "deny",
+  "hesitate",
+  "generous",
+  "journey",
+  "collect",
+  "accident",
+  "forgive",
+  "recover",
+  "invent",
+  "curious",
+  "ingredient",
+  "mix",
+  "taste",
+  "serve"
+ ]
+}
