@@ -16,7 +16,9 @@ const tot = Object.fromEntries(CATS.map(([k]) => [k, 0]));
 let allTrig = 0, ex = [];
 for (const n of runs) {
   const r = JSON.parse(fs.readFileSync(`docs/story-results/runs/${n}.json`, 'utf8'));
-  const t = String((r.passes && r.passes[0] && r.passes[0].thinking) || '');
+  // 12-24부터: 조각마다 생각 글 전체(parts·failedParts, 답 없는 조각도)를 읽어요. 그 전 판은 첫 묻기의 뒤쪽 2만 자(passes[0].thinking)
+  const pieces = [...(r.parts || []), ...(r.failedParts || [])].map(p => String(p.thinking || '')).filter(Boolean);
+  const t = pieces.length ? pieces.join('\n\n') : String((r.passes && r.passes[0] && r.passes[0].thinking) || '');
   const idx = []; const re = /\n\s*1\.\s/g; let m; while ((m = re.exec(t))) idx.push(m.index);
   const c = Object.fromEntries(CATS.map(([k]) => [k, 0]));
   for (const i of idx) { const w = t.slice(Math.max(0, i - 300), i); for (const [k, rx] of CATS) if (rx.test(w)) c[k]++; if (ex.length < 40) ex.push([n, w.replace(/\s+/g, ' ').slice(-170)]); }
