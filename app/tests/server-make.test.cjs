@@ -49,7 +49,7 @@ test('이야기 후보: 3번 물어 모으고, 4~5개짜리·단어가 모두 �
   const { p, calls } = setup([{ content: GROUPS }]);
   p.run(`svCollect(3)`);
   await wait(p, `MK.step === 'srvpick'`);
-  assert.strictEqual(p.json('SV_ROUNDS'), 2); // 2026-11-25: Qwen 3.8은 한 번에 2,400 Neuron쯤이라 처음에는 2번
+  assert.strictEqual(p.json('SV_ROUNDS'), 1); // 2026-12-23 사용자가 정함: 한 번 누르면 1판만 (2026-11-25부터 2번이었어요)
   assert.strictEqual(calls.length, 3);
   assert.ok(calls.every(c => c.url === 'https://srv.example.test/group' && c.auth === 'Bearer test-token-1234'));
   assert.deepStrictEqual(Object.keys(calls[0].body).sort(), ['effort', 'size', 'story', 'stream', 'words']);
@@ -77,7 +77,7 @@ test('끊기면 이어 생각하기: 생각 글을 메모로 보내고, 끝내 �
   await wait(p, `MK.step === 'srvpick'`);
   assert.strictEqual(calls.length, 4);
   assert.ok(!('notes' in calls[0].body));
-  assert.ok(calls[1].body.notes.includes('부엌 묶음을 생각하는 중') && calls[1].body.effort === 'medium');
+  assert.ok(calls[1].body.notes.includes('부엌 묶음을 생각하는 중') && calls[1].body.effort === 'low');
   assert.strictEqual(calls[3].body.effort, 'none');
   assert.strictEqual(p.json(`SRV.cands.length`), 2);
   p.close();
@@ -113,7 +113,7 @@ test('하루 한도(429): 후보를 못 받았으면 확인 화면으로, 받은
   assert.ok(a.p.run(`MK.err`).includes('무료 한도'));
   a.p.close();
   const b = setup([{ content: GROUPS }, { status: 429 }]);
-  b.p.run(`svCollect(SV_ROUNDS)`);
+  b.p.run(`svCollect(2)`);
   await wait(b.p, `MK.step === 'srvpick'`);
   assert.strictEqual(b.calls.length, 2);
   assert.strictEqual(b.p.json(`SRV.cands.length`), 2);
@@ -131,4 +131,40 @@ test('이야기 후보: 서버가 흘려 받기 대신 JSON 한 번으로 답해
   assert.strictEqual(p.json(`SRV.cands.length`), 2);
   assert.deepStrictEqual(p.errors, []);
   p.close();
+});
+
+// 2026-12-23 사용자가 정함 (서버 38판): 8단어쯤씩 나눠 묻기 · 생각 low · 1판만 · 그날 쓴 양이 하루 한도에 닿으면 멈추기
+test('이야기 후보: 단어를 8개쯤씩 나눠 생각 low로 묻고, 그날 쓴 양을 이 기기에 세요', async () => {
+  const many = Array.from({ length: 31 }, (_, i) => [`word${String.fromCharCode(97 + (i % 26))}${i}`, `뜻${i}`]);
+  const p = bootPage();
+  p.run(`localStorage.setItem('wg-srv', JSON.stringify({ api: 'https://srv.example.test', token: 'test-token-1234' }))`);
+  const calls = fakeServer(p, [{ content: GROUPS }]);
+  p.run(`openMake(); MK.rows = ${JSON.stringify(many.map(([en, ko]) => ({ en, ko, pos: 'x' })))}; MK.name = '시험'; MK.step = 'review'; renderMake();`);
+  p.run(`svCollect(SV_ROUNDS)`);
+  await wait(p, `MK.step !== 'making'`);
+  assert.strictEqual(calls.length, 4);
+  assert.deepStrictEqual(calls.map(c => c.body.words.length).sort(), [7, 8, 8, 8]);
+  assert.ok(calls.every(c => c.body.effort === 'low' && c.body.size === 4 && c.body.story === true));
+  // 가짜 서버는 한 번에 100 Neuron이라고 답해요 → 오늘 400
+  assert.strictEqual(p.json(`svDay().neurons`), 400);
+  assert.strictEqual(p.json(`JSON.parse(localStorage.getItem('wg-srv-day')).day`), new Date().toISOString().slice(0, 10));
+  p.close();
+});
+
+test('하루 한도 지키기: 그날 쓴 양에 한 번의 최악 값을 더해 9,500을 넘으면 묻지 않고 멈춰요 (어제 쓴 양은 세지 않아요)', async () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const a = setup([{ content: GROUPS }]);
+  a.p.run(`localStorage.setItem('wg-srv-day', JSON.stringify({ day: '${today}', neurons: 7200 }))`);
+  a.p.run(`svCollect(SV_ROUNDS)`);
+  await wait(a.p, `MK.step === 'review'`);
+  assert.strictEqual(a.calls.length, 0);
+  assert.ok(a.p.run(`MK.err`).includes('무료 한도에 거의 닿아서 멈췄어요'));
+  a.p.close();
+  const b = setup([{ content: GROUPS }]);
+  b.p.run(`localStorage.setItem('wg-srv-day', JSON.stringify({ day: '2000-01-01', neurons: 9999 }))`);
+  b.p.run(`svCollect(SV_ROUNDS)`);
+  await wait(b.p, `MK.step === 'srvpick'`);
+  assert.strictEqual(b.calls.length, 1);
+  assert.strictEqual(b.p.json(`svDay().neurons`), 100);
+  b.p.close();
 });

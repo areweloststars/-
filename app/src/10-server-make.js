@@ -7,8 +7,20 @@
    서버로는 단어 글자(영어·뜻·품사)와 서버가 쓴 글(장면·생각 메모)만 보내요. 사진은 보내지 않아요.
    서버 주소·열쇠는 이 기기에만 저장해요 (localStorage 'wg-srv'). 저장소·사이트 파일에는 없어요. */
 // 2026-11-25: 이야기 모델이 Qwen 3.8 27B(생각이 길고 한 번에 2,400 Neuron쯤)로 바뀌어 처음에는 2번만 써요 (하루 무료 한도 10,000). '후보 더 만들기'로 더 써요
-const SV_KEY = 'wg-srv', SV_ROUNDS = 2, SV_KEEP = 2, SV_NOTES = 20000;
+// 2026-12-23 사용자가 정함 (서버 38판): 한 번 누르면 1판만, 단어 8개쯤씩 나눠 묻기(한 번에 이야기 1~2편, 5분 벽 피하기), 생각 low,
+// 그날(한국 오전 9시부터) 이 기기에서 쓴 Neuron을 세다가 다음 묻기가 하루 무료 한도(10,000, 여유 500)를 넘을 수 있으면 묻지 않고 멈춰요
+const SV_KEY = 'wg-srv', SV_ROUNDS = 1, SV_KEEP = 2, SV_NOTES = 20000, SV_CHUNK = 8, SV_EFFORT = 'low';
+const SV_DAY_KEY = 'wg-srv-day', SV_DAY_LIMIT = 9500, SV_WORST = 2500; // 작은 묶기 한 번의 최악 값: 글자 8,000 × Qwen 290,909/백만 + 입력
 const SRV = { cands: [], picked: new Set(), rows: null, form: false, note: '', neurons: 0 };
+// 그날 쓴 양: 한국 오전 9시 = UTC 0시라서 UTC 날짜로 하루를 나눠요. 이 기기에서 쓴 것만 세요
+function svDay() {
+  const day = new Date().toISOString().slice(0, 10);
+  try { const d = JSON.parse(localStorage.getItem(SV_DAY_KEY) || 'null'); if (d && d.day === day && Number.isFinite(+d.neurons)) return { day, neurons: +d.neurons }; } catch (e) { /* 새로 */ }
+  return { day, neurons: 0 };
+}
+function svDayAdd(n) { const d = svDay(); d.neurons += +n || 0; try { localStorage.setItem(SV_DAY_KEY, JSON.stringify(d)); } catch (e) { /* 저장 못 해도 이번 화면에서는 SRV로 세요 */ } }
+// 흘려 받기 끝의 usage: Cloudflare가 센 neurons가 오면 그것, 없으면 토큰으로 어림 (Qwen 3.8 값). 5분에 끊긴 단계는 usage가 없고 값도 0이에요
+const svNeurons = u => (!u ? 0 : u.neurons != null ? +u.neurons || 0 : ((+u.prompt_tokens || 0) * 40909 + (+u.completion_tokens || 0) * 290909) / 1e6);
 function svConf() {
   try { const c = JSON.parse(localStorage.getItem(SV_KEY) || 'null'); return c && typeof c.api === 'string' && typeof c.token === 'string' && c.api && c.token ? c : null; } catch (e) { return null; }
 }
@@ -49,13 +61,15 @@ const svUseless = (route, t) => !(((svJSON(t) || {}).groups) || []).length;
 // 한 번 묻기. 답이 비면(120초에서 끊김) cut 오류에 그때까지의 생각 글을 실어요
 async function svPost(route, body, signal) {
   const c = svConf(); if (!c) throw { text: '이야기 서버 주소와 열쇠를 먼저 넣어 주세요.' };
+  const used = svDay().neurons;
+  if (used + SV_WORST > SV_DAY_LIMIT) throw { stop: true, text: `오늘 이야기 서버 무료 한도에 거의 닿아서 멈췄어요 (오늘 이 기기에서 쓴 양 약 ${Math.round(used).toLocaleString()} / 10,000). 내일 오전 9시 뒤에 이어서 해 주세요.` };
   let r;
   try { r = await fetch(c.api + route, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + c.token }, body: JSON.stringify(body), signal }); }
   catch (e) { if (signal && signal.aborted) throw { code: 'cancelled' }; throw { net: true, text: '이야기 서버에 연결하지 못했어요. 인터넷과 서버 주소를 확인해 주세요.' }; }
   if (r.ok && /event-stream/i.test(r.headers.get('content-type') || '')) {
     let raw = ''; try { raw = await r.text(); } catch (e) { if (signal && signal.aborted) throw { code: 'cancelled' }; }
     const s = svSSE(raw);
-    if (s.usage && s.usage.neurons != null) SRV.neurons += +s.usage.neurons || 0;
+    if (s.usage) { const n = svNeurons(s.usage); SRV.neurons += n; svDayAdd(n); }
     // 생각 끔이면 Nemotron의 답 글이 생각 칸으로 와요
     if (!s.text.trim() && body.effort === 'none' && s.reasoning.trim()) { s.text = s.reasoning; s.reasoning = ''; }
     if (!s.text.trim()) throw { cut: true, reasoning: s.reasoning, text: '이야기 서버의 답이 중간에 끊겼어요.' };
@@ -129,11 +143,12 @@ async function svCollect(rounds) {
       const li = mkLog(`이야기 후보 쓰는 중 (${k + 1}/${rounds})`);
       try {
         const list = svShuffle(svWordsOf(rows0)), parts = [];
-        const n = Math.ceil(list.length / 40); for (let i = 0; i < n; i++) parts.push(list.slice(Math.round(i * list.length / n), Math.round((i + 1) * list.length / n)));
+        // 8단어쯤씩 고르게 나눠요 (n = round(개수/8)이라 조각은 6단어 이상, 서버 /group은 6~40개)
+        const n = Math.max(1, Math.round(list.length / SV_CHUNK)); for (let i = 0; i < n; i++) parts.push(list.slice(Math.round(i * list.length / n), Math.round((i + 1) * list.length / n)));
         let got = 0;
         for (const part of parts) {
           if (part.length < 6) continue;
-          const x = await svAsk('/group', { words: part, effort: 'medium', stream: true, size: 4, story: true }, ctl.signal);
+          const x = await svAsk('/group', { words: part, effort: SV_EFFORT, stream: true, size: 4, story: true }, ctl.signal);
           for (const g of svReadGroups(svJSON(x.text), byLow, rows)) { const key = svKeyOf(g); if (!have.has(key)) { have.add(key); SRV.cands.push(g); got++; } }
         }
         mkLogSet(li, 'ok', `이야기 후보 ${k + 1}/${rounds}: 새 후보 ${got}개`);
@@ -182,7 +197,7 @@ function svPickHTML() {
     <button type="button" class="startbtn" data-mk="svmake"${SRV.picked.size ? '' : ' disabled'}>${ICON.play}고른 이야기로 게임 만들기</button>
     <button type="button" class="btn" data-mk="svmore">후보 더 만들기 (1번 더)</button>
     <button type="button" class="linkbtn" data-mk="svback">단어 고치러 돌아가기</button>
-    ${SRV.neurons ? `<p class="mksmall">오늘 무료 한도에서 지금까지 쓴 양: 약 ${Math.round(SRV.neurons).toLocaleString()} / 10,000</p>` : ''}`;
+    ${svDay().neurons ? `<p class="mksmall">오늘 무료 한도에서 이 기기가 쓴 양: 약 ${Math.round(svDay().neurons).toLocaleString()} / 10,000</p>` : ''}`;
 }
 // 확인 화면의 이야기 서버 칸: 주소·열쇠를 넣지 않았으면 넣는 칸, 넣었으면 시작 단추
 function svReviewHTML() {
@@ -192,7 +207,7 @@ function svReviewHTML() {
     <label class="mklab">서버 주소<input id="svapi" value="${esc(c ? c.api : '')}" placeholder="https://…" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
     <label class="mklab">서버 열쇠<input id="svtok" type="password" value="" placeholder="${c ? '바꾸려면 새 열쇠를 넣어요' : '열쇠'}" autocomplete="off"></label>
     <button type="button" class="btn" data-mk="svsave">이 기기에 저장</button>${c ? ' <button type="button" class="linkbtn" data-mk="svcancel">닫기</button>' : ''}</div>`;
-  return `<div class="mknote svbox"><b>이야기 서버로 만들기</b> (이야기를 읽고 직접 골라요)<br><small>서버가 단어 4개씩으로 이야기 후보를 ${SV_ROUNDS}번 써요 (한 번에 15분쯤 걸려요. 이 화면을 열어 두세요). 이야기를 읽고 마음에 드는 것만 고르면 그대로 게임에 들어가요. 서버로는 단어 글자만 보내요.</small><br>
+  return `<div class="mknote svbox"><b>이야기 서버로 만들기</b> (이야기를 읽고 직접 골라요)<br><small>서버가 단어를 8개쯤씩 나눠, 4개씩 묶은 이야기 후보를 써요 (한 번 누르면 10~20분쯤 걸려요. 이 화면을 열어 두세요). 오늘 무료 한도에 닿으면 묻지 않고 멈춰요. 이야기를 읽고 마음에 드는 것만 고르면 그대로 게임에 들어가요. 서버로는 단어 글자만 보내요.</small><br>
     <button type="button" class="btn good" data-mk="svgo"${ok ? '' : ' disabled'}>${ICON.play}이야기 후보 만들기</button>
     ${SRV.cands.length && SRV.rows ? '<button type="button" class="btn" data-mk="svshow">받아 둔 후보 보기</button>' : ''}
     <button type="button" class="linkbtn" data-mk="svedit">서버 주소·열쇠 바꾸기</button></div>`;
