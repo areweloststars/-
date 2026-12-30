@@ -604,7 +604,8 @@ function win(silent) {
     const was = isCleared(key), wasBoss = bossOpen();
     const p = SAVE.best[key];
     if (!p || stars > p.stars || (stars === p.stars && elapsed < p.elapsed)) { SAVE.best[key] = { stars, elapsed, diff: SAVE.diff }; best = true; }
-    if (M.kind === 'scene' && !was) { const i = sceneIdx(key); if (i < SCENES.length - 1) opened = i + 1; }
+    // 모든 이야기를 열어 둔 때(openAll)는 '새 에피소드 열림'을 말하지 않아요 (이미 열려 있어요)
+    if (M.kind === 'scene' && !was && !openAll()) { const i = sceneIdx(key); if (i < SCENES.length - 1) opened = i + 1; }
     if (M.kind === 'scene' && !wasBoss && bossOpen()) bossNow = true;
     if (M.kind === 'boss') SAVE.done = (SAVE.done || 0) + 1;
   } else M.ids.forEach(id => { if (!M.dontBy[id]) delete SAVE.wrong[id]; });
@@ -623,7 +624,7 @@ function win(silent) {
     ${opened != null ? `<p class="unlock">${ICON.lock}새 에피소드 열림! ${opened + 1}. ${esc(SCENES[opened].title)}</p>` : ''}
     ${bossNow ? `<p class="unlock boss">${ICON.lock}보스 미션이 열렸어요! ${totalWords()}단어 총출동</p>` : ''}
     ${best && M.kind !== 'review' ? '<p>새 최고 기록이에요!</p>' : ''}
-    <div class="ractions">${next ? `<button type="button" class="btn good" data-ov="next">다음: ${esc(next.label)}</button>` : ''}<button type="button" class="btn" data-ov="again">다시 하기</button><button type="button" class="btn" data-ov="home">미션 목록</button></div>`);
+    <div class="ractions rwin">${next ? `<button type="button" class="btn good" data-ov="next">다음: ${esc(next.label)}</button>` : ''}<button type="button" class="btn" data-ov="again">다시 하기</button><button type="button" class="btn" data-ov="home">미션 목록</button></div>`);
 }
 // 보스까지 깸 → 단어 암기 프로젝트 완료
 function projectComplete(stars, elapsed) {

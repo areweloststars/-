@@ -40,8 +40,12 @@ function onNavBack() {
 /* ---------- 진행: 목숨 3개, 에피소드는 차례로 열리고, 모두 깨면 보스 ---------- */
 const isCleared = key => !!SAVE.best[key];
 const sceneIdx = key => SCENES.findIndex(s => s.key === key);
-const isUnlocked = key => { const i = sceneIdx(key); return i <= 0 || isCleared(SCENES[i - 1].key); };
-const bossOpen = () => SCENES.every(s => isCleared(s.key));
+// 2026-12-30: 모든 이야기 열어 보기 — 남에게 보여 줄 때 차례로 깨지 않아도 아무 이야기나 바로 (설정에서 켜거나, 주소 뒤에 ?open=1이면 이번만).
+// 깬 기록·목숨·모은 시간은 그대로 세요
+const OPEN_ALL = /[?&]open=1(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
+const openAll = () => OPEN_ALL || SAVE.openAll === true;
+const isUnlocked = key => { const i = sceneIdx(key); return openAll() || i <= 0 || isCleared(SCENES[i - 1].key); };
+const bossOpen = () => openAll() || SCENES.every(s => isCleared(s.key));
 const clearedN = () => SCENES.filter(s => isCleared(s.key)).length;
 const totalWords = () => SCENES.reduce((a, s) => a + s.words.length, 0);
 const epN = () => SCENES.length;
@@ -77,6 +81,12 @@ function bossCard() {
   const st = b ? bestLine(b) : open ? `<span class="new">보스 등장!</span><span>${ruleLine(n)}${heartsFor('boss')}개</span>` : `<span class="lockt">${ICON.lock}에피소드 ${epN()}개를 모두 깨면 열려요 (${clearedN()}/${epN()})</span>`;
   return `<button type="button" class="mcard boss${open ? '' : ' locked'}" data-boss="1"${open ? '' : ` data-locked="에피소드 ${epN()}개를 모두 깨야 보스 미션이 열려요"`}><div class="thumb">${thumbSVG(bossArt(totalWords()))}${open ? '' : `<span class="lockic">${ICON.lock}</span>`}</div><div class="minfo"><span class="mnum">BOSS MISSION</span><span class="mtitle">${n}단어 총출동</span><span class="mwords">${epN()}개 에피소드의 단어가 섞여 나와요</span><span class="mstat">${st}</span></div></button>`;
 }
+// 첫 화면 맨 위 버튼: 다음에 할 이야기로 바로 (처음이면 1편, 다 깼으면 보스, 보스도 깼으면 1편부터 다시)
+function goCTA() {
+  const nx = SCENES.find(s => !isCleared(s.key)), boss = !nx && bossOpen() && !isCleared('boss');
+  const s = nx || SCENES[0], lab = boss ? '보스 미션 도전하기' : nx ? (clearedN() ? '이어서 하기' : '바로 시작하기') : '처음부터 다시 하기';
+  return `<button type="button" class="gocta" data-go="${boss ? 'boss' : 'scene'}"${boss ? '' : ` data-key="${s.key}"`}>${ICON.play}<span><b>${lab}</b><small>${boss ? `${totalWords()}단어 총출동` : `EPISODE ${s.n} · ${esc(s.title)}`}</small></span></button>`;
+}
 function renderHome() {
   const cleared = clearedN();
   const seen = Object.keys(SAVE.seen).filter(id => WORDS[id]).length;
@@ -84,11 +94,13 @@ function renderHome() {
   // 다시 그려도 펼쳐 둔 칸은 그대로
   const openR = !!$('#home details.rules[open]'), openS = !!$('#home details.setbox[open]');
   const setSum = `${SAVE.dir === 'en' ? '영→한' : '한→영'} · ${DIFF[SAVE.diff].label} ${DIFF[SAVE.diff].sec}초 · 더빙 ${SAVE.narr ? '켬' : '끔'} · 효과음 ${SAVE.sound ? '켬' : '끔'}`;
-  $('#home').innerHTML = `
+  // 두 칸: 왼쪽(제목·시작·기록·설정), 오른쪽(에피소드). 휴대폰에서는 그대로 위아래로 이어져요
+  $('#home').innerHTML = `<div class="hcol">
     <button type="button" class="deckchip" data-decks="1">${ICON.book}<span>${esc(DECK.name)}</span><small>${totalWords()}단어</small>${ICON.down}</button>
     <h1>그림 스토리 <em>단어 미션</em></h1>
     <p class="lede">${totalWords()}단어를 이야기 ${epN()}편에 담았어요. 스토리 영상을 보고, 단어 뜻을 직접 입력해 맞혀요. 빨리 맞힐수록 남은 시간이 모여서 어려운 단어에서 쓸 수 있어요.</p>
-    <button type="button" class="makecta" data-make="1">${ICON.camera}<span><b>사진 찍어 새 단어장 만들기</b><br><small>${esc(mkNeedText())}</small></span></button>
+    ${goCTA()}
+    <button type="button" class="makecta" data-make="1">${ICON.camera}<span><b>사진 찍어 새 단어장 만들기</b><br><small>단어장 사진 한 장이면, 그 단어들로 나만의 이야기 게임이 돼요.</small></span></button>
     ${SAVE.done ? `<div class="trophy">${ICON.play}<span><b>단어 암기 프로젝트 완료!</b> 보스까지 모두 깼어요${SAVE.done > 1 ? ` · ${SAVE.done}번째` : ''}</span></div>` : ''}
     <div class="statrow">
       <span class="stat lifestat" role="img" aria-label="목숨 ${SAVE.lives}개">목숨 <span class="lives">${livesHTML()}</span></span>
@@ -112,12 +124,15 @@ function renderHome() {
       <div class="setrow"><span class="setlab">이 기기 목소리 <small id="vstat">${esc(voiceStat())}</small></span><div class="vpick" id="vpick">${voicePickHTML()}</div></div>
       <div class="setrow"><span class="setlab">인터넷 목소리도 쓰기 <small>${SAVE.netVoice ? '켜 두면 기기 안 목소리가 없을 때 인터넷 목소리로 읽어요. 그때 읽을 문장이 목소리 회사(Google·Microsoft 등)로 가요.' : '꺼 두면 기기 안 목소리만 써요. 읽을 문장이 기기 밖으로 나가지 않아요.'}</small></span><div class="seg" data-set="netVoice">${segBtn('netVoice', true, '켜기')}${segBtn('netVoice', false, '끄기')}</div></div>
       <div class="setrow"><span class="setlab">효과음</span><div class="seg" data-set="sound">${segBtn('sound', true, '켜기')}${segBtn('sound', false, '끄기')}</div></div>
+      <div class="setrow"><span class="setlab">모든 이야기 열어 보기 <small>${OPEN_ALL ? '지금은 주소 뒤의 ?open=1로 모두 열려 있어요.' : '켜면 차례로 깨지 않아도 아무 이야기나 할 수 있어요. 남에게 보여 줄 때 좋아요.'}</small></span><div class="seg" data-set="openAll">${segBtn('openAll', true, '켜기')}${segBtn('openAll', false, '끄기')}</div></div>
     </div></details>
-    <div class="sectlab">에피소드 <span>차례로 깨면 다음 에피소드가 열려요</span></div>
+    </div><div class="hcol">
+    <div class="sectlab">에피소드 <span>${openAll() ? '모두 열려 있어요 · 아무 이야기나 골라요' : '차례로 깨면 다음 에피소드가 열려요'}</span></div>
     <div class="missions">${SCENES.map(missionCard).join('')}${bossCard()}</div>
     ${wrongN ? `<button type="button" class="reviewbtn" data-review="1"><span><b>오답 연습</b><br><span>몰랐거나 시간이 지나 놓친 단어 ${wrongN}개 · 목숨은 줄지 않아요</span></span>${ICON.play}</button>` : ''}
     <div class="resetrow"><button type="button" class="linkbtn" data-reset="1">진행 처음부터 다시 하기</button></div>
-    <p class="foot">진행 기록은 이 기기에만 저장돼요. 사진으로 만든 단어장은 이 기기${DeckStore.cloud ? '와 내 Claude 계정' : ''}에 저장돼요.</p>`;
+    <p class="foot">진행 기록은 이 기기에만 저장돼요. 사진으로 만든 단어장은 이 기기${DeckStore.cloud ? '와 내 Claude 계정' : ''}에 저장돼요.</p>
+    </div>`;
   idle(fillThumbs);
 }
 
@@ -175,7 +190,7 @@ function renderStory() {
       <div class="chiplist">${M.ids.map(id => `<button type="button" class="wchip" data-id="${esc(id)}"><i>${esc(shortW(id))}</i>${mHTML(WORDS[id].m)}</button>`).join('')}</div>`;
   }
   $('#story').innerHTML = `
-    <div class="topbar"><button type="button" class="iconbtn" data-act="home" aria-label="미션 목록으로">${ICON.back}</button><span class="toplab">${label}</span></div>
+    <div class="topbar"><button type="button" class="iconbtn" data-act="home" aria-label="미션 목록으로">${ICON.back}</button><span class="toplab">${label}</span><button type="button" class="topgo" data-act="start">${ICON.play}미션 시작</button></div>
     <h2 class="stitle">${esc(title)}</h2>
     <div class="sframe">${M.kind === 'boss' ? mosaicHTML() : '<div id="spanel"></div>'}</div>
     ${body}
