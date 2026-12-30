@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking low since 38판, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 41 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 42 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -570,6 +570,18 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
 });
 
+// 42판 (2026-12-30): 41판 판정 3/4 — 성격 뜻 낱말은 사람을 꾸미는 본보기로, 성격과 다르게 행동하면 까닭 먼저 (있던 성격 줄 하나만 고침)
+test('story server v42: personality words describe a person, and acting against them needs a reason first', async () => {
+  const w = await load();
+  const g = w._.grouper(4, true), rules = g.slice(g.indexOf('story 쓰는 법'), g.indexOf('- 좋은 이야기'));
+  assert.match(rules, /- 성격 뜻 낱말은 '씩씩한 민지는', '민지는 씩씩한 아이라서', '엄마는 씩씩한 사람이라'처럼 사람을 꾸며 써요/);
+  assert.match(rules, /'씩씩한 나머지'나 '씩씩한 눈으로'처럼 쓰지 않아요/);
+  assert.match(rules, /그 성격과 다르게 행동하게 되면 마음이 바뀐 까닭을 먼저 써요/);
+  // 41판에서 배운 것: 점검표 조건은 늘리지 않아요 (5개 그대로)
+  const check = w._.groupAsk(DECK.slice(0, 8), null, null, 4, false, true).split('답하기 전에')[1];
+  assert.ok(/\n5\. /.test(check) && !/\n6\. /.test(check));
+});
+
 // 41판 (2026-12-24): 사용자 지시 — 앞 문장 까닭 규칙만 남기고 문장 수·길이, 날짜 꾸미기 금지, 대사, 군더더기 조건을 지워요
 test('story server v41: only the why-rule stays; sentence count/length, date, dialogue and filler conditions are gone', async () => {
   const w = await load();
@@ -653,7 +665,7 @@ test('story server v35: short rules keep every rule the user set by memo, and st
     /앞 문장과 그 문장만 읽어도 뜻 낱말의 뜻을 짐작할 수 있게 말이나 행동으로 보여 줘요/, // 33판
     /낫거나 풀리는 결과 앞에는 그렇게 되게 한 일/, /대답·반응 앞에는 그것을 부른 말/, /새 물건과 꾸미는 뜻 낱말\(깨끗한·따뜻한\) 앞에는 그렇게 된 까닭/, // 27·30·32판
     /약속·계획처럼 정하는 일 앞에는 정하게 된 문제, 성격 뜻 낱말 앞에는 그 성격이 드러날 일/, /곳·때가 바뀌면 바뀐 것을 먼저 써요/, // 34·30판
-    /성격 뜻 낱말은 그 성격이 정말 그 행동을 하게 만들 때만/, /짐작은 '~ㄹ 거라고'로 쓰고 뒤에서 맞았는지/, /까닭을 '어떤 이유로'처럼 흐릿하게 넘기지 않아요/, // 33·32판
+    /그 성격이 정말 그 행동을 하게 만들 때만 까닭으로/, /짐작은 '~ㄹ 거라고'로 쓰고 뒤에서 맞았는지/, /까닭을 '어떤 이유로'처럼 흐릿하게 넘기지 않아요/, // 33·32판
     /앞에서 정한 사실과 어긋나는 문장은 쓰지 않아요/, // 25판 (군더더기 금지는 41판에서 지움)
     /아이에게 실제로 자주 일어나는 일만/, /집·학교에서 만들 수 있는 작은 것/, /가게에서 이미 파는 물건을 처음 만든 것처럼 쓰지 않아요/, // 25·26·31판
     /받은 뜻 낱말 그대로 넣어요/, /끝\(어미\)만 바꿔요/, /조사나 '못'을 끼우거나, '-어지다'를 붙이거나, '~의'를 빼거나\('최초의 비행기'\), 품사를 바꾸지 않아요/, // 29판
