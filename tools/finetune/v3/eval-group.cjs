@@ -34,6 +34,8 @@ const STORYG = !!arg('story');
 const CHUNK = Number(arg('chunk', 0)) || 0;
 // --once (2026-12-23 사용자가 정함, 40판): 조각마다 한 번만 물어요. 답이 안 오면 이어 생각·메모로 다시 쓰기 없이 그 조각은 건너뛰어요
 const ONCE = !!arg('once');
+// --one (2026-12-30, 서버 44판): 남은 단어를 모두 보여 주고 한 번에 묶음 하나·이야기 한 편만. 쓴 단어를 빼고 다시 물어요 (--asks번까지, 기본 6)
+const ONE = !!arg('one'), ASKS = Number(arg('asks', 6)) || 6;
 const chunksOf = (list, size) => { const n = Math.max(1, Math.round(list.length / size)), out = []; for (let i = 0; i < n; i++) out.push(list.slice(Math.round(i * list.length / n), Math.round((i + 1) * list.length / n))); return out; };
 const POOL = String(arg('pool', '')).split(',').filter(Boolean);
 // --examples=four-b:1.2.5,rev-b:2.3.4.7,real-a: (2026-11-16 시험): 다른 단어장에서 사용자가 판정한 묶음을 본보기로 함께 보내요.
@@ -98,7 +100,7 @@ async function main() {
     r.groups.forEach((g, i) => { say(`[묶음 ${i + 1}] ${g.scene} (${g.words.length}개)`); g.words.forEach(x => say(`  - ${x.word} (${byEn.get(x.word.toLowerCase())[1]}): ${x.event}`)); });
     if (r.leftover && r.leftover.length) say(`[남은 단어] ${r.leftover.map(en => `${en} (${byEn.get(en.toLowerCase())[1]})`).join(', ')}`);
   };
-  say(`# 묶음 짜기 재기 · ${NAME} · 시험 묶음 ${SETS.join(',')} → 단어 ${WORDS.length}개 · ${MODEL.split('/').pop()} 생각 ${EFFORT}${SIZE !== 6 ? ` · ${SIZE}개씩` : ''}${FROM ? ` · ${FROM}의 묶음 ${PICK.join(',')}로 이야기만` : ''}${REVIEW ? ' · 다시 따지기' : ''}${CHUNK ? ` · ${CHUNK}단어씩 나눠 쓰기` : ''} · 이야기 ${STORIES}편 (${STYLE}) · ${new Date().toISOString().slice(0, 16)}`);
+  say(`# 묶음 짜기 재기 · ${NAME} · 시험 묶음 ${SETS.join(',')} → 단어 ${WORDS.length}개 · ${MODEL.split('/').pop()} 생각 ${EFFORT}${SIZE !== 6 ? ` · ${SIZE}개씩` : ''}${FROM ? ` · ${FROM}의 묶음 ${PICK.join(',')}로 이야기만` : ''}${REVIEW ? ' · 다시 따지기' : ''}${ONE ? ' · 남은 단어를 모두 보여 주고 한 번에 한 편' : CHUNK ? ` · ${CHUNK}단어씩 나눠 쓰기` : ''} · 이야기 ${STORIES}편 (${STYLE}) · ${new Date().toISOString().slice(0, 16)}`);
   try {
     const ask = async (route, body, label) => {
       try {
@@ -145,7 +147,38 @@ async function main() {
       showGroups(`${FROM}의 묶음 ${PICK.join(',')} (AI가 더한 단어는 뺌)`, r);
     } else {
       let g1;
-      if (CHUNK && WORDS.length > CHUNK) {
+      if (ONE && STORYG) {
+        const groups = [], raws = [], thinks = [];
+        let rest = WORDS.slice(), fails = 0, half = false;
+        for (let k = 1; k <= ASKS; k++) {
+          // 답을 못 받으면 같은 것을 다시 묻지 않고, 다음 한 번만 남은 단어의 뒤쪽 절반을 보여 줘요. 두 번 못 받으면 멈춰요
+          const show = half ? rest.slice(Math.floor(rest.length / 2)) : rest, t0 = Date.now(), label = `이야기 ${k}/${ASKS}`;
+          half = false;
+          if (show.length < 8) { say(`(남은 단어 ${rest.length}개라 더 묻지 않아요)`); break; }
+          let x = null;
+          try {
+            const body = { words: show, model: MODEL, effort: EFFORT, ...STREAM, size: 4, story: true };
+            try { x = await ask('/group', body, label); }
+            catch (e) { if (e.stop || !/서버 (404|5\d\d)/.test(String(e.message))) throw e; say(`(${label}: ${String(e.message).slice(0, 60)} → 20초 뒤 한 번 더)`); await new Promise(r => setTimeout(r, 20000)); x = await ask('/group', body, label); }
+            const g = ((W.parseJSON(x.text) || {}).groups || [])[0], inList = new Set(show.map(w => w[0].toLowerCase()));
+            const used = new Set((g && Array.isArray(g.words) ? g.words : []).map(y => String((y && (y.word ?? y)) || '').trim().toLowerCase()).filter(w => inList.has(w)));
+            if (used.size < 4) throw new Error(`단어 ${used.size}개짜리 묶음`);
+            groups.push(g); raws.push(x.text); thinks.push(x.reasoning);
+            rest = rest.filter(w => !used.has(w[0].toLowerCase()));
+            (res.parts = res.parts || []).push({ part: k, words: show.map(w => w[0]), used: [...used], ms: Date.now() - t0, groups: 1, rescued: false, thinking: x.reasoning, text: x.text });
+            say(`(${label}: 단어 ${show.length}개 보여 줌 → ${[...used].join(', ')}, ${Math.round((Date.now() - t0) / 1000)}초)`);
+          } catch (e) {
+            if (e.stop) { if (!groups.length) throw e; say(`(${label}: 멈춤 — ${String(e.message || e).slice(0, 160)}. 받은 이야기까지만 써요)`); break; }
+            (res.failedParts = res.failedParts || []).push({ part: k, words: show.map(w => w[0]), ms: Date.now() - t0, error: String(e.message || e).slice(0, 300), thinking: e.reasoning || (x && x.reasoning) || '', text: e.text || (x && x.text) || '' });
+            say(`(${label}: 받지 못함 — ${String(e.message || e).slice(0, 160)})`);
+            if (++fails === 2) break;
+            half = true;
+          }
+          save();
+        }
+        if (!groups.length) throw Object.assign(new Error('이야기를 하나도 받지 못했어요'), { label: '묶기' });
+        g1 = { text: JSON.stringify({ groups, leftover: rest.map(w => w[0]) }), rescued: false, reasoning: thinks.join('\n\n---\n\n'), raws };
+      } else if (CHUNK && WORDS.length > CHUNK) {
         // 나눠 쓰기: 조각마다 묻고 답의 groups·leftover를 하나로 합쳐요
         const merged = { groups: [], leftover: [] }, raws = [], thinks = [];
         let rescued = false, failed = 0;
@@ -179,7 +212,7 @@ async function main() {
       } else g1 = await ask('/group', { words: WORDS, model: MODEL, effort: EFFORT, ...STREAM, ...(SIZE !== 6 ? { size: SIZE } : {}), ...(STORYG ? { story: true } : {}) }, '묶기');
       if (STORYG) { res.storyGroups = ((W.parseJSON(g1.text) || {}).groups || []).map(g => ({ scene: g.scene, problem: g.problem, title: g.title, story: g.story, words: (g.words || []).map(x => x.word || x) })); for (const [i, g] of res.storyGroups.entries()) { say(`\n[이야기 후보 ${i + 1}] ${g.title} (${g.words.join(', ')})`); if (g.problem) say('  (문제) ' + g.problem); (g.story || []).forEach(l => say('  ' + l)); } }
       r = readGroups(W.parseJSON(g1.text));
-      res.passes.push({ step: 'group', rescued: !!g1.rescued, ...r, thinking: g1.rescued ? g1.notes : g1.reasoning, raw: g1.text, ...(g1.raws ? { chunk: CHUNK, raws: g1.raws } : {}) });
+      res.passes.push({ step: 'group', rescued: !!g1.rescued, ...r, thinking: g1.rescued ? g1.notes : g1.reasoning, raw: g1.text, ...(g1.raws ? { chunk: ONE ? 0 : CHUNK, one: ONE, raws: g1.raws } : {}) });
       showGroups(`묶기${g1.rescued ? ' (생각이 끊겨 메모로 다시 씀)' : ''}`, r);
     }
     save();

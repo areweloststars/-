@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking low since 38판, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 43 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 44 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -570,6 +570,22 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
 });
 
+// 44판 (2026-12-30): 43판 판정 2/4 — 단어를 모두 보여 주고 가장 잘 어울리는 4개로 이야기 한 편만. leftover는 없고, 점검표는 5개 그대로
+test('story server v44: a story ask picks the best four words for one group and one story', async () => {
+  const w = await load();
+  const g = w._.grouper(4, true);
+  assert.match(g, /한 가지 일에 가장 잘 어울리는 단어 4개만 골라 묶음 하나를 만들고, 이야기 한 편을 써요/);
+  assert.match(g, /groups에는 묶음 하나만 넣어요/);
+  assert.match(g, /어려운 단어를 일부러 넣지 않고, 남은 단어로 묶음을 더 만들지 않아요/);
+  assert.ok(!/leftover/.test(g) && !/leftover/.test(w._.groupAsk(DECK, null, null, 4, false, true)), 'leftover 없음');
+  assert.ok(g.includes('```'), '답 꼴의 ``` 표시 금지 글이 그대로');
+  assert.ok(g.length < 3300, '규칙 글이 짧아야 생각이 끝나요 (' + g.length + '자)');
+  // 이야기 없이 묶기만 할 때는 예전 그대로 (남은 단어를 leftover로)
+  assert.match(w._.grouper(4), /"leftover": \["어디에도 안 맞는 영어 단어"\]/);
+  const check = w._.groupAsk(DECK.slice(0, 8), null, null, 4, false, true).split('답하기 전에')[1];
+  assert.ok(/\n5\. /.test(check) && !/\n6\. /.test(check));
+});
+
 // 42·43판 (2026-12-30): 41판 판정 3/5 — 사용자: 수학 시간은 인격체가 아니라서 게으를 수 없다. 성격 뜻 낱말은 제목에서도 사람만 꾸며요,
 // 성격과 다르게 행동하면 까닭 먼저 (있던 성격 줄 하나만 고침)
 test('story server v43: personality words describe only a person (titles too), and acting against them needs a reason first', async () => {
@@ -607,13 +623,14 @@ test('story server v40: the checklist is read once and the answer must come in t
 });
 
 // 38판 (2026-12-23): 37판(생각 low) 시험이 두 번 다 0편 → 사용자가 정함: 8단어씩 나눠 쓰기·생각 low·요청 글에 '생각은 짧게'
-test('story server v38: story grouping asks for short thinking; a small part (10 words or fewer) is told 1~2 groups', async () => {
+test('story server v38·v44: story grouping asks for short thinking and for one group with one story', async () => {
   const w = await load();
   const eight = DECK.slice(0, 8);
   const ask = w._.groupAsk(eight, null, null, 4, false, true);
-  assert.match(ask, /^요청 \(단어 8개 → 정말 잘 어울리는 4개씩만 묶어요 \(묶음은 1~2개\)\. 안 맞는 단어는 남은 단어로\):/);
-  assert.match(ask, /생각은 짧게, 이 차례로 한 번씩만 해요 \(다시 묻지 않아요\. 이번 답에 JSON을 끝까지 꼭 써요\):\n1\. 단어를 묶음으로 한 번 나눠요\. 나눈 뒤에는 바꾸지 않아요\.\n2\. 묶음마다 장면을 하나만 정해요\. 다른 장면을 찾지 않아요\.\n3\. 문장을 한 번 쓰고, 아래 점검표로 한 번만 봐요\.\n4\. 맞지 않는 문장은 한 번만 고쳐요\. 그래도 어색한 단어는 더 고치지 말고 leftover로 빼요\.\n규칙을 다시 읽거나 같은 문장을 여러 번 고쳐 쓰지 않아요\. 생각 글은 1,500자 안에서 끝내요\.\n답하기 전에/);
-  // 이어 생각(notes)에도 붙어요. 이야기 없는 묶기·많은 단어에는 '1~2개'가 없어요
+  // 44판: 단어를 모두 보여 주고 묶음 하나·이야기 한 편만 (묶음은 1~2개는 없앰)
+  assert.match(ask, /^요청 \(단어 8개 → 가장 잘 어울리는 4개로 묶음 하나, 이야기 한 편만\. 나머지 단어는 답에 쓰지 않아요\):/);
+  assert.match(ask, /생각은 짧게, 이 차례로 한 번씩만 해요 \(다시 묻지 않아요\. 이번 답에 JSON을 끝까지 꼭 써요\):\n1\. 가장 잘 어울리는 단어 4개와 장면 하나를 정해요\. 정한 뒤에는 다른 묶음과 견주지 않아요\.\n2\. 문장을 한 번 쓰고, 아래 점검표로 한 번만 봐요\.\n3\. 맞지 않는 문장은 한 번만 고쳐요\. 그래도 어색한 단어는 단어장의 더 맞는 단어로 한 번만 바꿔요\.\n4\. 점검이 끝나면 남은 단어를 살피지 말고 바로 JSON을 써요\.\n규칙을 다시 읽거나 같은 문장을 여러 번 고쳐 쓰지 않아요\. 생각 글은 1,500자 안에서 끝내요\.\n답하기 전에/);
+  // 이어 생각(notes)에도 붙어요. 이야기 없는 묶기에는 없어요
   assert.match(w._.groupAsk(eight, null, '메모', 4, false, true), /생각은 짧게, 이 차례로/);
   assert.doesNotMatch(w._.groupAsk(eight, null, null, 4, false, false), /생각은 짧게|1~2개/);
   assert.doesNotMatch(w._.groupAsk(DECK, null, null, 4, false, true), /1~2개/);
