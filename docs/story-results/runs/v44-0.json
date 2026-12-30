@@ -1,0 +1,359 @@
+{
+ "name": "v44-0",
+ "title": "단어장 B (시험 묶음 6~10, 31단어) · v44-0 (서버 44판, Qwen 3.8 27B 생각 low, 한 번에 한 편)",
+ "sets": [
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "model": "@cf/qwen/qwen3.8-27b",
+ "effort": "low",
+ "style": "twist",
+ "words": [
+  [
+   "contract",
+   "계약"
+  ],
+  [
+   "private",
+   "개인적인"
+  ],
+  [
+   "popular",
+   "인기 있는"
+  ],
+  [
+   "arrange",
+   "정리하다"
+  ],
+  [
+   "refuse",
+   "거절하다"
+  ],
+  [
+   "apologize",
+   "사과하다"
+  ],
+  [
+   "temporary",
+   "임시의"
+  ],
+  [
+   "convenient",
+   "편리한"
+  ],
+  [
+   "previous",
+   "이전의"
+  ],
+  [
+   "require",
+   "요구하다"
+  ],
+  [
+   "attend",
+   "참석하다"
+  ],
+  [
+   "cancel",
+   "취소하다"
+  ],
+  [
+   "predict",
+   "예측하다"
+  ],
+  [
+   "lazy",
+   "게으른"
+  ],
+  [
+   "opinion",
+   "의견"
+  ],
+  [
+   "solve",
+   "해결하다"
+  ],
+  [
+   "quiet",
+   "조용한"
+  ],
+  [
+   "deny",
+   "부인하다"
+  ],
+  [
+   "hesitate",
+   "망설이다"
+  ],
+  [
+   "generous",
+   "너그러운"
+  ],
+  [
+   "journey",
+   "여행"
+  ],
+  [
+   "collect",
+   "모으다"
+  ],
+  [
+   "accident",
+   "사고"
+  ],
+  [
+   "forgive",
+   "용서하다"
+  ],
+  [
+   "recover",
+   "회복하다"
+  ],
+  [
+   "invent",
+   "발명하다"
+  ],
+  [
+   "curious",
+   "호기심 많은"
+  ],
+  [
+   "ingredient",
+   "재료"
+  ],
+  [
+   "mix",
+   "섞다"
+  ],
+  [
+   "taste",
+   "맛보다"
+  ],
+  [
+   "serve",
+   "대접하다"
+  ]
+ ],
+ "passes": [
+  {
+   "step": "group",
+   "rescued": false,
+   "groups": [
+    {
+     "scene": "집 부엌에서 엄마 생일 케이크를 만들다",
+     "words": [
+      {
+       "word": "mix",
+       "event": "민지는 밀가루에 설탕을 넣어서 섞었어요."
+      },
+      {
+       "word": "taste",
+       "event": "섞은 반죽에 한 입 맛보았어요."
+      },
+      {
+       "word": "serve",
+       "event": "맛있어서 엄마에게 케이크를 대접했어요."
+      },
+      {
+       "word": "apologize",
+       "event": "엄마가 한 입 먹자마자 너무 달다고 말하자 민지는 설탕을 많이 넣었다고 사과했어요."
+      }
+     ]
+    }
+   ],
+   "problems": [],
+   "missing": [],
+   "leftover": [
+    "contract",
+    "private",
+    "popular",
+    "arrange",
+    "refuse",
+    "temporary",
+    "convenient",
+    "previous",
+    "require",
+    "attend",
+    "cancel",
+    "predict",
+    "lazy",
+    "opinion",
+    "solve",
+    "quiet",
+    "deny",
+    "hesitate",
+    "generous",
+    "journey",
+    "collect",
+    "accident",
+    "forgive",
+    "recover",
+    "invent",
+    "curious",
+    "ingredient"
+   ],
+   "thinking": "Let me think about this carefully. I need to pick 4 words from the list that form a natural chain of events a child would experience at school, home, or in the neighborhood.\n\nLet me look at the words:\n- contract - 계약\n- private - 개인적인\n- popular - 인기 있는\n- arrange - 정리하다\n- refuse - 거절하다\n- apologize - 사과하다\n- temporary - 임시의\n- convenient - 편리한\n- previous - 이전의\n- require - 요구하다\n- attend - 참석하다\n- cancel - 취소하다\n- predict - 예측하다\n- lazy - 게으른\n- opinion - 의견\n- solve - 해결하다\n- quiet - 조용한\n- deny - 부인하다\n- hesitate - 망설이다\n- generous - 너그러운\n- journey - 여행\n- collect - 모으다\n- accident - 사고\n- forgive - 용서하다\n- recover - 회복하다\n- invent - 발명하다\n- curious - 호기심 많은\n- ingredient - 재료\n- mix - 섞다\n- taste - 맛보다\n- serve - 대접하다\n\nLet me think of a chain of 4 words that naturally follow each other in a child's daily life.\n\nOption 1: mix → taste → serve → apologize\nA child is mixing something in the kitchen, tastes it, serves it to mom, and apologizes because it's bad.\n\nOption 2: collect → mix → taste → serve\nCollecting ingredients, mixing, tasting, serving.\n\nOption 3: accident → apologize → forgive → recover\nA child has an accident, apologizes, gets forgiven, and recovers.\n\nOption 4: mix → taste → serve → apologize\nChild mixes something, tastes it, serves it, apologizes.\n\nLet me go with Option 1: mix → taste → serve → apologize\n\nScene: A child is making something in the kitchen (like a cake or juice), mixes the ingredients, tastes it, serves it to mom, and apologizes because it tastes bad.\n\nWait, let me check the meanings:\n- mix - 섞다\n- taste - 맛보다\n- serve - 대접하다\n- apologize - 사과하다\n\nChain: \n1. Child is making a cake/drink at home\n2. Mixes the ingredients (섞다) - because they're making something\n3. Tastes it (맛보다) - because they mixed it and want to check\n4. Serves it to mom (대접하다) - because it tastes good (or they think it does)\n5. Apologizes (사과하다) - because mom says it's bad / or because something went wrong\n\nWait, let me reconsider. The chain needs to be: event A causes event B causes event C causes event D.\n\nmix → taste → serve → apologize:\n- Child is making a cake → mixes the flour and sugar → tastes it and it's too sweet → serves it to mom anyway → mom says it's too sweet and the child apologizes\n\nThat works! Let me write it out:\n\nProblem: 민지가 엄마에게 케이크를 만들어 주려고 하지만 너무 단 케이크가 됐어요.\n\nWait, the problem should be something that happens. Let me restructure.\n\nProblem: 민지가 엄마 생일에 케이크를 만들어 주려다 너무 단 케이크가 됐어요.\n\nStory:\n1. (First sentence - no word) 민지는 엄마 생일에 케이크를 만들려고 부엌에 갔어요.\n2. (mix - 섞다) 민지는 밀가루에 설탕을 넣어서 섞었어요.\n3. (taste - 맛보다) 설탕을 너무 많이 넣은 걸 몰라서 한 입 맛보았어요.\n4. (serve - 대접하다) 그래도 괜찮을 거라고 생각하고 엄마에게 케이크를 대접했어요.\n5. (apologize - 사과하다) 엄마가 \"너무 달아\" 하고 웃자 민지는 설탕을 많이 넣었다고 사과했어요.\n6. (Last sentence - no word) 엄마는 민지의 마음을 더 좋아해서 케이크를 맛있게 먹었어요.\n\nWait, let me check the rules:\n- First sentence: no word from the group ✓\n- Last sentence: no word from the group ✓\n- Each word sentence has the word with only the ending changed ✓\n- All sentences end with ~어요 ✓\n- \"왜?\" answer is in the previous sentence for each word sentence\n\nLet me check the chain:\n1. 민지는 엄마 생일에 케이크를 만들려고 부엌에 갔어요. (setup)\n2. 민지는 밀가루에 설탕을 넣어서 섞었어요. (mix - because they're making a cake, they need to mix)\n3. 설탕을 너무 많이 넣은 걸 몰라서 한 입 맛보았어요. (taste - because they mixed it, they taste to check)\n4. 그래도 괜찮을 거라고 생각하고 엄마에게 케이크를 대접했어요. (serve - because they tasted and thought it was okay)\n5. 엄마가 \"너무 달아\" 하고 웃자 민지는 설탕을 많이 넣었다고 사과했어요. (apologize - because mom said it was too sweet)\n6. 엄마는 민지의 마음을 더 좋아해서 케이크를 맛있게 먹었어요. (ending)\n\nWait, sentence 3: \"설탕을 너무 많이 넣은 걸 몰라서 한 입 맛보았어요.\" - This is a bit awkward. The \"왜\" for tasting should be clear. They mixed it, so they taste it to check if it's right. Let me revise:\n\n2. 민지는 밀가루에 설탕을 넣어서 섞었어요.\n3. 섞은 케이크 반죽이 잘됐는지 확인하려고 한 입 맛보았어요.\n4. 너무 단 게 느껴졌지만 그래도 괜찮을 거라고 생각하고 엄마에게 케이크를 대접했어요.\n\nHmm, but if they realize it's too sweet in sentence 3, why would they serve it in sentence 4? That's a bit contradictory. Let me rethink.\n\nMaybe:\n3. 섞은 반죽에 한 입 맛보았어요. (they taste it, it's okay to them)\n4. 맛있어서 엄마에게 케이크를 대접했어요. (they serve it because it tastes good to them)\n5. 엄마가 한 입 먹자마자 \"아, 너무 단데!\" 하고 말하자 민지는 설탕을 많이 넣었다고 사과했어요. (mom says it's too sweet, so they apologize)\n\nThat's better! The child thought it was fine, but mom found it too sweet.\n\nLet me also check: \"대접하다\" - does it work with a child serving cake to mom? \"엄마에게 케이크를 대접했어요\" - yes, this is a natural Korean expression. A child can 대접하다 to a parent.\n\nNow let me check the \"왜\" chain more carefully:\n- Sentence 1 (setup): 민지는 엄마 생일에 케이크를 만들려고 부엌에 갔어요.\n- Sentence 2 (mix): 민지는 밀가루에 설탕을 넣어서 섞었어요. → Why? Because they're making a cake (from sentence 1). ✓\n- Sentence 3 (taste): 섞은 반죽에 한 입 맛보았어요. → Why? Because they mixed it and want to check. ✓\n- Sentence 4 (serve): 맛있어서 엄마에게 케이크를 대접했어요. → Why? Because it tasted good (from sentence 3). ✓\n- Sentence 5 (apologize): 엄마가 한 입 먹자마자 \"너무 단데!\" 하고 말하자 민지는 설탕을 많이 넣었다고 사과했어요. → Why? Because mom said it was too sweet. ✓\n- Sentence 6 (ending): 엄마는 민지의 마음을 더 좋아해서 케이크를 맛있게 먹었어요.\n\nThis looks good! Let me finalize.\n\nActually wait - I need to double-check: \"맛보다\" as a word. The meaning given is \"맛보다\". In the sentence \"섞은 반죽에 한 입 맛보았어요\" - the word is \"맛보다\" with the ending changed to \"맛보았어요\". That's correct.\n\n\"섞다\" → \"섞었어요\" ✓\n\"맛보다\" → \"맛보았어요\" ✓\n\"대접하다\" → \"대접했어요\" ✓\n\"사과하다\" → \"사과했어요\" ✓\n\nAll good. Let me also make sure the title is 12 characters or less.\n\"너무 단 케이크\" = 7 characters (including space) ✓\n\nLet me also verify: no other person has a name (only 민지 has a name, mom is called 엄마). ✓\n\nLet me also check: the problem statement. \"민지가 엄마 생일에 케이크를 만들어 주려다 너무 단 케이크가 됐어요.\" - This is the problem. ✓\n\nScene: \"집 부엌에서 엄마 생일 케이크를 만들다\" \n\nLet me finalize the JSON.\n\nActually, let me re-read the rules about \"event\" in words. It says \"story 안에서 그 단어가 쓰인 문장 그대로\" - so I need to copy the exact sentence from the story.\n\nLet me write the final version:\n\nscene: \"집 부엌에서 엄마 생일 케이크를 만들다\"\nproblem: \"민지가 엄마 생일에 케이크를 만들어 주려다 너무 단 케이크가 됐어요.\"\ntitle: \"너무 단 케이크\"\nstory: [\n  \"민지는 엄마 생일에 케이크를 만들려고 부엌에 갔어요.\",\n  \"민지는 밀가루에 설탕을 넣어서 섞었어요.\",\n  \"섞은 반죽에 한 입 맛보았어요.\",\n  \"맛있어서 엄마에게 케이크를 대접했어요.\",\n  \"엄마가 한 입 먹자마자 너무 달다고 말하자 민지는 설탕을 많이 넣었다고 사과했어요.\",\n  \"엄마는 민지의 마음을 더 좋아해서 케이크를 맛있게 먹었어요.\"\n]\nwords: [\n  {\"word\": \"mix\", \"event\": \"민지는 밀가루에 설탕을 넣어서 섞었어요.\"},\n  {\"word\": \"taste\", \"event\": \"섞은 반죽에 한 입 맛보았어요.\"},\n  {\"word\": \"serve\", \"event\": \"맛있어서 엄마에게 케이크를 대접했어요.\"},\n  {\"word\": \"apologize\", \"event\": \"엄마가 한 입 먹자마자 너무 달다고 말하자 민지는 설탕을 많이 넣었다고 사과했어요.\"}\n]\n\nLet me do the final check:\n1. First sentence \"민지는 엄마 생일에 케이크를 만들려고 부엌에 갔어요.\" - no group words ✓\n   Last sentence \"엄마는 민지의 마음을 더 좋아해서 케이크를 맛있게 먹었어요.\" - no group words ✓\n2. All word sentences have the word with ending changed only ✓\n   All sentences end with ~어요 ✓\n   주인공 is always called 민지 ✓\n3. Why chain:\n   - mix: because making cake (sentence 1) ✓\n   - taste: because mixed it (sentence 2) ✓\n   - serve: because it tasted good (sentence 3) ✓\n   - apologize: because mom said too sweet (sentence 4) ✓\n4. No contradictions, no unnecessary 그래서 ✓\n   Only one named person (민지) ✓\n5. All words used naturally in Korean ✓\n   Child can relate to making cake for mom ✓\n\nLooks good! Let me write the JSON.\n",
+   "raw": "{\"groups\":[{\"scene\":\"집 부엌에서 엄마 생일 케이크를 만들다\",\"problem\":\"민지가 엄마 생일에 케이크를 만들어 주려다 너무 단 케이크가 됐어요.\",\"title\":\"너무 단 케이크\",\"story\":[\"민지는 엄마 생일에 케이크를 만들려고 부엌에 갔어요.\",\"민지는 밀가루에 설탕을 넣어서 섞었어요.\",\"섞은 반죽에 한 입 맛보았어요.\",\"맛있어서 엄마에게 케이크를 대접했어요.\",\"엄마가 한 입 먹자마자 너무 달다고 말하자 민지는 설탕을 많이 넣었다고 사과했어요.\",\"엄마는 민지의 마음을 더 좋아해서 케이크를 맛있게 먹었어요.\"],\"words\":[{\"word\":\"mix\",\"event\":\"민지는 밀가루에 설탕을 넣어서 섞었어요.\"},{\"word\":\"taste\",\"event\":\"섞은 반죽에 한 입 맛보았어요.\"},{\"word\":\"serve\",\"event\":\"맛있어서 엄마에게 케이크를 대접했어요.\"},{\"word\":\"apologize\",\"event\":\"엄마가 한 입 먹자마자 너무 달다고 말하자 민지는 설탕을 많이 넣었다고 사과했어요.\"}]}],\"leftover\":[\"contract\",\"private\",\"popular\",\"arrange\",\"refuse\",\"temporary\",\"convenient\",\"previous\",\"require\",\"attend\",\"cancel\",\"predict\",\"lazy\",\"opinion\",\"solve\",\"quiet\",\"deny\",\"hesitate\",\"generous\",\"journey\",\"collect\",\"accident\",\"forgive\",\"recover\",\"invent\",\"curious\",\"ingredient\"]}",
+   "chunk": 0,
+   "one": true,
+   "raws": [
+    "{\"groups\":[{\"scene\":\"집 부엌에서 엄마 생일 케이크를 만들다\",\"problem\":\"민지가 엄마 생일에 케이크를 만들어 주려다 너무 단 케이크가 됐어요.\",\"title\":\"너무 단 케이크\",\"story\":[\"민지는 엄마 생일에 케이크를 만들려고 부엌에 갔어요.\",\"민지는 밀가루에 설탕을 넣어서 섞었어요.\",\"섞은 반죽에 한 입 맛보았어요.\",\"맛있어서 엄마에게 케이크를 대접했어요.\",\"엄마가 한 입 먹자마자 너무 달다고 말하자 민지는 설탕을 많이 넣었다고 사과했어요.\",\"엄마는 민지의 마음을 더 좋아해서 케이크를 맛있게 먹었어요.\"],\"words\":[{\"word\":\"mix\",\"event\":\"민지는 밀가루에 설탕을 넣어서 섞었어요.\"},{\"word\":\"taste\",\"event\":\"섞은 반죽에 한 입 맛보았어요.\"},{\"word\":\"serve\",\"event\":\"맛있어서 엄마에게 케이크를 대접했어요.\"},{\"word\":\"apologize\",\"event\":\"엄마가 한 입 먹자마자 너무 달다고 말하자 민지는 설탕을 많이 넣었다고 사과했어요.\"}]}]}"
+   ]
+  }
+ ],
+ "stories": [],
+ "steps": [
+  {
+   "step": "group",
+   "model": "@cf/qwen/qwen3.8-27b",
+   "effort": "low",
+   "ms": 77605,
+   "think": 7092,
+   "neurons": 893.7636065781116,
+   "in": 2356,
+   "out": 2741,
+   "first": 793,
+   "thinkAt": 793,
+   "answerAt": 72206,
+   "finish": "stop",
+   "answer": 544,
+   "usage": {
+    "prompt_tokens": 2356,
+    "completion_tokens": 2741,
+    "total_tokens": 5097,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 893.7636065781116
+   },
+   "label": "이야기 1/1"
+  }
+ ],
+ "parts": [
+  {
+   "part": 1,
+   "words": [
+    "contract",
+    "private",
+    "popular",
+    "arrange",
+    "refuse",
+    "apologize",
+    "temporary",
+    "convenient",
+    "previous",
+    "require",
+    "attend",
+    "cancel",
+    "predict",
+    "lazy",
+    "opinion",
+    "solve",
+    "quiet",
+    "deny",
+    "hesitate",
+    "generous",
+    "journey",
+    "collect",
+    "accident",
+    "forgive",
+    "recover",
+    "invent",
+    "curious",
+    "ingredient",
+    "mix",
+    "taste",
+    "serve"
+   ],
+   "used": [
+    "mix",
+    "taste",
+    "serve",
+    "apologize"
+   ],
+   "ms": 77605,
+   "groups": 1,
+   "rescued": false,
+   "thinking": "Let me think about this carefully. I need to pick 4 words from the list that form a natural chain of events a child would experience at school, home, or in the neighborhood.\n\nLet me look at the words:\n- contract - 계약\n- private - 개인적인\n- popular - 인기 있는\n- arrange - 정리하다\n- refuse - 거절하다\n- apologize - 사과하다\n- temporary - 임시의\n- convenient - 편리한\n- previous - 이전의\n- require - 요구하다\n- attend - 참석하다\n- cancel - 취소하다\n- predict - 예측하다\n- lazy - 게으른\n- opinion - 의견\n- solve - 해결하다\n- quiet - 조용한\n- deny - 부인하다\n- hesitate - 망설이다\n- generous - 너그러운\n- journey - 여행\n- collect - 모으다\n- accident - 사고\n- forgive - 용서하다\n- recover - 회복하다\n- invent - 발명하다\n- curious - 호기심 많은\n- ingredient - 재료\n- mix - 섞다\n- taste - 맛보다\n- serve - 대접하다\n\nLet me think of a chain of 4 words that naturally follow each other in a child's daily life.\n\nOption 1: mix → taste → serve → apologize\nA child is mixing something in the kitchen, tastes it, serves it to mom, and apologizes because it's bad.\n\nOption 2: collect → mix → taste → serve\nCollecting ingredients, mixing, tasting, serving.\n\nOption 3: accident → apologize → forgive → recover\nA child has an accident, apologizes, gets forgiven, and recovers.\n\nOption 4: mix → taste → serve → apologize\nChild mixes something, tastes it, serves it, apologizes.\n\nLet me go with Option 1: mix → taste → serve → apologize\n\nScene: A child is making something in the kitchen (like a cake or juice), mixes the ingredients, tastes it, serves it to mom, and apologizes because it tastes bad.\n\nWait, let me check the meanings:\n- mix - 섞다\n- taste - 맛보다\n- serve - 대접하다\n- apologize - 사과하다\n\nChain: \n1. Child is making a cake/drink at home\n2. Mixes the ingredients (섞다) - because they're making something\n3. Tastes it (맛보다) - because they mixed it and want to check\n4. Serves it to mom (대접하다) - because it tastes good (or they think it does)\n5. Apologizes (사과하다) - because mom says it's bad / or because something went wrong\n\nWait, let me reconsider. The chain needs to be: event A causes event B causes event C causes event D.\n\nmix → taste → serve → apologize:\n- Child is making a cake → mixes the flour and sugar → tastes it and it's too sweet → serves it to mom anyway → mom says it's too sweet and the child apologizes\n\nThat works! Let me write it out:\n\nProblem: 민지가 엄마에게 케이크를 만들어 주려고 하지만 너무 단 케이크가 됐어요.\n\nWait, the problem should be something that happens. Let me restructure.\n\nProblem: 민지가 엄마 생일에 케이크를 만들어 주려다 너무 단 케이크가 됐어요.\n\nStory:\n1. (First sentence - no word) 민지는 엄마 생일에 케이크를 만들려고 부엌에 갔어요.\n2. (mix - 섞다) 민지는 밀가루에 설탕을 넣어서 섞었어요.\n3. (taste - 맛보다) 설탕을 너무 많이 넣은 걸 몰라서 한 입 맛보았어요.\n4. (serve - 대접하다) 그래도 괜찮을 거라고 생각하고 엄마에게 케이크를 대접했어요.\n5. (apologize - 사과하다) 엄마가 \"너무 달아\" 하고 웃자 민지는 설탕을 많이 넣었다고 사과했어요.\n6. (Last sentence - no word) 엄마는 민지의 마음을 더 좋아해서 케이크를 맛있게 먹었어요.\n\nWait, let me check the rules:\n- First sentence: no word from the group ✓\n- Last sentence: no word from the group ✓\n- Each word sentence has the word with only the ending changed ✓\n- All sentences end with ~어요 ✓\n- \"왜?\" answer is in the previous sentence for each word sentence\n\nLet me check the chain:\n1. 민지는 엄마 생일에 케이크를 만들려고 부엌에 갔어요. (setup)\n2. 민지는 밀가루에 설탕을 넣어서 섞었어요. (mix - because they're making a cake, they need to mix)\n3. 설탕을 너무 많이 넣은 걸 몰라서 한 입 맛보았어요. (taste - because they mixed it, they taste to check)\n4. 그래도 괜찮을 거라고 생각하고 엄마에게 케이크를 대접했어요. (serve - because they tasted and thought it was okay)\n5. 엄마가 \"너무 달아\" 하고 웃자 민지는 설탕을 많이 넣었다고 사과했어요. (apologize - because mom said it was too sweet)\n6. 엄마는 민지의 마음을 더 좋아해서 케이크를 맛있게 먹었어요. (ending)\n\nWait, sentence 3: \"설탕을 너무 많이 넣은 걸 몰라서 한 입 맛보았어요.\" - This is a bit awkward. The \"왜\" for tasting should be clear. They mixed it, so they taste it to check if it's right. Let me revise:\n\n2. 민지는 밀가루에 설탕을 넣어서 섞었어요.\n3. 섞은 케이크 반죽이 잘됐는지 확인하려고 한 입 맛보았어요.\n4. 너무 단 게 느껴졌지만 그래도 괜찮을 거라고 생각하고 엄마에게 케이크를 대접했어요.\n\nHmm, but if they realize it's too sweet in sentence 3, why would they serve it in sentence 4? That's a bit contradictory. Let me rethink.\n\nMaybe:\n3. 섞은 반죽에 한 입 맛보았어요. (they taste it, it's okay to them)\n4. 맛있어서 엄마에게 케이크를 대접했어요. (they serve it because it tastes good to them)\n5. 엄마가 한 입 먹자마자 \"아, 너무 단데!\" 하고 말하자 민지는 설탕을 많이 넣었다고 사과했어요. (mom says it's too sweet, so they apologize)\n\nThat's better! The child thought it was fine, but mom found it too sweet.\n\nLet me also check: \"대접하다\" - does it work with a child serving cake to mom? \"엄마에게 케이크를 대접했어요\" - yes, this is a natural Korean expression. A child can 대접하다 to a parent.\n\nNow let me check the \"왜\" chain more carefully:\n- Sentence 1 (setup): 민지는 엄마 생일에 케이크를 만들려고 부엌에 갔어요.\n- Sentence 2 (mix): 민지는 밀가루에 설탕을 넣어서 섞었어요. → Why? Because they're making a cake (from sentence 1). ✓\n- Sentence 3 (taste): 섞은 반죽에 한 입 맛보았어요. → Why? Because they mixed it and want to check. ✓\n- Sentence 4 (serve): 맛있어서 엄마에게 케이크를 대접했어요. → Why? Because it tasted good (from sentence 3). ✓\n- Sentence 5 (apologize): 엄마가 한 입 먹자마자 \"너무 단데!\" 하고 말하자 민지는 설탕을 많이 넣었다고 사과했어요. → Why? Because mom said it was too sweet. ✓\n- Sentence 6 (ending): 엄마는 민지의 마음을 더 좋아해서 케이크를 맛있게 먹었어요.\n\nThis looks good! Let me finalize.\n\nActually wait - I need to double-check: \"맛보다\" as a word. The meaning given is \"맛보다\". In the sentence \"섞은 반죽에 한 입 맛보았어요\" - the word is \"맛보다\" with the ending changed to \"맛보았어요\". That's correct.\n\n\"섞다\" → \"섞었어요\" ✓\n\"맛보다\" → \"맛보았어요\" ✓\n\"대접하다\" → \"대접했어요\" ✓\n\"사과하다\" → \"사과했어요\" ✓\n\nAll good. Let me also make sure the title is 12 characters or less.\n\"너무 단 케이크\" = 7 characters (including space) ✓\n\nLet me also verify: no other person has a name (only 민지 has a name, mom is called 엄마). ✓\n\nLet me also check: the problem statement. \"민지가 엄마 생일에 케이크를 만들어 주려다 너무 단 케이크가 됐어요.\" - This is the problem. ✓\n\nScene: \"집 부엌에서 엄마 생일 케이크를 만들다\" \n\nLet me finalize the JSON.\n\nActually, let me re-read the rules about \"event\" in words. It says \"story 안에서 그 단어가 쓰인 문장 그대로\" - so I need to copy the exact sentence from the story.\n\nLet me write the final version:\n\nscene: \"집 부엌에서 엄마 생일 케이크를 만들다\"\nproblem: \"민지가 엄마 생일에 케이크를 만들어 주려다 너무 단 케이크가 됐어요.\"\ntitle: \"너무 단 케이크\"\nstory: [\n  \"민지는 엄마 생일에 케이크를 만들려고 부엌에 갔어요.\",\n  \"민지는 밀가루에 설탕을 넣어서 섞었어요.\",\n  \"섞은 반죽에 한 입 맛보았어요.\",\n  \"맛있어서 엄마에게 케이크를 대접했어요.\",\n  \"엄마가 한 입 먹자마자 너무 달다고 말하자 민지는 설탕을 많이 넣었다고 사과했어요.\",\n  \"엄마는 민지의 마음을 더 좋아해서 케이크를 맛있게 먹었어요.\"\n]\nwords: [\n  {\"word\": \"mix\", \"event\": \"민지는 밀가루에 설탕을 넣어서 섞었어요.\"},\n  {\"word\": \"taste\", \"event\": \"섞은 반죽에 한 입 맛보았어요.\"},\n  {\"word\": \"serve\", \"event\": \"맛있어서 엄마에게 케이크를 대접했어요.\"},\n  {\"word\": \"apologize\", \"event\": \"엄마가 한 입 먹자마자 너무 달다고 말하자 민지는 설탕을 많이 넣었다고 사과했어요.\"}\n]\n\nLet me do the final check:\n1. First sentence \"민지는 엄마 생일에 케이크를 만들려고 부엌에 갔어요.\" - no group words ✓\n   Last sentence \"엄마는 민지의 마음을 더 좋아해서 케이크를 맛있게 먹었어요.\" - no group words ✓\n2. All word sentences have the word with ending changed only ✓\n   All sentences end with ~어요 ✓\n   주인공 is always called 민지 ✓\n3. Why chain:\n   - mix: because making cake (sentence 1) ✓\n   - taste: because mixed it (sentence 2) ✓\n   - serve: because it tasted good (sentence 3) ✓\n   - apologize: because mom said too sweet (sentence 4) ✓\n4. No contradictions, no unnecessary 그래서 ✓\n   Only one named person (민지) ✓\n5. All words used naturally in Korean ✓\n   Child can relate to making cake for mom ✓\n\nLooks good! Let me write the JSON.\n",
+   "text": "{\"groups\":[{\"scene\":\"집 부엌에서 엄마 생일 케이크를 만들다\",\"problem\":\"민지가 엄마 생일에 케이크를 만들어 주려다 너무 단 케이크가 됐어요.\",\"title\":\"너무 단 케이크\",\"story\":[\"민지는 엄마 생일에 케이크를 만들려고 부엌에 갔어요.\",\"민지는 밀가루에 설탕을 넣어서 섞었어요.\",\"섞은 반죽에 한 입 맛보았어요.\",\"맛있어서 엄마에게 케이크를 대접했어요.\",\"엄마가 한 입 먹자마자 너무 달다고 말하자 민지는 설탕을 많이 넣었다고 사과했어요.\",\"엄마는 민지의 마음을 더 좋아해서 케이크를 맛있게 먹었어요.\"],\"words\":[{\"word\":\"mix\",\"event\":\"민지는 밀가루에 설탕을 넣어서 섞었어요.\"},{\"word\":\"taste\",\"event\":\"섞은 반죽에 한 입 맛보았어요.\"},{\"word\":\"serve\",\"event\":\"맛있어서 엄마에게 케이크를 대접했어요.\"},{\"word\":\"apologize\",\"event\":\"엄마가 한 입 먹자마자 너무 달다고 말하자 민지는 설탕을 많이 넣었다고 사과했어요.\"}]}]}"
+  }
+ ],
+ "neurons": 894,
+ "storyGroups": [
+  {
+   "scene": "집 부엌에서 엄마 생일 케이크를 만들다",
+   "problem": "민지가 엄마 생일에 케이크를 만들어 주려다 너무 단 케이크가 됐어요.",
+   "title": "너무 단 케이크",
+   "story": [
+    "민지는 엄마 생일에 케이크를 만들려고 부엌에 갔어요.",
+    "민지는 밀가루에 설탕을 넣어서 섞었어요.",
+    "섞은 반죽에 한 입 맛보았어요.",
+    "맛있어서 엄마에게 케이크를 대접했어요.",
+    "엄마가 한 입 먹자마자 너무 달다고 말하자 민지는 설탕을 많이 넣었다고 사과했어요.",
+    "엄마는 민지의 마음을 더 좋아해서 케이크를 맛있게 먹었어요."
+   ],
+   "words": [
+    "mix",
+    "taste",
+    "serve",
+    "apologize"
+   ]
+  }
+ ],
+ "final": [
+  {
+   "scene": "집 부엌에서 엄마 생일 케이크를 만들다",
+   "words": [
+    {
+     "word": "mix",
+     "event": "민지는 밀가루에 설탕을 넣어서 섞었어요."
+    },
+    {
+     "word": "taste",
+     "event": "섞은 반죽에 한 입 맛보았어요."
+    },
+    {
+     "word": "serve",
+     "event": "맛있어서 엄마에게 케이크를 대접했어요."
+    },
+    {
+     "word": "apologize",
+     "event": "엄마가 한 입 먹자마자 너무 달다고 말하자 민지는 설탕을 많이 넣었다고 사과했어요."
+    }
+   ]
+  }
+ ],
+ "patched": [],
+ "leftover": [
+  "contract",
+  "private",
+  "popular",
+  "arrange",
+  "refuse",
+  "temporary",
+  "convenient",
+  "previous",
+  "require",
+  "attend",
+  "cancel",
+  "predict",
+  "lazy",
+  "opinion",
+  "solve",
+  "quiet",
+  "deny",
+  "hesitate",
+  "generous",
+  "journey",
+  "collect",
+  "accident",
+  "forgive",
+  "recover",
+  "invent",
+  "curious",
+  "ingredient"
+ ]
+}
