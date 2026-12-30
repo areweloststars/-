@@ -102,6 +102,10 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--meanin
 
 /* ---------- 상단 바 ---------- */
 .topbar { display: flex; align-items: center; gap: 8px; }
+/* 이야기 화면 맨 위 오른쪽: 아래까지 내리지 않아도 바로 시험으로 */
+.topgo { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px 7px 11px; border: 2px solid var(--frame); border-radius: 999px; background: var(--bad); color: #FFFFFF; font-family: var(--f-display); font-weight: 400; font-size: 15px; white-space: nowrap; cursor: pointer; box-shadow: 2px 2px 0 var(--frame); }
+.topgo svg { width: 16px; height: 16px; }
+.topgo:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--frame); }
 .iconbtn { width: 40px; height: 40px; flex: none; border-radius: 12px; border: 2px solid var(--frame); background: var(--surface); display: grid; place-items: center; cursor: pointer; padding: 0; }
 .iconbtn svg { width: 20px; height: 20px; }
 .toplab { flex: 1; min-width: 0; font-family: var(--f-word); font-size: 13px; letter-spacing: .07em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -332,6 +336,13 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--meanin
 @media (min-width: 1000px) and (min-height: 600px) {
   .app:has(> #story:not([hidden])), .app:has(> #play:not([hidden])) { max-width: min(1040px, max(520px, calc((100vh - 250px) * 1.6 + 38px))); }
   #story > :not(.sframe) { max-width: 640px; margin-inline: auto; }
+  /* 첫 화면: 왼쪽에 제목·시작·기록, 오른쪽에 에피소드 두 줄 */
+  .app:has(> #home:not([hidden])) { max-width: 1100px; }
+  #home:not([hidden]) { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 0 36px; align-items: start; }
+  #home .hcol { min-width: 0; }
+  #home .hcol:first-child { position: sticky; top: 14px; }
+  #home .missions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #home .missions .mcard.boss { grid-column: 1 / -1; }
   #play :has(> #ain) { max-width: 640px; margin-inline: auto; }
 }
 
@@ -504,7 +515,7 @@ html.fsmode, html.fsmode body { overflow: hidden; }
 .vig { position: fixed; inset: 0; z-index: 65; pointer-events: none; animation: vigOut .6s ease-out forwards; }
 .vig.good { box-shadow: inset 0 0 44px 12px rgba(54, 210, 126, .55); }
 .vig.bad { box-shadow: inset 0 0 56px 18px rgba(255, 70, 90, .6); }
-.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 80; transform: translateX(-50%); max-width: calc(100vw - 32px); background: #23253F; color: #FFFFFF; border-radius: 12px; padding: 10px 16px; font-weight: 700; font-size: 14px; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); animation: toastIn .25s both; pointer-events: none; text-align: center; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 80; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); background: #23253F; color: #FFFFFF; border-radius: 12px; padding: 10px 16px; font-weight: 700; font-size: 14px; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); animation: toastIn .25s both; pointer-events: none; text-align: center; }
 .newbuild { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 90; transform: translateX(-50%); max-width: calc(100vw - 32px); border: 2px solid var(--frame); background: var(--hl); color: #1D2140; border-radius: 12px; padding: 10px 16px; font: inherit; font-size: 14px; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); cursor: pointer; }
 .toast.high { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translateX(-50%); } }
@@ -576,6 +587,12 @@ html.fsmode, html.fsmode body { overflow: hidden; }
 .deckchip span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .deckchip small { flex: none; color: var(--muted); font-weight: 600; font-size: 12px; }
 .deckchip svg { width: 18px; height: 18px; flex: none; }
+/* 바로 시작하기: 첫 화면에서 가장 먼저 누를 버튼 */
+.gocta { width: 100%; margin: 0 0 12px; display: flex; align-items: center; gap: 14px; padding: 14px 16px; text-align: left; cursor: pointer; border: 3px solid var(--frame); border-radius: 16px; background: var(--good); color: var(--on-good); box-shadow: 4px 4px 0 var(--frame); }
+.gocta svg { width: 30px; height: 30px; flex: none; }
+.gocta b { display: block; font-family: var(--f-display); font-weight: 400; font-size: 21px; }
+.gocta small { font-size: 13.5px; }
+.gocta:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--frame); }
 .makecta { width: 100%; margin: 0 0 12px; display: flex; align-items: center; gap: 12px; padding: 11px 14px; text-align: left; cursor: pointer; border: 3px solid var(--frame); border-radius: 16px; background: var(--hl); color: var(--on-hl); box-shadow: 4px 4px 0 var(--frame); }
 .makecta svg { width: 30px; height: 30px; flex: none; }
 .makecta b { font-family: var(--f-display); font-weight: 400; font-size: 17px; }
@@ -592,6 +609,9 @@ html.fsmode, html.fsmode body { overflow: hidden; }
 .deckredo { flex: none; border: 2px solid var(--line); border-radius: 12px; background: transparent; color: var(--fg); cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 0 10px; font: inherit; font-size: 12.5px; font-weight: 700; }
 .deckredo svg { width: 14px; height: 14px; }
 .deckdel.armed { border-color: var(--bad); background: var(--bad); color: #FFFFFF; }
+/* 성공 창: ‘다음’ 아래에 두 버튼을 나란히 — 작은 휴대폰에서 '새 에피소드 열림' 줄이 버튼에 가리지 않게 */
+.ractions.rwin { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ractions.rwin .btn.good { grid-column: 1 / -1; }
 .ractions .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .ractions .btn svg { width: 22px; height: 22px; }
 
@@ -770,7 +790,8 @@ html.fsmode, html.fsmode body { overflow: hidden; }
 .mkimg button { width: 36px; height: 36px; }
 .say { width: 40px; height: 40px; }
 .linkbtn { min-height: 40px; }
-.chip, .zbtn, .wchip { position: relative; }
+/* .zbtn('전체 그림')은 위에서 position: absolute라 여기서 빼요. 넣으면 왼쪽으로 밀려 영어 단어 이름표를 가렸어요 (2026-12-30) */
+.chip, .wchip { position: relative; }
 .chip::after, .zbtn::after { content: ''; position: absolute; inset: -8px; }
 
 /* ---------- 기기 안에서 사진 읽기(OCR) 진행 ---------- */

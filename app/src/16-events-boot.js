@@ -24,13 +24,15 @@ function bindEvents() {
     const sb = e.target.closest('.seg button');
     if (sb) {
       const set = sb.parentElement.dataset.set;
-      SAVE[set] = set === 'sound' || set === 'narr' || set === 'netVoice' ? sb.dataset.v === 'true' : set === 'rate' ? parseFloat(sb.dataset.v) : sb.dataset.v;
+      SAVE[set] = set === 'sound' || set === 'narr' || set === 'netVoice' || set === 'openAll' ? sb.dataset.v === 'true' : set === 'rate' ? parseFloat(sb.dataset.v) : sb.dataset.v;
       persist();
       if (set === 'sound' && SAVE.sound) { Sound.unlock(); Sound.play('know'); }
       if ((set === 'rate' || set === 'narr') && SAVE.narr) { Narr.unlock(); sayWord(SCENES[0].words[0], wordRate()).catch(() => { }); }
       renderHome();
       return;
     }
+    const go = e.target.closest('[data-go]');
+    if (go) { Sound.unlock(); Sound.play('tap'); openMission(go.dataset.go, go.dataset.key); return; }
     const mc = e.target.closest('.mcard');
     if (mc) {
       Sound.unlock();

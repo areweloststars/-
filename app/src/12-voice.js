@@ -517,7 +517,9 @@ function voiceWarm(note) {
     let n = 0;
     const go = () => { try { if (hasSS && (speechSynthesis.speaking || speechSynthesis.pending) && n++ < 40) { setTimeout(go, 500); return; } } catch (e) { } if (typeof aiQuiet === 'function' && aiQuiet()) return; Voice.start(); };
     go();
-    if (note) toast('영어 발음용 고품질 목소리를 준비하고 있어요 · 처음 한 번만 약 37MB를 받아요');
+    // 이야기·시험 화면에서는 안내창을 띄우지 않아요: 자막과 문제 단어를 가렸어요 (이야기 화면에는 그림 아래 '목소리 준비 중 n%' 줄이 있어요)
+    const busy = ['#story', '#play'].some(q => { const el = $(q); return el && !el.hidden; });
+    if (note && !busy) toast('영어 발음용 고품질 목소리를 준비하고 있어요 · 처음 한 번만 약 37MB를 받아요');
   });
 }
 // 고품질 영어 목소리 일꾼에게 지금 쉴지 알려요: 휴대폰 목소리가 말하는 중이면 모두 쉬어요.

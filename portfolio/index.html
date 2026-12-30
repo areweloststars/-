@@ -83,80 +83,13 @@ section { display: grid; gap: 22px; padding-block: 56px 8px; border-top: 1px sol
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 .note { font-size: 0.86rem; color: var(--muted); }
 
-/* episode mock */
-.episode {
-  background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px;
-  margin: 0; display: grid; gap: 14px; box-shadow: 0 18px 40px -28px rgba(40, 30, 10, 0.45); min-width: 0;
-}
-.ep-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 0.82rem; }
-.ep-top .label { color: var(--muted); }
-.panel { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--chip); }
-.panel svg { display: block; width: 100%; height: auto; }
-.subtitle { font-family: var(--serif); font-size: 1.05rem; line-height: 1.75; }
-.word {
-  display: inline-block; padding: 0 7px; border-radius: 6px; background: var(--accent-soft);
-  color: var(--accent); font-family: var(--sans); font-weight: 600;
-}
-.ipa { font-size: 0.85rem; color: var(--muted); }
-.timer { height: 6px; border-radius: 3px; background: var(--chip); overflow: hidden; }
-.timer i { display: block; height: 100%; width: 62%; background: var(--accent); }
-.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.choices span {
-  border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; text-align: center; font-size: 0.95rem;
-}
-.choices .ok { border-color: var(--good); background: var(--good-soft); color: var(--good); font-weight: 600; }
-.caption { font-size: 0.78rem; color: var(--muted); text-align: center; }
-
-/* flow */
-.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: step; }
-.step { display: grid; gap: 8px; align-content: start; padding-top: 14px; border-top: 3px solid var(--fg); min-width: 0; }
-.step::before { counter-increment: step; content: "0" counter(step); font-family: var(--mono); font-size: 0.8rem; color: var(--accent); }
-.step p { font-size: 0.95rem; color: var(--muted); }
-
-/* numbers */
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.stat { display: grid; gap: 4px; align-content: start; padding: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
-.stat .num { font-family: var(--serif); font-size: 2rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
-.stat .num small { font-size: 1rem; color: var(--muted); font-weight: 400; }
-.stat p { font-size: 0.9rem; color: var(--muted); }
-
-/* chart */
-.chart { display: grid; gap: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
-.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; }
-.row { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 3.6em; gap: 12px; align-items: center; font-size: 0.92rem; }
-.row .name { min-width: 0; }
-.row .name small { display: block; color: var(--muted); font-size: 0.78rem; line-height: 1.3; }
-.track { position: relative; height: 18px; background: var(--chip); border-radius: 4px; }
-.track .fill { position: absolute; inset: 0 auto 0 0; background: var(--bar); border-radius: 4px; }
-.track .fill.best { background: var(--good); }
-.track .goal { position: absolute; top: -5px; bottom: -5px; left: 90%; width: 2px; background: var(--accent); }
-.row .val { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
-.axis { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 3.6em; gap: 12px; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
-.axis .ticks { position: relative; height: 1.2em; }
-.axis .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-.axis .ticks span:last-child { transform: translateX(-100%); }
-.axis .ticks span:first-child { transform: none; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.82rem; color: var(--muted); }
-.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
-
-/* tables */
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; min-width: 560px; }
-th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
-tr:last-child td { border-bottom: 0; }
-td.model { font-weight: 600; white-space: nowrap; }
-.tag { display: inline-block; font-size: 0.75rem; padding: 1px 8px; border-radius: 999px; background: var(--chip); color: var(--muted); white-space: nowrap; }
-.tag.pick { background: var(--good-soft); color: var(--good); font-weight: 600; }
-.tag.bad { background: var(--accent-soft); color: var(--accent); }
-
-/* decisions */
-.decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin: 0; padding: 0; list-style: none; }
-.decisions li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 4px 12px; padding-block: 18px; border-bottom: 1px solid var(--line); }
-.decisions .n { font-family: var(--mono); color: var(--accent); font-size: 0.85rem; padding-top: 3px; }
-.decisions p { grid-column: 2; font-size: 0.95rem; color: var(--muted); }
-
-/* two col */
+/* 진짜 게임: PC에서는 휴대폰 틀 안에서 바로 해 보고, 휴대폰에서는 게임 화면 그림을 눌러 열어요 */
+.caption { font-size: 0.82rem; color: var(--muted); text-align: center; }
+.demo { margin: 0; display: grid; gap: 14px; justify-items: center; min-width: 0; }
+.shot { display: block; width: min(100%, 300px); }
+.shot img { display: block; width: 100%; height: auto; border-radius: 28px; border: 8px solid #1d2140; box-shadow: 0 18px 40px -28px rgba(40, 30, 10, 0.45); }
+.phone { width: min(100%, 392px); height: min(760px, calc(100vh - 96px)); min-height: 560px; border: 11px solid #1d2140; border-radius: 40px; overflow: hidden; background: #eceef8; box-shadow: 0 24px 50px -30px rgba(40, 30, 10, 0.55); }
+.phone iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 29px; }
 .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
 .cols > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
 ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
@@ -195,36 +128,15 @@ footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line);
       <li><b>형태</b><span>웹 앱 (휴대폰·PC, 오프라인)</span></li>
     </ul>
     <div class="links">
-      <a class="btn primary" href="https://areweloststars.github.io/-/word-game/play.html" target="_blank" rel="noopener">게임 해 보기 ↗</a>
+      <a class="btn primary" href="https://areweloststars.github.io/-/word-game/play.html?open=1" target="_blank" rel="noopener">게임 해 보기 ↗</a>
       <a class="btn" href="https://github.com/areweloststars/-" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
     </div>
     <p class="note">체험판은 가입이나 설치 없이 바로 열려요. 동화 7편·47단어 기본 단어장이 들어 있고, 크롬에서는 사진으로 내 단어장도 만들 수 있어요.</p>
   </div>
 
-  <figure class="episode" aria-label="게임 화면 예시">
-    <div class="ep-top"><span class="label">에피소드 3 · 장면 2</span><span class="ipa">7초 남음</span></div>
-    <div class="panel">
-      <svg viewBox="0 0 320 150" role="img" aria-label="어두운 동굴 앞에서 등불을 든 작은 용">
-        <rect width="320" height="150" fill="var(--chip)"/>
-        <path d="M0 150 L0 70 Q60 20 120 60 Q150 30 190 55 Q250 15 320 65 L320 150 Z" fill="var(--bar)" opacity="0.55"/>
-        <ellipse cx="78" cy="118" rx="44" ry="30" fill="var(--fg)" opacity="0.85"/>
-        <circle cx="214" cy="84" r="34" fill="var(--accent)" opacity="0.16"/>
-        <circle cx="214" cy="84" r="20" fill="var(--accent)" opacity="0.22"/>
-        <rect x="206" y="72" width="16" height="22" rx="4" fill="var(--accent)"/>
-        <path d="M209 72 Q214 62 219 72" fill="none" stroke="var(--fg)" stroke-width="2"/>
-        <ellipse cx="180" cy="118" rx="26" ry="20" fill="var(--good)"/>
-        <circle cx="198" cy="98" r="14" fill="var(--good)"/>
-        <circle cx="203" cy="95" r="3" fill="var(--paper)"/>
-        <path d="M156 112 L140 100 L150 120 Z" fill="var(--good)"/>
-        <path d="M172 102 L166 88 L180 98 Z" fill="var(--good)" opacity="0.8"/>
-        <path d="M206 100 L214 92" stroke="var(--good)" stroke-width="4" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <p class="subtitle">겁 많은 아기 용 쿠쿠는 동굴이 너무 어두워서 마을에 <span class="word">lantern</span>을 빌리러 내려갔어요.</p>
-    <p class="ipa">lantern <span class="mono">/ˈlæn.tərn/</span> · 🔊 발음 듣기</p>
-    <div class="timer" aria-hidden="true"><i></i></div>
-    <div class="choices"><span class="ok">등불</span><span>사다리</span><span>주전자</span><span>담요</span></div>
-    <figcaption class="caption">화면 구성을 다시 그린 예시예요 (일반 낱말 사용).</figcaption>
+  <figure class="demo" id="demo">
+    <a class="shot" href="https://areweloststars.github.io/-/word-game/play.html?open=1" target="_blank" rel="noopener"><img src="game.jpg" width="780" height="1560" alt="실제 게임 화면: 두 사람이 ‘?’ 현수막을 든 만화 칸 아래, 이야기 문장의 빈칸에 들어갈 단어의 뜻을 직접 쓰는 시험"></a>
+    <figcaption class="caption">실제 게임 화면이에요. 누르면 바로 해 볼 수 있어요.</figcaption>
   </figure>
 </header>
 
@@ -351,5 +263,18 @@ footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line);
 </footer>
 
 </div>
+<script>
+// PC(넓은 화면)에서는 그림 자리에 진짜 게임을 휴대폰 틀로 넣어요. 이야기는 모두 열어 둬요 (?open=1)
+if (matchMedia('(min-width: 821px)').matches) {
+  const demo = document.getElementById('demo'), box = document.createElement('div'), f = document.createElement('iframe');
+  box.className = 'phone';
+  f.title = '그림 스토리 단어 미션 (바로 해 보기)';
+  f.allow = 'fullscreen; autoplay';
+  f.src = '../word-game/play.html?open=1';
+  box.append(f);
+  demo.querySelector('.shot').replaceWith(box);
+  demo.querySelector('figcaption').textContent = '진짜 게임이에요. 여기서 바로 눌러 보세요.';
+}
+</script>
 </body>
 </html>

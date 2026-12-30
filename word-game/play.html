@@ -109,6 +109,10 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--meanin
 
 /* ---------- 상단 바 ---------- */
 .topbar { display: flex; align-items: center; gap: 8px; }
+/* 이야기 화면 맨 위 오른쪽: 아래까지 내리지 않아도 바로 시험으로 */
+.topgo { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px 7px 11px; border: 2px solid var(--frame); border-radius: 999px; background: var(--bad); color: #FFFFFF; font-family: var(--f-display); font-weight: 400; font-size: 15px; white-space: nowrap; cursor: pointer; box-shadow: 2px 2px 0 var(--frame); }
+.topgo svg { width: 16px; height: 16px; }
+.topgo:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--frame); }
 .iconbtn { width: 40px; height: 40px; flex: none; border-radius: 12px; border: 2px solid var(--frame); background: var(--surface); display: grid; place-items: center; cursor: pointer; padding: 0; }
 .iconbtn svg { width: 20px; height: 20px; }
 .toplab { flex: 1; min-width: 0; font-family: var(--f-word); font-size: 13px; letter-spacing: .07em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -339,6 +343,13 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--meanin
 @media (min-width: 1000px) and (min-height: 600px) {
   .app:has(> #story:not([hidden])), .app:has(> #play:not([hidden])) { max-width: min(1040px, max(520px, calc((100vh - 250px) * 1.6 + 38px))); }
   #story > :not(.sframe) { max-width: 640px; margin-inline: auto; }
+  /* 첫 화면: 왼쪽에 제목·시작·기록, 오른쪽에 에피소드 두 줄 */
+  .app:has(> #home:not([hidden])) { max-width: 1100px; }
+  #home:not([hidden]) { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 0 36px; align-items: start; }
+  #home .hcol { min-width: 0; }
+  #home .hcol:first-child { position: sticky; top: 14px; }
+  #home .missions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #home .missions .mcard.boss { grid-column: 1 / -1; }
   #play :has(> #ain) { max-width: 640px; margin-inline: auto; }
 }
 
@@ -511,7 +522,7 @@ html.fsmode, html.fsmode body { overflow: hidden; }
 .vig { position: fixed; inset: 0; z-index: 65; pointer-events: none; animation: vigOut .6s ease-out forwards; }
 .vig.good { box-shadow: inset 0 0 44px 12px rgba(54, 210, 126, .55); }
 .vig.bad { box-shadow: inset 0 0 56px 18px rgba(255, 70, 90, .6); }
-.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 80; transform: translateX(-50%); max-width: calc(100vw - 32px); background: #23253F; color: #FFFFFF; border-radius: 12px; padding: 10px 16px; font-weight: 700; font-size: 14px; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); animation: toastIn .25s both; pointer-events: none; text-align: center; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 80; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); background: #23253F; color: #FFFFFF; border-radius: 12px; padding: 10px 16px; font-weight: 700; font-size: 14px; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); animation: toastIn .25s both; pointer-events: none; text-align: center; }
 .newbuild { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 90; transform: translateX(-50%); max-width: calc(100vw - 32px); border: 2px solid var(--frame); background: var(--hl); color: #1D2140; border-radius: 12px; padding: 10px 16px; font: inherit; font-size: 14px; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); cursor: pointer; }
 .toast.high { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translateX(-50%); } }
@@ -583,6 +594,12 @@ html.fsmode, html.fsmode body { overflow: hidden; }
 .deckchip span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .deckchip small { flex: none; color: var(--muted); font-weight: 600; font-size: 12px; }
 .deckchip svg { width: 18px; height: 18px; flex: none; }
+/* 바로 시작하기: 첫 화면에서 가장 먼저 누를 버튼 */
+.gocta { width: 100%; margin: 0 0 12px; display: flex; align-items: center; gap: 14px; padding: 14px 16px; text-align: left; cursor: pointer; border: 3px solid var(--frame); border-radius: 16px; background: var(--good); color: var(--on-good); box-shadow: 4px 4px 0 var(--frame); }
+.gocta svg { width: 30px; height: 30px; flex: none; }
+.gocta b { display: block; font-family: var(--f-display); font-weight: 400; font-size: 21px; }
+.gocta small { font-size: 13.5px; }
+.gocta:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--frame); }
 .makecta { width: 100%; margin: 0 0 12px; display: flex; align-items: center; gap: 12px; padding: 11px 14px; text-align: left; cursor: pointer; border: 3px solid var(--frame); border-radius: 16px; background: var(--hl); color: var(--on-hl); box-shadow: 4px 4px 0 var(--frame); }
 .makecta svg { width: 30px; height: 30px; flex: none; }
 .makecta b { font-family: var(--f-display); font-weight: 400; font-size: 17px; }
@@ -599,6 +616,9 @@ html.fsmode, html.fsmode body { overflow: hidden; }
 .deckredo { flex: none; border: 2px solid var(--line); border-radius: 12px; background: transparent; color: var(--fg); cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 0 10px; font: inherit; font-size: 12.5px; font-weight: 700; }
 .deckredo svg { width: 14px; height: 14px; }
 .deckdel.armed { border-color: var(--bad); background: var(--bad); color: #FFFFFF; }
+/* 성공 창: ‘다음’ 아래에 두 버튼을 나란히 — 작은 휴대폰에서 '새 에피소드 열림' 줄이 버튼에 가리지 않게 */
+.ractions.rwin { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ractions.rwin .btn.good { grid-column: 1 / -1; }
 .ractions .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .ractions .btn svg { width: 22px; height: 22px; }
 
@@ -777,7 +797,8 @@ html.fsmode, html.fsmode body { overflow: hidden; }
 .mkimg button { width: 36px; height: 36px; }
 .say { width: 40px; height: 40px; }
 .linkbtn { min-height: 40px; }
-.chip, .zbtn, .wchip { position: relative; }
+/* .zbtn('전체 그림')은 위에서 position: absolute라 여기서 빼요. 넣으면 왼쪽으로 밀려 영어 단어 이름표를 가렸어요 (2026-12-30) */
+.chip, .wchip { position: relative; }
 .chip::after, .zbtn::after { content: ''; position: absolute; inset: -8px; }
 
 /* ---------- 기기 안에서 사진 읽기(OCR) 진행 ---------- */
@@ -3679,7 +3700,7 @@ const WORDS = {
     ex: "The school [announced] the winner of the contest.", exKo: "학교가 대회 우승자를 발표했어요." },
   "passenger": { ipa: "ˈpæsɪndʒər", kr: "패신저", pos: "n", m: "승객", spot: [602, 254, 190, 238],
     pic: "승객이 탄 버스 칸을 등에 멘 용이 '용 버스 정류장'으로 날아와요. 버스에 탄 사람들이 승객이에요.",
-    tip: "pass(지나가다) + -enger(~하는 사람) → 타고 지나가는 사람",
+    tip: "passage(이동, 통행) + -er(~하는 사람)에서 온 말 → 타고 이동하는 사람. message → messenger(전달하는 사람)와 같은 꼴",
     ex: "The bus can carry forty [passengers].", exKo: "그 버스는 승객 40명을 태울 수 있어요." },
   // 2. 토끼와 거북이 리턴즈
   "rival": { ipa: "ˈraɪvəl", kr: "라이벌", pos: "n", m: "경쟁자", spot: [8, 8, 256, 238],
@@ -3808,7 +3829,7 @@ const WORDS = {
     ex: "Please follow the [rules] of the game.", exKo: "게임 규칙을 지켜 주세요." },
   "clothes": { ipa: "kloʊðz", kr: "클로우즈", pos: "n", m: "옷", spot: [536, 8, 256, 238],
     pic: "'내 누더기가 왕자님 옷으로!' 바닥엔 벗어 둔 누더기, 알라딘은 터번과 금빛 조끼의 왕자님 옷을 입었어요.",
-    tip: "clothes는 늘 복수 취급. 옷 한 벌은 a piece of clothing",
+    tip: "clothes는 늘 복수 취급. 옷 한 점은 a piece of clothing",
     ex: "I put my [clothes] in the closet.", exKo: "나는 옷을 옷장에 넣었어요." },
   "invention": { ipa: "ɪnˈvɛnʃən", kr: "인벤션", pos: "n", m: "발명품", spot: [8, 254, 256, 238],
     pic: "'세계 최초 비행 양탄자!' 알라딘이 하늘을 나는 양탄자를 타요. 세상에 처음 나온 발명품이에요.",
@@ -3837,7 +3858,7 @@ const WORDS = {
     ex: "Take this [medicine] after meals.", exKo: "이 약은 식후에 드세요." },
   "order": { ipa: "ˈɔːrdər", kr: "오더", pos: "v", m: "명령하다", spot: [8, 254, 256, 238],
     pic: "용왕님이 손가락으로 육지를 가리키며 '육지에 가서 토끼를 데려와!'라고 자라에게 명령해요.",
-    tip: "order는 '주문하다'도 돼요: order a pizza = 피자를 주문하다",
+    tip: "order에는 '주문하다'라는 뜻도 있어요: order a pizza = 피자를 주문하다",
     ex: "The captain [ordered] everyone to stay calm.", exKo: "선장은 모두에게 침착하라고 명령했어요." },
   "secret": { ipa: "ˈsiːkrət", kr: "시크릿", pos: "n", m: "비밀", spot: [272, 254, 256, 238],
     pic: "꾀돌이 토끼가 윙크하며 쉿! '간은 기밀 장소에 숨겨 뒀지롱~' 옆에는 자물쇠로 잠근 비밀 상자가 있어요.",
@@ -3940,23 +3961,23 @@ const ANS = {
   'announce': [['발표하다', '발표', '알리다', '알렸', '공표']],
   'passenger': [['승객', '탑승객', '손님']],
   'rival': [['경쟁자', '라이벌', '맞수', '적수', '경쟁 상대']],
-  'boast': [['자랑하다', '자랑', '뽐내다', '뽐내', '뽐냈', '잘난 척']],
+  'boast': [['자랑하다', '자랑', '뽐내다', '뽐내', '뽐냈', '잘난 척', '과시하다', '과시']],
   'lead': [['선두', '1위', '앞섬', '앞서']],
   'cheer': [['응원하다', '응원', '환호하다', '환호']],
   'encourage': [['격려하다', '격려', '북돋', '용기를 주', '용기를 북돋']],
   'limit': [['제한', '한계', '한도']],
-  'deliver': [['배달하다', '배달', '전달하다', '전달', '갖다주']],
+  'deliver': [['배달하다', '배달', '전달하다', '전달', '갖다주', '배송하다', '배송']],
   'revise': [['수정하다', '수정', '고치다', '고쳐', '고쳤']],
   'material': [['재료', '자재', '소재', '물질']],
   'cooperate': [['협력하다', '협력', '협동', '힘을 합치', '힘을 합쳐']],
   'machine': [['기계', '기계 장치', '머신']],
-  'build': [['짓다', '지었', '지어', '쌓다', '쌓았', '건설']],
+  'build': [['짓다', '지었', '지어', '쌓다', '쌓았', '건설', '만들다', '만들']],
   'protect': [['보호하다', '보호', '지키다', '지켜', '지켰']],
   'cost': [['비용', '드는 돈', '가격', '값']],
   'attend': [['출석하다', '출석', '참석하다', '참석']],
   'knowledge': [['지식', '아는 것']],
   'warn': [['경고하다', '경고', '주의를 주', '주의를 줬']],
-  'grow': [['자라다', '자라', '자랐', '커지다', '커지', '길어지']],
+  'grow': [['자라다', '자라', '자랐', '커지다', '커지', '길어지', '성장하다', '성장']],
   'sign': [['신호', '표시', '징후', '징조', '표지']],
   'lie': [['거짓말', '거짓']],
   'become': [['~이 되다', '되다', '되었', '됐']],
@@ -3976,7 +3997,7 @@ const ANS = {
   'arrive': [['도착하다', '도착', '닿다', '닿았']],
   'busy': [['바쁜', '바쁘다', '바쁘', '분주']],
   'medicine': [['약', '의약품', '약물', '의학']],
-  'order': [['명령하다', '명령', '지시하다', '지시', '시키다', '시켰']],
+  'order': [['명령하다', '명령', '지시하다', '지시', '시키다', '시켰', '주문하다', '주문']],
   'secret': [['비밀', '기밀']],
   'news': [['소식', '뉴스', '새 소식']]
 };
@@ -9572,7 +9593,7 @@ function svClick(a, b) {
 }
 /* ================= 앱 동작 ================= */
 const STORE_KEY = 'day02-voca-mission-v1';
-const SAVE = { v: 2, dir: 'en', diff: 'normal', sound: true, narr: true, rate: 1, koVoice: '', enVoice: '', netVoice: false, best: {}, wrong: {}, seen: {}, lives: 3, bank: 0, done: 0 };
+const SAVE = { v: 2, dir: 'en', diff: 'normal', sound: true, narr: true, rate: 1, koVoice: '', enVoice: '', netVoice: false, openAll: false, best: {}, wrong: {}, seen: {}, lives: 3, bank: 0, done: 0 };
 function loadSave() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
@@ -10185,7 +10206,9 @@ function voiceWarm(note) {
     let n = 0;
     const go = () => { try { if (hasSS && (speechSynthesis.speaking || speechSynthesis.pending) && n++ < 40) { setTimeout(go, 500); return; } } catch (e) { } if (typeof aiQuiet === 'function' && aiQuiet()) return; Voice.start(); };
     go();
-    if (note) toast('영어 발음용 고품질 목소리를 준비하고 있어요 · 처음 한 번만 약 37MB를 받아요');
+    // 이야기·시험 화면에서는 안내창을 띄우지 않아요: 자막과 문제 단어를 가렸어요 (이야기 화면에는 그림 아래 '목소리 준비 중 n%' 줄이 있어요)
+    const busy = ['#story', '#play'].some(q => { const el = $(q); return el && !el.hidden; });
+    if (note && !busy) toast('영어 발음용 고품질 목소리를 준비하고 있어요 · 처음 한 번만 약 37MB를 받아요');
   });
 }
 // 고품질 영어 목소리 일꾼에게 지금 쉴지 알려요: 휴대폰 목소리가 말하는 중이면 모두 쉬어요.
@@ -10578,8 +10601,12 @@ function onNavBack() {
 /* ---------- 진행: 목숨 3개, 에피소드는 차례로 열리고, 모두 깨면 보스 ---------- */
 const isCleared = key => !!SAVE.best[key];
 const sceneIdx = key => SCENES.findIndex(s => s.key === key);
-const isUnlocked = key => { const i = sceneIdx(key); return i <= 0 || isCleared(SCENES[i - 1].key); };
-const bossOpen = () => SCENES.every(s => isCleared(s.key));
+// 2026-12-30: 모든 이야기 열어 보기 — 남에게 보여 줄 때 차례로 깨지 않아도 아무 이야기나 바로 (설정에서 켜거나, 주소 뒤에 ?open=1이면 이번만).
+// 깬 기록·목숨·모은 시간은 그대로 세요
+const OPEN_ALL = /[?&]open=1(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
+const openAll = () => OPEN_ALL || SAVE.openAll === true;
+const isUnlocked = key => { const i = sceneIdx(key); return openAll() || i <= 0 || isCleared(SCENES[i - 1].key); };
+const bossOpen = () => openAll() || SCENES.every(s => isCleared(s.key));
 const clearedN = () => SCENES.filter(s => isCleared(s.key)).length;
 const totalWords = () => SCENES.reduce((a, s) => a + s.words.length, 0);
 const epN = () => SCENES.length;
@@ -10615,6 +10642,12 @@ function bossCard() {
   const st = b ? bestLine(b) : open ? `<span class="new">보스 등장!</span><span>${ruleLine(n)}${heartsFor('boss')}개</span>` : `<span class="lockt">${ICON.lock}에피소드 ${epN()}개를 모두 깨면 열려요 (${clearedN()}/${epN()})</span>`;
   return `<button type="button" class="mcard boss${open ? '' : ' locked'}" data-boss="1"${open ? '' : ` data-locked="에피소드 ${epN()}개를 모두 깨야 보스 미션이 열려요"`}><div class="thumb">${thumbSVG(bossArt(totalWords()))}${open ? '' : `<span class="lockic">${ICON.lock}</span>`}</div><div class="minfo"><span class="mnum">BOSS MISSION</span><span class="mtitle">${n}단어 총출동</span><span class="mwords">${epN()}개 에피소드의 단어가 섞여 나와요</span><span class="mstat">${st}</span></div></button>`;
 }
+// 첫 화면 맨 위 버튼: 다음에 할 이야기로 바로 (처음이면 1편, 다 깼으면 보스, 보스도 깼으면 1편부터 다시)
+function goCTA() {
+  const nx = SCENES.find(s => !isCleared(s.key)), boss = !nx && bossOpen() && !isCleared('boss');
+  const s = nx || SCENES[0], lab = boss ? '보스 미션 도전하기' : nx ? (clearedN() ? '이어서 하기' : '바로 시작하기') : '처음부터 다시 하기';
+  return `<button type="button" class="gocta" data-go="${boss ? 'boss' : 'scene'}"${boss ? '' : ` data-key="${s.key}"`}>${ICON.play}<span><b>${lab}</b><small>${boss ? `${totalWords()}단어 총출동` : `EPISODE ${s.n} · ${esc(s.title)}`}</small></span></button>`;
+}
 function renderHome() {
   const cleared = clearedN();
   const seen = Object.keys(SAVE.seen).filter(id => WORDS[id]).length;
@@ -10622,11 +10655,13 @@ function renderHome() {
   // 다시 그려도 펼쳐 둔 칸은 그대로
   const openR = !!$('#home details.rules[open]'), openS = !!$('#home details.setbox[open]');
   const setSum = `${SAVE.dir === 'en' ? '영→한' : '한→영'} · ${DIFF[SAVE.diff].label} ${DIFF[SAVE.diff].sec}초 · 더빙 ${SAVE.narr ? '켬' : '끔'} · 효과음 ${SAVE.sound ? '켬' : '끔'}`;
-  $('#home').innerHTML = `
+  // 두 칸: 왼쪽(제목·시작·기록·설정), 오른쪽(에피소드). 휴대폰에서는 그대로 위아래로 이어져요
+  $('#home').innerHTML = `<div class="hcol">
     <button type="button" class="deckchip" data-decks="1">${ICON.book}<span>${esc(DECK.name)}</span><small>${totalWords()}단어</small>${ICON.down}</button>
     <h1>그림 스토리 <em>단어 미션</em></h1>
     <p class="lede">${totalWords()}단어를 이야기 ${epN()}편에 담았어요. 스토리 영상을 보고, 단어 뜻을 직접 입력해 맞혀요. 빨리 맞힐수록 남은 시간이 모여서 어려운 단어에서 쓸 수 있어요.</p>
-    <button type="button" class="makecta" data-make="1">${ICON.camera}<span><b>사진 찍어 새 단어장 만들기</b><br><small>${esc(mkNeedText())}</small></span></button>
+    ${goCTA()}
+    <button type="button" class="makecta" data-make="1">${ICON.camera}<span><b>사진 찍어 새 단어장 만들기</b><br><small>단어장 사진 한 장이면, 그 단어들로 나만의 이야기 게임이 돼요.</small></span></button>
     ${SAVE.done ? `<div class="trophy">${ICON.play}<span><b>단어 암기 프로젝트 완료!</b> 보스까지 모두 깼어요${SAVE.done > 1 ? ` · ${SAVE.done}번째` : ''}</span></div>` : ''}
     <div class="statrow">
       <span class="stat lifestat" role="img" aria-label="목숨 ${SAVE.lives}개">목숨 <span class="lives">${livesHTML()}</span></span>
@@ -10650,12 +10685,15 @@ function renderHome() {
       <div class="setrow"><span class="setlab">이 기기 목소리 <small id="vstat">${esc(voiceStat())}</small></span><div class="vpick" id="vpick">${voicePickHTML()}</div></div>
       <div class="setrow"><span class="setlab">인터넷 목소리도 쓰기 <small>${SAVE.netVoice ? '켜 두면 기기 안 목소리가 없을 때 인터넷 목소리로 읽어요. 그때 읽을 문장이 목소리 회사(Google·Microsoft 등)로 가요.' : '꺼 두면 기기 안 목소리만 써요. 읽을 문장이 기기 밖으로 나가지 않아요.'}</small></span><div class="seg" data-set="netVoice">${segBtn('netVoice', true, '켜기')}${segBtn('netVoice', false, '끄기')}</div></div>
       <div class="setrow"><span class="setlab">효과음</span><div class="seg" data-set="sound">${segBtn('sound', true, '켜기')}${segBtn('sound', false, '끄기')}</div></div>
+      <div class="setrow"><span class="setlab">모든 이야기 열어 보기 <small>${OPEN_ALL ? '지금은 주소 뒤의 ?open=1로 모두 열려 있어요.' : '켜면 차례로 깨지 않아도 아무 이야기나 할 수 있어요. 남에게 보여 줄 때 좋아요.'}</small></span><div class="seg" data-set="openAll">${segBtn('openAll', true, '켜기')}${segBtn('openAll', false, '끄기')}</div></div>
     </div></details>
-    <div class="sectlab">에피소드 <span>차례로 깨면 다음 에피소드가 열려요</span></div>
+    </div><div class="hcol">
+    <div class="sectlab">에피소드 <span>${openAll() ? '모두 열려 있어요 · 아무 이야기나 골라요' : '차례로 깨면 다음 에피소드가 열려요'}</span></div>
     <div class="missions">${SCENES.map(missionCard).join('')}${bossCard()}</div>
     ${wrongN ? `<button type="button" class="reviewbtn" data-review="1"><span><b>오답 연습</b><br><span>몰랐거나 시간이 지나 놓친 단어 ${wrongN}개 · 목숨은 줄지 않아요</span></span>${ICON.play}</button>` : ''}
     <div class="resetrow"><button type="button" class="linkbtn" data-reset="1">진행 처음부터 다시 하기</button></div>
-    <p class="foot">진행 기록은 이 기기에만 저장돼요. 사진으로 만든 단어장은 이 기기${DeckStore.cloud ? '와 내 Claude 계정' : ''}에 저장돼요.</p>`;
+    <p class="foot">진행 기록은 이 기기에만 저장돼요. 사진으로 만든 단어장은 이 기기${DeckStore.cloud ? '와 내 Claude 계정' : ''}에 저장돼요.</p>
+    </div>`;
   idle(fillThumbs);
 }
 
@@ -10713,7 +10751,7 @@ function renderStory() {
       <div class="chiplist">${M.ids.map(id => `<button type="button" class="wchip" data-id="${esc(id)}"><i>${esc(shortW(id))}</i>${mHTML(WORDS[id].m)}</button>`).join('')}</div>`;
   }
   $('#story').innerHTML = `
-    <div class="topbar"><button type="button" class="iconbtn" data-act="home" aria-label="미션 목록으로">${ICON.back}</button><span class="toplab">${label}</span></div>
+    <div class="topbar"><button type="button" class="iconbtn" data-act="home" aria-label="미션 목록으로">${ICON.back}</button><span class="toplab">${label}</span><button type="button" class="topgo" data-act="start">${ICON.play}미션 시작</button></div>
     <h2 class="stitle">${esc(title)}</h2>
     <div class="sframe">${M.kind === 'boss' ? mosaicHTML() : '<div id="spanel"></div>'}</div>
     ${body}
@@ -11648,7 +11686,8 @@ function win(silent) {
     const was = isCleared(key), wasBoss = bossOpen();
     const p = SAVE.best[key];
     if (!p || stars > p.stars || (stars === p.stars && elapsed < p.elapsed)) { SAVE.best[key] = { stars, elapsed, diff: SAVE.diff }; best = true; }
-    if (M.kind === 'scene' && !was) { const i = sceneIdx(key); if (i < SCENES.length - 1) opened = i + 1; }
+    // 모든 이야기를 열어 둔 때(openAll)는 '새 에피소드 열림'을 말하지 않아요 (이미 열려 있어요)
+    if (M.kind === 'scene' && !was && !openAll()) { const i = sceneIdx(key); if (i < SCENES.length - 1) opened = i + 1; }
     if (M.kind === 'scene' && !wasBoss && bossOpen()) bossNow = true;
     if (M.kind === 'boss') SAVE.done = (SAVE.done || 0) + 1;
   } else M.ids.forEach(id => { if (!M.dontBy[id]) delete SAVE.wrong[id]; });
@@ -11667,7 +11706,7 @@ function win(silent) {
     ${opened != null ? `<p class="unlock">${ICON.lock}새 에피소드 열림! ${opened + 1}. ${esc(SCENES[opened].title)}</p>` : ''}
     ${bossNow ? `<p class="unlock boss">${ICON.lock}보스 미션이 열렸어요! ${totalWords()}단어 총출동</p>` : ''}
     ${best && M.kind !== 'review' ? '<p>새 최고 기록이에요!</p>' : ''}
-    <div class="ractions">${next ? `<button type="button" class="btn good" data-ov="next">다음: ${esc(next.label)}</button>` : ''}<button type="button" class="btn" data-ov="again">다시 하기</button><button type="button" class="btn" data-ov="home">미션 목록</button></div>`);
+    <div class="ractions rwin">${next ? `<button type="button" class="btn good" data-ov="next">다음: ${esc(next.label)}</button>` : ''}<button type="button" class="btn" data-ov="again">다시 하기</button><button type="button" class="btn" data-ov="home">미션 목록</button></div>`);
 }
 // 보스까지 깸 → 단어 암기 프로젝트 완료
 function projectComplete(stars, elapsed) {
@@ -11748,13 +11787,15 @@ function bindEvents() {
     const sb = e.target.closest('.seg button');
     if (sb) {
       const set = sb.parentElement.dataset.set;
-      SAVE[set] = set === 'sound' || set === 'narr' || set === 'netVoice' ? sb.dataset.v === 'true' : set === 'rate' ? parseFloat(sb.dataset.v) : sb.dataset.v;
+      SAVE[set] = set === 'sound' || set === 'narr' || set === 'netVoice' || set === 'openAll' ? sb.dataset.v === 'true' : set === 'rate' ? parseFloat(sb.dataset.v) : sb.dataset.v;
       persist();
       if (set === 'sound' && SAVE.sound) { Sound.unlock(); Sound.play('know'); }
       if ((set === 'rate' || set === 'narr') && SAVE.narr) { Narr.unlock(); sayWord(SCENES[0].words[0], wordRate()).catch(() => { }); }
       renderHome();
       return;
     }
+    const go = e.target.closest('[data-go]');
+    if (go) { Sound.unlock(); Sound.play('tap'); openMission(go.dataset.go, go.dataset.key); return; }
     const mc = e.target.closest('.mcard');
     if (mc) {
       Sound.unlock();
