@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking low since 38판, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 42 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 43 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -570,12 +570,13 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
 });
 
-// 42판 (2026-12-30): 41판 판정 3/4 — 성격 뜻 낱말은 사람을 꾸미는 본보기로, 성격과 다르게 행동하면 까닭 먼저 (있던 성격 줄 하나만 고침)
-test('story server v42: personality words describe a person, and acting against them needs a reason first', async () => {
+// 42·43판 (2026-12-30): 41판 판정 3/5 — 사용자: 수학 시간은 인격체가 아니라서 게으를 수 없다. 성격 뜻 낱말은 제목에서도 사람만 꾸며요,
+// 성격과 다르게 행동하면 까닭 먼저 (있던 성격 줄 하나만 고침)
+test('story server v43: personality words describe only a person (titles too), and acting against them needs a reason first', async () => {
   const w = await load();
   const g = w._.grouper(4, true), rules = g.slice(g.indexOf('story 쓰는 법'), g.indexOf('- 좋은 이야기'));
-  assert.match(rules, /- 성격 뜻 낱말은 '씩씩한 민지는', '민지는 씩씩한 아이라서', '엄마는 씩씩한 사람이라'처럼 사람을 꾸며 써요/);
-  assert.match(rules, /'씩씩한 나머지'나 '씩씩한 눈으로'처럼 쓰지 않아요/);
+  assert.match(rules, /- 성격은 사람만 가질 수 있어요\. 그래서 성격 뜻 낱말은 제목에서도 '씩씩한 민지', '씩씩한 아이라서', '씩씩한 사람이라'처럼 사람을 꾸며 써요/);
+  assert.match(rules, /'씩씩한 수업 시간', '씩씩한 눈으로', '씩씩한 나머지'처럼 쓰지 않아요/);
   assert.match(rules, /그 성격과 다르게 행동하게 되면 마음이 바뀐 까닭을 먼저 써요/);
   // 41판에서 배운 것: 점검표 조건은 늘리지 않아요 (5개 그대로)
   const check = w._.groupAsk(DECK.slice(0, 8), null, null, 4, false, true).split('답하기 전에')[1];
