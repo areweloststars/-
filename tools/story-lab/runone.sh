@@ -1,7 +1,9 @@
 #!/bin/bash
 # 저장소의 이야기 서버(지금 판)를 시험 서버(wg-story-lab)에 올려 Qwen 3.8 27B 생각 보통으로 한 판만 받고, 시험 서버를 지워요.
 # (2026-12-17: 예전 scratch의 runone.sh를 저장소로 옮겼어요. 컨테이너가 바뀌면 scratch가 사라져요)
-# 쓰기: HOURS=<오늘 오전 9시부터 지난 시간> bash tools/story-lab/runone.sh <이름>   (예: v34-1, 백그라운드로 45분까지)
+# 쓰기: bash tools/story-lab/runone.sh <이름>   (예: v45-1, 백그라운드로 45분까지)
+# - HOURS: 쓴 양을 셀 지난 시간 (기본 24). 2026-12-31: 무료 한도는 오전 9시에 새로 차지 않고 지난 24시간 합으로 막혔어요
+#   (12-30 밤 6,522 + 12-31 오전 4,394 = 10,916에서 4006). 늘 24로 두어요.
 # - EXTRA: 아직 사용 기록에 안 나온 양의 어림 (기본 0). 시험을 멈추고 바로 다시 받을 때 써요.
 # - 쓴 양(지난 HOURS 시간)이 MAXUSED(기본 8,000, 2026-12-16 사용자가 정함)를 넘으면 하지 않아요.
 #   WG_BUDGET = 9,500 − 쓴 양: 남은 양을 넘을 수 있으면 시험 도구가 묻지 않고 멈춰요.
@@ -20,8 +22,8 @@ T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 export NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=${NODE_EXTRA_CA_CERTS:-/root/.ccr/ca-bundle.crt} NODE_NO_WARNINGS=1
 API=https://api.cloudflare.com/client/v4; AUTH="Authorization: Bearer ${CF_API_TOKEN:-proxy-injected}"
 V=$(sed -n 's/^const VERSION = \([0-9]*\);.*/\1/p' server/story-worker/worker.mjs); echo "worker v$V"
-u=$(bash tools/finetune/v3/cf-usage.sh "${HOURS:-26}" 2>/dev/null | sed -n 's/.*합: 약 \([0-9,]*\).*/\1/p' | tr -d ',')
-echo "지난 ${HOURS:-26}시간 사용: ${u:-?} Neuron (한도를 넘기지 않은 다음 날은 오전 9시부터 센 시간을 HOURS로)"
+u=$(bash tools/finetune/v3/cf-usage.sh "${HOURS:-24}" 2>/dev/null | sed -n 's/.*합: 약 \([0-9,]*\).*/\1/p' | tr -d ',')
+echo "지난 ${HOURS:-24}시간 사용: ${u:-?} Neuron (무료 한도는 지난 24시간 합)"
 LIMIT=${MAXUSED:-8000}
 { [ -n "$u" ] && [ "$u" -le "$LIMIT" ]; } || { echo "STOP: 쓴 양이 $LIMIT을 넘었거나 알 수 없어서 이번에는 하지 않아요"; echo DONE; exit 0; }
 # EXTRA (2026-12-30): 방금 멈춘 시험처럼 아직 사용 기록에 안 나온 양의 어림 (기록은 몇 분 늦게 들어와요)
