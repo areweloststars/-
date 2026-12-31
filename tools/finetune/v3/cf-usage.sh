@@ -6,7 +6,13 @@
 set -euo pipefail
 H=${1:-48}
 API=https://api.cloudflare.com/client/v4; AUTH="Authorization: Bearer ${CF_API_TOKEN:-proxy-injected}"
-ACC=$(curl -sS --max-time 30 -H "$AUTH" "$API/accounts" | python3 -c "import sys,json;r=json.load(sys.stdin).get('result') or [];print(r[0]['id'] if len(r)==1 else '')")
+# 2026-12-31: 관리 API가 잠깐 429(요청이 잦음)를 줄 때가 있어요 → 30초씩 네 번까지 기다렸다 다시 물어요
+ACC=
+for try in 1 2 3 4 5; do
+  ACC=$(curl -sS --max-time 30 -H "$AUTH" "$API/accounts" | python3 -c "import sys,json;r=json.load(sys.stdin).get('result') or [];print(r[0]['id'] if len(r)==1 else '')" || true)
+  [ -n "$ACC" ] && break
+  [ "$try" -lt 5 ] && sleep 30
+done
 [ -n "$ACC" ] || { echo "계정을 찾지 못했어요 (토큰을 확인해 주세요)"; exit 1; }
 BODY=$(python3 - "$ACC" "$H" <<'PY'
 import json, sys, datetime as dt
