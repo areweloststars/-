@@ -72,7 +72,7 @@ function client({ api, token, W, rescue = true, keepThinking = 2, budget = Infin
   const over = (model, inTok, outTok) => spent + worst(model, inTok, outTok) > budget;
   const stopBudget = (what, extra) => Object.assign(new Error(`하루 무료 한도를 지키려고 ${what} (이번 실행 ${Math.round(spent)} Neuron, 쓸 수 있는 것 ${Math.round(budget)})`), { stop: true, budget: true }, extra);
   // 답 글이 쓸모없는지: 이야기는 서버의 broken, 묶음은 JSON에 groups가 없으면
-  const useless = (route, t) => (route === '/group' ? !((W.parseJSON(t) || {}).groups || []).length : W.broken(t));
+  const useless = (route, t) => (route === '/group' ? !(((W.groupsOf || W.parseJSON)(t) || {}).groups || []).length : W.broken(t));
   async function postOnce(route, body) {
     const t0 = Date.now();
     const r = await fetch(api + route, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token }, body: JSON.stringify(body) });

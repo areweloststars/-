@@ -71,7 +71,7 @@ const ORIGINS = ['https://areweloststars.github.io'];
 const MAX_BODY = { '/story': 65536, '/fix': 16384, '/group': 65536 }; // 생각 메모(notes)·묶음 초안(draft)·장면(scene)이 있을 때만 크게
 const WORDS_ONLY = { '/story': 2048, '/group': 6144 }; // 그것들이 없으면 단어 글자뿐이라 작아요 (/group은 단어 40개까지)
 const MAX_OUT = 4000;
-const VERSION = 44;
+const VERSION = 45;
 
 // ---- 규칙 글 ----
 // 앱 점검기(check.cjs, 게임의 aiLineWhy·aiMark)와 같은 규칙을 사람 말로 적었어요.
@@ -250,6 +250,8 @@ const SIZES = [4, 6];
 // 스토리가 말이 되는지, 단어가 자연스럽게 어울리는 맥락인지, 단어가 쓰인 문장 사이에 개연성이 있는지 검토할 수 없다" → 고르는 화면에 이야기 전체를 보여 줘요
 // 21판 (2026-11-19): 20판 후보 14편이 거의 다 "민지는 ~했어요"를 늘어놓기만 했어요 (앞 일 때문에 다음 일이 생기지 않음).
 // → 묶음마다 problem(바람·생긴 문제)을 먼저 쓰고, 문장마다 앞 문장이 까닭이 되게, 다른 사람이 움직여 다음 일이 생기게. 좋은 예·나쁜 예는 시험 단어가 아닌 낱말로.
+// 45판 (2026-12-31): 44판 시험에서 네 번 모두 답이 왔는데 둘을 못 읽었어요 — AI가 맨 끝 ']}'를 빠뜨렸어요 (이야기 한 편인데 답 꼴이 groups 목록 모양이라 괄호가 겹쳤어요).
+// → 답 꼴을 이야기 한 편짜리 JSON 하나로 (groups 없이), parseJSON은 끝 괄호가 빠지면 채워 읽고, groupsOf가 두 꼴을 모두 묶음 목록으로 읽어요. 규칙은 그대로예요
 // 44판 (2026-12-30 밤): 사용자 판정 43판 2/4 (별로 2 '취소된 여행', 3 '게으른 민지의 숙제', 메모 없음). 판정한 25편을 견줘 보니
 // 8단어씩 잘라 두면 좋았던 묶음(35·36판 좋아 12편 가운데 10편)을 만들 수 없고, 남은 단어끼리 억지로 둘째 이야기를 썼어요
 // (43판 생각 글: '이 넷은 한 장면에 자연스럽게 안 어울린다'고 쓰고도 씀). → 단어를 모두 보여 주고 한 번에 가장 잘 어울리는 4개로 이야기 한 편만.
@@ -318,7 +320,7 @@ const SIZES = [4, 6];
 // 실제로 일어날 법한 일, 주어·서술어가 맞는 말, 첫 문장 단순·나오는 사람 최소. 보기 말은 시험 단어가 아닌 낱말 (소풍·재판·과자)
 // 24판 (2026-11-28): 사용자 판정 메모(11-27)로 — 잇는 말은 정말 까닭일 때만, 이름 있는 인물은 주인공 한 명, 뜻 낱말은 상황에 맞게·어색한 말 조합 없이,
 // 필요 없는 문장 빼기, 갑자기 풀리지 않게. 보기 말은 시험 단어가 아닌 낱말로 (명령했어요·똑똑한 하루)
-const STORY_IN_GROUP = `{"groups": [{"scene": "장면 한 문장", "problem": "주인공이 바라는 것이나 생긴 문제 한 문장", "title": "이야기 제목 (12자 안)", "story": ["이야기 문장", "이야기 문장"], "words": [{"word": "영어 단어", "event": "story 안에서 그 단어가 쓰인 문장 그대로"}]}]}
+const STORY_IN_GROUP = `{"scene": "장면 한 문장", "problem": "주인공이 바라는 것이나 생긴 문제 한 문장", "title": "이야기 제목 (12자 안)", "story": ["이야기 문장", "이야기 문장"], "words": [{"word": "영어 단어", "event": "story 안에서 그 단어가 쓰인 문장 그대로"}]}
 story 쓰는 법 (읽는 사람이 이 이야기만 보고 골라요):
 - 먼저 problem(주인공이 바라는 것이나 주인공에게 생긴 문제 하나)을 정해요. 이야기는 그 문제가 생기고 풀려 가는 길이에요.
 - 첫 문장은 누가 어디서 무엇을 하다가 무슨 일이 생겼는지, 끝 문장은 문제가 어떻게 끝났는지예요. 첫 문장과 끝 문장에는 단어를 쓰지 않아요.
@@ -367,7 +369,7 @@ const ONE_STORY = `너는 한국 어린이가 영어 단어를 외우는 그림 
 - 네 단어 모두 받은 뜻 그대로 그 일에 꼭 맞아야 해요. 실제로 잘 일어나지 않는 일을 지어내거나 안 맞는 단어를 끼우지 않아요.
 - 고르지 않은 단어는 다음에 다른 이야기로 써요. 어려운 단어를 일부러 넣지 않고, 남은 단어로 묶음을 더 만들지 않아요.
 - 단어장에 없는 단어를 더하지 않아요. 한국어만 써요 (한자를 섞지 않아요).
-답 꼴: JSON 하나만 써요 (다른 말이나 \`\`\` 표시는 쓰지 않아요). groups에는 묶음 하나만 넣어요.
+답 꼴: 이야기 한 편을 JSON 하나로 써요 (다른 말이나 \`\`\` 표시는 쓰지 않아요). words에는 고른 단어 4개를 모두 넣어요.
 ${STORY_IN_GROUP}`;
 const grouper = (size = 6, story = false) => story && size === 4 ? ONE_STORY : `너는 한국 어린이가 영어 단어를 외우는 그림 이야기 게임의 기획자예요.
 단어장(영어 단어와 받은 뜻)을 받으면 단어를 ${size}개씩 묶어요. 묶음 하나가 이야기 한 편이 돼요.
@@ -650,7 +652,23 @@ function parseJSON(t) {
   if (a < 0 || b <= a) return null;
   const body = s.slice(a, b + 1);
   for (const c of [body, body.replace(/,\s*([}\]])/g, '$1')]) { try { return JSON.parse(c); } catch { /* 다음 */ } }
+  // 45판: 글은 다 썼는데 맨 끝 괄호만 빠뜨린 답 (44판 시험의 네 답 가운데 둘) → 열린 괄호를 차례로 닫아 읽어요 (셋까지만)
+  const open = [];
+  let str = false, back = false;
+  for (const ch of body) {
+    if (str) { if (back) back = false; else if (ch === '\\') back = true; else if (ch === '"') str = false; continue; }
+    if (ch === '"') str = true;
+    else if (ch === '{' || ch === '[') open.push(ch);
+    else if (ch === '}' || ch === ']') { if (open.pop() !== (ch === '}' ? '{' : '[')) return null; }
+  }
+  if (!str && open.length && open.length <= 3) { try { return JSON.parse(body + open.reverse().map(c => (c === '{' ? '}' : ']')).join('')); } catch { /* 못 읽음 */ } }
   return null;
+}
+// 이야기 묶기의 답을 묶음 목록으로: 45판부터 이야기 한 편짜리 JSON 하나({scene, title, story, words}), 그 전에는 {groups: […], leftover: […]}
+function groupsOf(t) {
+  const j = parseJSON(t);
+  if (!j || typeof j !== 'object' || Array.isArray(j)) return null;
+  return !Array.isArray(j.groups) && Array.isArray(j.story) && Array.isArray(j.words) ? { groups: [j], leftover: [] } : j;
 }
 function jsonFrom(r) {
   const o = r && r.response;
@@ -871,5 +889,5 @@ async function handle(req, env) {
 // _ 는 시험(app/tests/server.test.cjs)·PLAYGROUND.md 만들기용이에요
 export default {
   fetch: handle,
-  _: { RULES, ask, readWords, readBody, textOf, clean, shapeOf, thinking, parseJSON, storyText, broken, untag, streamInput, MAX_NOTES, STYLES, GROUPER, grouper, SIZES, groupAsk, THINK_SHORT, storyRules, EXAMPLE_SIMPLE_TEXT, writerSystem, roleSystem, EDITOR, FIXER, PLANNER, EXAMPLE_TEXT, STORY_SCHEMA, PLAN_SCHEMA, MODELS, ORIGINS, VERSION }
+  _: { RULES, ask, readWords, readBody, textOf, clean, shapeOf, thinking, parseJSON, groupsOf, storyText, broken, untag, streamInput, MAX_NOTES, STYLES, GROUPER, grouper, SIZES, groupAsk, THINK_SHORT, storyRules, EXAMPLE_SIMPLE_TEXT, writerSystem, roleSystem, EDITOR, FIXER, PLANNER, EXAMPLE_TEXT, STORY_SCHEMA, PLAN_SCHEMA, MODELS, ORIGINS, VERSION }
 };

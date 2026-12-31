@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking low since 38판, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 44 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 45 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -570,12 +570,30 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
 });
 
+// 45판 (2026-12-31): 끝 괄호를 빠뜨린 답도 읽고, 이야기 한 편 꼴과 옛 묶음 목록 꼴을 모두 읽어요
+test('story server v45: answers with the last brackets missing are still read; one-story and group-list answers both work', async () => {
+  const { parseJSON, groupsOf } = (await load())._;
+  const one = '{"scene":"s","title":"t","story":["민지는 \\"안녕\\" 했어요.","끝이에요."],"words":[{"word":"spill","event":"e"},{"word":"hide","event":"e"}]}';
+  assert.equal(groupsOf(one).groups.length, 1);
+  assert.equal(groupsOf('{"groups":[' + one + '],"leftover":["sing"]}').leftover[0], 'sing');
+  // 44판 시험에서 나온 꼴: 맨 끝 ]} 가 빠짐
+  assert.equal(groupsOf('{"groups":[' + one).groups[0].words.length, 2);
+  assert.equal(groupsOf('```json\n{"groups":[' + one + '\n```').groups[0].title, 't');
+  // 문장 가운데서 끊긴 답·엉뚱한 괄호는 읽지 않아요
+  assert.equal(parseJSON('{"story":["민지는 갔'), null);
+  assert.equal(parseJSON('{"a":[1}'), null);
+  assert.equal(groupsOf('이야기를 못 썼어요'), null);
+});
+
 // 44판 (2026-12-30): 43판 판정 2/4 — 단어를 모두 보여 주고 가장 잘 어울리는 4개로 이야기 한 편만. leftover는 없고, 점검표는 5개 그대로
 test('story server v44: a story ask picks the best four words for one group and one story', async () => {
   const w = await load();
   const g = w._.grouper(4, true);
   assert.match(g, /한 가지 일에 가장 잘 어울리는 단어 4개만 골라 묶음 하나를 만들고, 이야기 한 편을 써요/);
-  assert.match(g, /groups에는 묶음 하나만 넣어요/);
+  // 45판: 이야기 한 편짜리 JSON 하나 (groups 목록이면 맨 끝 괄호를 자주 빠뜨렸어요)
+  assert.match(g, /이야기 한 편을 JSON 하나로 써요/);
+  assert.match(g, /words에는 고른 단어 4개를 모두 넣어요/);
+  assert.ok(!/"groups"/.test(g));
   assert.match(g, /어려운 단어를 일부러 넣지 않고, 남은 단어로 묶음을 더 만들지 않아요/);
   assert.ok(!/leftover/.test(g) && !/leftover/.test(w._.groupAsk(DECK, null, null, 4, false, true)), 'leftover 없음');
   assert.ok(g.includes('```'), '답 꼴의 ``` 표시 금지 글이 그대로');

@@ -38,7 +38,7 @@ LAB="https://wg-story-lab.$SUB.workers.dev"
 ok=0; for i in $(seq 1 15); do sleep 10; R=$(curl -sS --max-time 20 "$LAB/?t=$RANDOM" 2>/dev/null); case "$R" in *"\"v\":$V"*) echo "시험 서버: $R"; ok=1; break;; esac; done
 if [ $ok = 1 ]; then
   t0=$(date +%s); echo "== $NAME start $(date -u +%H:%M:%S)"
-  WG_STORY="$LAB" WG_TOKEN="$(cat "$T/lab.token")" node tools/finetune/v3/eval-group.cjs "$NAME" --sets=6,7,8,9,10 --size=4 --model=@cf/qwen/qwen3.8-27b --effort="${EFFORT:-low}" $([ "${ONE:-1}" = 1 ] && echo "--one --asks=${ASKS:-6}" || echo "--chunk=${CHUNK:-8}") $([ "${ONCE:-1}" = 1 ] && echo --once) --story --stories=0 \
+  WG_STORY="$LAB" WG_TOKEN="$(cat "$T/lab.token")" node tools/finetune/v3/eval-group.cjs "$NAME" --sets=6,7,8,9,10 --size=4 --model=@cf/qwen/qwen3.8-27b --effort="${EFFORT:-low}" $([ "${ONE:-1}" = 1 ] && echo "--one --asks=${ASKS:-6} --without=${WITHOUT:-}" || echo "--chunk=${CHUNK:-8}") $([ "${ONCE:-1}" = 1 ] && echo --once) --story --stories=0 \
     --title="단어장 B (시험 묶음 6~10, 31단어) · $NAME (서버 ${V}판, Qwen 3.8 27B 생각 ${EFFORT:-low}, $([ "${ONE:-1}" = 1 ] && echo '한 번에 한 편' || echo "${CHUNK:-8}단어씩"))" > "tools/story-lab/$NAME.log" 2>&1
   echo "== $NAME end $(( $(date +%s) - t0 ))s: $(tail -1 "tools/story-lab/grp-$NAME.txt" 2>/dev/null)"
 else echo "시험 서버가 안 떠요"; fi

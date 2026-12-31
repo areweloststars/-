@@ -36,6 +36,8 @@ const CHUNK = Number(arg('chunk', 0)) || 0;
 const ONCE = !!arg('once');
 // --one (2026-12-30, 서버 44판): 남은 단어를 모두 보여 주고 한 번에 묶음 하나·이야기 한 편만. 쓴 단어를 빼고 다시 물어요 (--asks번까지, 기본 6)
 const ONE = !!arg('one'), ASKS = Number(arg('asks', 6)) || 6;
+// --without=word,word (2026-12-31): 이미 이야기에 쓴 단어를 빼고 시작해요 (멈춘 시험을 이어 받을 때)
+const WITHOUT = new Set(String(arg('without', '')).split(',').map(x => x.trim().toLowerCase()).filter(Boolean));
 const chunksOf = (list, size) => { const n = Math.max(1, Math.round(list.length / size)), out = []; for (let i = 0; i < n; i++) out.push(list.slice(Math.round(i * list.length / n), Math.round((i + 1) * list.length / n))); return out; };
 const POOL = String(arg('pool', '')).split(',').filter(Boolean);
 // --examples=four-b:1.2.5,rev-b:2.3.4.7,real-a: (2026-11-16 시험): 다른 단어장에서 사용자가 판정한 묶음을 본보기로 함께 보내요.
@@ -149,7 +151,7 @@ async function main() {
       let g1;
       if (ONE && STORYG) {
         const groups = [], raws = [], thinks = [];
-        let rest = WORDS.slice(), fails = 0, half = false;
+        let rest = WORDS.filter(w => !WITHOUT.has(w[0].toLowerCase())), fails = 0, half = false;
         for (let k = 1; k <= ASKS; k++) {
           // 답을 못 받으면 같은 것을 다시 묻지 않고, 다음 한 번만 남은 단어의 뒤쪽 절반을 보여 줘요. 두 번 못 받으면 멈춰요
           const show = half ? rest.slice(Math.floor(rest.length / 2)) : rest, t0 = Date.now(), label = `이야기 ${k}/${ASKS}`;
@@ -160,7 +162,7 @@ async function main() {
             const body = { words: show, model: MODEL, effort: EFFORT, ...STREAM, size: 4, story: true };
             try { x = await ask('/group', body, label); }
             catch (e) { if (e.stop || !/서버 (404|5\d\d)/.test(String(e.message))) throw e; say(`(${label}: ${String(e.message).slice(0, 60)} → 20초 뒤 한 번 더)`); await new Promise(r => setTimeout(r, 20000)); x = await ask('/group', body, label); }
-            const g = ((W.parseJSON(x.text) || {}).groups || [])[0], inList = new Set(show.map(w => w[0].toLowerCase()));
+            const g = (((W.groupsOf || W.parseJSON)(x.text) || {}).groups || [])[0], inList = new Set(show.map(w => w[0].toLowerCase()));
             const used = new Set((g && Array.isArray(g.words) ? g.words : []).map(y => String((y && (y.word ?? y)) || '').trim().toLowerCase()).filter(w => inList.has(w)));
             if (used.size < 4) throw new Error(`단어 ${used.size}개짜리 묶음`);
             groups.push(g); raws.push(x.text); thinks.push(x.reasoning);
