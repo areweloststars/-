@@ -14,15 +14,16 @@ const SV_KEY = 'wg-srv', SV_ASKS = 6, SV_FIRST = 6, SV_MIN = 8, SV_SHOW = 40, SV
 // 다음 묻기가 한도(여유 500)를 넘을 수 있으면 묻지 않고 멈춰요. SV_WORST: 한 번의 최악 값 (글자 1만 2천 × Qwen 290,909/백만 + 입력)
 const SV_USE_KEY = 'wg-srv-use', SV_LIMIT = 9500, SV_WORST = 3600, SV_H24 = 24 * 3600e3;
 const SRV = { cands: [], picked: new Set(), rows: null, form: false, note: '', neurons: 0 };
-// 이 기기에서 지난 24시간 동안 쓴 양: [[언제, Neuron], …]
+// 이 기기에서 지난 24시간 동안 쓴 양: [[언제, Neuron], …]. 저장 공간이 없어 적지 못하면 이번 화면에서는 svMem으로 세요
+let svMem = null;
 function svUse() {
   const now = Date.now();
   let list = [];
-  try { list = JSON.parse(localStorage.getItem(SV_USE_KEY) || '[]'); } catch (e) { /* 새로 */ }
+  try { list = svMem || JSON.parse(localStorage.getItem(SV_USE_KEY) || '[]'); } catch (e) { /* 새로 */ }
   list = (Array.isArray(list) ? list : []).filter(x => Array.isArray(x) && x[0] <= now && now - x[0] < SV_H24 && x[1] > 0);
   return { list, neurons: list.reduce((n, x) => n + x[1], 0) };
 }
-function svUseAdd(n) { if (!(+n > 0)) return; const { list } = svUse(); list.push([Date.now(), +n]); try { localStorage.setItem(SV_USE_KEY, JSON.stringify(list)); } catch (e) { /* 저장 못 해도 이번 화면에서는 SRV로 세요 */ } }
+function svUseAdd(n) { if (!(+n > 0)) return; const { list } = svUse(); list.push([Date.now(), +n]); try { localStorage.setItem(SV_USE_KEY, JSON.stringify(list)); svMem = null; } catch (e) { svMem = list; } }
 // 언제 다시 물을 수 있는지: 오래된 것부터 24시간이 지나면 빠져요
 function svFreeAt() {
   const { list, neurons } = svUse();
@@ -32,8 +33,14 @@ function svFreeAt() {
 }
 // '내일 오후 3시 20분' (10분 단위로 올려요)
 function svWhen(t) {
-  const d = new Date(Math.ceil(t / 6e5) * 6e5), h = d.getHours(), m = d.getMinutes();
-  return `${d.toDateString() === new Date().toDateString() ? '오늘' : '내일'} ${h < 12 ? '오전' : '오후'} ${h % 12 || 12}시${m ? ` ${m}분` : ''}`;
+  const d = new Date(Math.ceil(t / 6e5) * 6e5), h = d.getHours(), m = d.getMinutes(), now = new Date();
+  const days = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  return `${['오늘', '내일', '모레'][days] || `${d.getMonth() + 1}월 ${d.getDate()}일`} ${h < 12 ? '오전' : '오후'} ${h % 12 || 12}시${m ? ` ${m}분` : ''}`;
+}
+// 지금 물어도 되는지: 다음 묻기가 무료 한도를 넘을 수 있으면 까닭 글, 괜찮으면 ''
+function svLimit() {
+  const used = svUse().neurons;
+  return used + SV_WORST > SV_LIMIT ? `이야기 서버 무료 한도에 거의 닿아서 멈췄어요 (지난 24시간 동안 이 기기에서 쓴 양 약 ${Math.round(used).toLocaleString()} / 10,000). ${svWhen(svFreeAt())} 뒤에 이어서 해 주세요.` : '';
 }
 // 흘려 받기 끝의 usage: Cloudflare가 센 neurons가 오면 그것, 없으면 토큰으로 어림 (Qwen 3.8 값). 5분에 끊긴 단계는 usage가 없고 값도 0이에요
 const svNeurons = u => (!u ? 0 : u.neurons != null ? +u.neurons || 0 : ((+u.prompt_tokens || 0) * 40909 + (+u.completion_tokens || 0) * 290909) / 1e6);
@@ -93,8 +100,7 @@ const svUseless = (route, t) => !svGroups(t).length;
 // 한 번 묻기. 답이 비면(120초에서 끊김) cut 오류에 그때까지의 생각 글을 실어요
 async function svPost(route, body, signal) {
   const c = svConf(); if (!c) throw { text: '이야기 서버 주소와 열쇠를 먼저 넣어 주세요.' };
-  const used = svUse().neurons;
-  if (used + SV_WORST > SV_LIMIT) throw { stop: true, text: `이야기 서버 무료 한도에 거의 닿아서 멈췄어요 (지난 24시간 동안 이 기기에서 쓴 양 약 ${Math.round(used).toLocaleString()} / 10,000). ${svWhen(svFreeAt())} 뒤에 이어서 해 주세요.` };
+  const lim = svLimit(); if (lim) throw { stop: true, text: lim };
   let r;
   try { r = await fetch(c.api + route, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + c.token }, body: JSON.stringify(body), signal }); }
   catch (e) { if (signal && signal.aborted) throw { code: 'cancelled' }; throw { net: true, text: '이야기 서버에 연결하지 못했어요. 인터넷과 서버 주소를 확인해 주세요.' }; }
@@ -138,7 +144,15 @@ async function svAsk(route, body, signal) {
     }
   }
 }
-const svWordsOf = rows0 => rows0.map(r => [r.en, r.ko, r.pos]);
+// 서버가 받는 꼴로 (worker.mjs의 EN·KO와 같아요): 뜻이 30자를 넘으면 쉼표에서 잘라 앞의 뜻만 보내요.
+// 영어에 다른 글자(é, 괄호 등)가 있으면 null → 묻지 않고 이야기 없이 넣어요. 한 단어라도 어긋나면 서버가 단어장 전체를 거절해요
+function svSend(r) {
+  const en = String(r.en || '').trim(), all = String(r.ko || '').replace(/[{}|<>\n\r\t]/g, ' ').replace(/\s+/g, ' ').trim();
+  let ko = '';
+  for (const p of all.split(/\s*[,;，·]\s*/)) { const t = ko ? `${ko}, ${p}` : p; if (t.length > 30) break; ko = t; }
+  ko = (ko || all.slice(0, 30)).trim();
+  return /^[A-Za-z][A-Za-z '’.-]{0,39}$/.test(en) && ko ? [en, ko, /^[a-z]{0,6}$/.test(r.pos || '') ? r.pos || '' : ''] : null;
+}
 const SV_FOREIGN = /[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF]/;
 // 답의 묶음 읽기: 이 단어장 단어만, 한 묶음에 4~5개, 이야기(story)에 단어가 모두 들어간 것만 후보로.
 // 이야기 줄에는 앱이 {영어|뜻 말} 표시를 붙여요 (svRetag). rows: 영어 → {en, ko, pos}
@@ -164,24 +178,28 @@ function svReadGroups(groups, byLow, rows) {
 // 같은 후보인지: 같은 단어라도 이야기가 다르면 다른 후보예요 (앞 이야기가 마음에 안 들어 다시 받을 때)
 const svKeyOf = g => g.words.map(w => w.toLowerCase()).sort().join(',') + '|' + g.lines.join(' ');
 const svShuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-// 단어 n개면 몇 번까지 묻는지 (한 번에 4개씩 써요)
+// 단어 n개면 이야기가 몇 편 나올지 (한 편에 4개씩, SV_ASKS편까지)
 function svPlan(n) { let c = 0; while (c < SV_ASKS && n >= (c ? SV_MIN : SV_FIRST)) { c++; n -= 4; } return c; }
 // 이야기를 더 받을 단어: 고른 이야기에 들어가지 않은 단어
 function svRest(rows0) {
   const used = new Set(); for (const i of SRV.picked) for (const w of (SRV.cands[i] || { words: [] }).words) used.add(w);
-  return rows0.filter(r => !used.has(r.en));
+  return rows0.filter(r => !used.has(r.en) && svSend(r));
 }
-// 이야기 모으기: 남은 단어를 모두 보여 주고 한 편 → 쓴 단어를 빼고 다시. 답을 못 받으면 다음 한 번만 남은 단어의 뒤쪽 절반을 보여 주고, 두 번 못 받으면 멈춰요
+// 이야기 모으기: 남은 단어를 모두 보여 주고 한 편 → 쓴 단어를 빼고 다시. 답을 못 받으면 다음 한 번만 남은 단어의 뒤쪽 절반(8개 이상)을 보여 주고,
+// 두 번 못 받거나 보여 줄 단어가 앞과 똑같으면 멈춰요 (같은 것을 다시 묻지 않아요)
 async function svCollect() {
   const nm = $('#mkname'); if (nm) MK.name = nm.value;
   const rows0 = mkValidRows();
   if (rows0.length < SV_FIRST || rows0.length > MK_MAX) { MK.err = rows0.length < SV_FIRST ? `이야기 서버로 만들려면 단어가 ${SV_FIRST}개 이상 필요해요.` : `${MK_MAX}단어까지만 만들 수 있어요.`; renderMake(); return; }
   if (!svConf()) { SRV.form = true; renderMake(); return; }
+  // 한도에 닿았으면 받아 둔 이야기를 그대로 두고 알려만 줘요
+  const lim = svLimit();
+  if (lim) { if (MK.step === 'srvpick') SRV.note = lim; else MK.err = lim; renderMake(); return; }
   const fresh = !SRV.rows || SRV.rows.map(r => r.en + '|' + r.ko).join('\n') !== rows0.map(r => r.en + '|' + r.ko).join('\n');
   if (fresh) { SRV.cands = []; SRV.picked = new Set(); SRV.neurons = 0; }
   SRV.rows = rows0; SRV.note = '';
-  const byLow = Object.create(null), rows = Object.create(null); for (const r of rows0) { byLow[r.en.toLowerCase()] = r.en; rows[r.en] = r; }
-  let rest = svShuffle(svRest(rows0)), fails = 0, half = false;
+  const rows = Object.create(null); for (const r of rows0) rows[r.en] = r;
+  let rest = svShuffle(svRest(rows0)), fails = 0, half = false, done = 0;
   const all = svPlan(rest.length);
   if (!all) { toast('고르지 않은 단어가 적어서 이야기를 더 만들 수 없어요'); return; }
   const ctl = MK.ctl = new AbortController();
@@ -189,27 +207,33 @@ async function svCollect() {
   const have = new Set(SRV.cands.map(svKeyOf));
   try {
     wakeHold('make');
-    for (let k = 1; k <= all; k++) {
-      const show = (half ? rest.slice(Math.floor(rest.length / 2)) : rest).slice(0, SV_SHOW);
+    for (let k = 1; k <= SV_ASKS; k++) {
+      const n = Math.max(SV_MIN, Math.ceil(rest.length / 2));
+      if (half && n >= rest.length) break;
+      const show = (half ? rest.slice(-n) : rest).slice(0, SV_SHOW);
       half = false;
       if (show.length < (k > 1 ? SV_MIN : SV_FIRST)) break;
-      const li = mkLog(`이야기 쓰는 중 (${k}/${all})`);
+      const label = `${done + 1}/${all}`, li = mkLog(`이야기 쓰는 중 (${label})`);
       try {
-        const x = await svAsk('/group', { words: svWordsOf(show), effort: SV_EFFORT, stream: true, size: 4, story: true }, ctl.signal);
+        const x = await svAsk('/group', { words: show.map(svSend), effort: SV_EFFORT, stream: true, size: 4, story: true }, ctl.signal);
+        // 이번에 보여 준 단어로 쓴 이야기만 받아요 (앞에서 쓴 단어를 다시 쓴 답은 쓸모없는 답이에요)
+        const byLow = Object.create(null); for (const r of show) byLow[r.en.toLowerCase()] = r.en;
         const got = svReadGroups(svGroups(x.text), byLow, rows);
         if (!got.length) throw { text: '게임에 넣을 수 없는 이야기예요.', part: true };
         const used = new Set(got.flatMap(g => g.words));
         for (const g of got) { const key = svKeyOf(g); if (!have.has(key)) { have.add(key); SRV.cands.push(g); } }
-        rest = rest.filter(r => !used.has(r.en));
-        mkLogSet(li, 'ok', `이야기 ${k}/${all}: ${got.map(g => `‘${g.title}’ (${g.words.join(' · ')})`).join(', ')}`);
+        rest = rest.filter(r => !used.has(r.en)); done++;
+        mkLogSet(li, 'ok', `이야기 ${label}: ${got.map(g => `‘${g.title}’ (${g.words.join(' · ')})`).join(', ')}`);
       } catch (e) {
-        if (e && (e.code === 'cancelled' || e.stop || e.auth || e.net)) { mkLogSet(li, 'warn', `이야기 ${k}/${all}: 멈췄어요`); throw e; }
-        mkLogSet(li, 'warn', `이야기 ${k}/${all}: 이번에는 받지 못했어요`);
+        if (e && (e.code === 'cancelled' || e.stop || e.auth || e.net)) { mkLogSet(li, 'warn', `이야기 ${label}: 멈췄어요`); throw e; }
+        mkLogSet(li, 'warn', `이야기 ${label}: 이번에는 받지 못했어요`);
         if (++fails === 2) break;
         half = true;
       }
     }
     if (!SRV.cands.length) throw { text: '이야기 서버가 쓸 수 있는 이야기를 주지 않았어요. 잠시 뒤에 다시 해 주세요.' };
+    const odd = rows0.filter(r => !svSend(r)).map(r => r.en);
+    SRV.note = [fails ? '답을 받지 못한 이야기가 있어서, 받은 이야기까지 보여 드려요.' : '', odd.length ? `서버로 보낼 수 없는 글자가 있는 단어(${odd.slice(0, 3).join(', ')}${odd.length > 3 ? ` 등 ${odd.length}개` : ''})는 이야기 없이 넣어요.` : ''].filter(Boolean).join(' ');
     MK.step = 'srvpick';
   } catch (e) {
     const why = e && e.code === 'cancelled' ? '만들기를 멈췄어요.' : (e && e.text) || '이야기 서버에서 오류가 났어요.';

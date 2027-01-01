@@ -102,7 +102,7 @@ test('한 편씩 묻기: 맨 끝 괄호가 빠진 답도 읽고, 단어가 40개
   await wait(a.p, `MK.step === 'srvpick'`);
   assert.strictEqual(a.p.json(`SRV.cands.length`), 1);
   a.p.close();
-  const many = MANY.concat(Array.from({ length: 32 }, (_, i) => [`word${i}`, `뜻${i}`]));
+  const many = MANY.concat(Array.from({ length: 32 }, (_, i) => ['word' + 'abcdefghij'[i % 10] + 'klmn'[Math.floor(i / 10)], `뜻${i}`]));
   const b = setup([{ content: '', reasoning: '생각만' }], many);
   b.p.run(`svCollect()`);
   await wait(b.p, `MK.step === 'review'`);
@@ -118,14 +118,67 @@ test('답을 못 받으면: 다시 묻지 않고 다음 한 번은 남은 단어
   assert.ok(calls.every(c => !('notes' in c.body)));
   assert.ok(p.run(`MK.err`).includes('쓸 수 있는 이야기를 주지 않았어요'));
   p.close();
-  // 한 번 못 받아도 다음 묻기로 이어 가요
-  const b = setup([{ content: ONE_KITCHEN }, { status: 502 }, { content: ONE_TRIP }], MANY);
-  b.p.run(`Math.random = () => 0.999`); // 섞기가 차례를 바꾸지 않게 → 남은 단어의 뒤쪽 절반을 미리 알 수 있어요
+  // 한 번 못 받아도 다음 묻기로 이어 가요: 18 → (못 받음) 절반 9 → 14. 받지 못한 이야기가 있었다고 알려 줘요
+  const b = setup([{ status: 502 }, { content: ONE_KITCHEN }, { content: ONE_TRIP }, { content: ONE_TRIP }], MANY); // 끝은 이미 쓴 단어로 쓴 답 → 쓸모없는 답
+  b.p.run(`Math.random = () => 0.999`); // 섞기가 차례를 바꾸지 않게 → 뒤쪽 절반에 무엇이 있는지 정해 둬요
+  b.p.run(`MK.rows = MK.rows.slice(4, 6).concat(MK.rows.slice(7), MK.rows.slice(0, 4), MK.rows.slice(6, 7))`); // 부엌 단어 넷이 뒤쪽에
   b.p.run(`svCollect()`);
   await wait(b.p, `MK.step === 'srvpick'`);
-  assert.strictEqual(b.calls.length, 2); // 18 → 14 → (못 받음) 절반은 7개라 더 묻지 않아요
-  assert.strictEqual(b.p.json(`SRV.cands.length`), 1);
+  assert.deepStrictEqual(b.calls.map(c => c.body.words.length), [18, 9, 14, 10]);
+  assert.ok(['mix', 'taste', 'serve', 'quiet'].every(w => b.calls[1].body.words.some(x => x[0] === w)));
+  assert.deepStrictEqual(b.p.json(`SRV.cands.map(g => g.title)`), ['간식 만들기', '기차 여행']);
+  assert.ok(b.p.run(`SRV.note`).includes('답을 받지 못한 이야기가 있어서'));
   b.p.close();
+  // 단어가 적을 때: 10개면 8개로 한 번 더, 8개면 똑같은 단어라서 더 묻지 않아요
+  for (const [n, want] of [[10, [10, 8]], [8, [8]]]) {
+    const c = setup([{ content: '', reasoning: '생각만' }], MANY.slice(0, n));
+    c.p.run(`svCollect()`);
+    await wait(c.p, `MK.step === 'review'`);
+    assert.deepStrictEqual(c.calls.map(x => x.body.words.length), want);
+    c.p.close();
+  }
+});
+
+// 2027-01-01 검토에서 찾은 것: 서버는 한 단어라도 꼴이 어긋나면 단어장 전체를 거절해요 (영어 40자·뜻 30자)
+test('서버가 받지 않는 단어: 긴 뜻은 쉼표에서 잘라 보내고, 다른 글자가 든 영어는 빼고 물어요', async () => {
+  const LONG = '찾다, 발견하다, 알아내다, 깨닫다, 구하다, 얻다, 판결하다, 느끼다, 생각하다';
+  const list = WORDS.concat([['find', LONG], ['café', '카페'], ['help', '돕다']]);
+  const { p, calls } = setup([{ content: ONE_KITCHEN }, { status: 429 }], list);
+  p.run(`svCollect()`);
+  await wait(p, `MK.step === 'srvpick' || MK.step === 'review'`);
+  const sent = calls[0].body.words, find = sent.find(w => w[0] === 'find');
+  assert.strictEqual(sent.length, 12);
+  assert.ok(!sent.some(w => w[0] === 'café'));
+  assert.ok(find[1].length <= 30 && LONG.startsWith(find[1]) && !/[, ]$/.test(find[1]), find[1]);
+  const m = await import('../../server/story-worker/worker.mjs'), _ = m._ || m.default._;
+  assert.strictEqual(_.readBody('/group', calls[0].body, false).err, undefined); // 진짜 서버의 검사를 통과해요
+  assert.ok(_.readBody('/group', { ...calls[0].body, words: [...sent, ['find it', LONG, 'x']] }, false).err); // 자르지 않으면 서버가 통째로 거절해요
+  p.close();
+});
+
+test('한도에 닿았을 때: 받아 둔 이야기와 고른 것이 지워지지 않아요', async () => {
+  const { p, calls } = setup([{ content: ONE_KITCHEN }, { status: 429 }], MANY);
+  p.run(`svCollect()`);
+  await wait(p, `MK.step === 'srvpick'`);
+  p.document.querySelector('#make .svcand[data-i="0"]').click();
+  p.run(`localStorage.setItem('wg-srv-use', JSON.stringify([[Date.now() - 1000, 7000]]))`);
+  p.run(`MK.step = 'review'; MK.rows[5].ko = '아주 조용한'; renderMake(); svCollect()`);
+  assert.strictEqual(calls.length, 2);
+  assert.ok(p.run(`MK.err`).includes('무료 한도에 거의 닿아서'));
+  assert.deepStrictEqual(p.json(`[SRV.cands.length, [...SRV.picked]]`), [1, [0]]);
+  // 저장 공간이 없어도 이번 화면에서는 세요
+  p.run(`localStorage.removeItem('wg-srv-use'); Storage.prototype.setItem = () => { throw new Error('가득'); }; svUseAdd(4000); svUseAdd(3000)`);
+  assert.strictEqual(p.json(`svUse().neurons`), 7000);
+  p.close();
+});
+
+test('언제 다시 할 수 있는지: 10분으로 올리다가 자정을 넘겨도 날이 맞아요', () => {
+  const p = bootPage();
+  const at = (now, t) => p.run(`(() => { const D = Date, n = new D(${now}).getTime(); globalThis.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(n); } static now() { return n; } }; try { return svWhen(new D(${t}).getTime()); } finally { globalThis.Date = D; } })()`);
+  assert.strictEqual(at('2027, 0, 1, 14, 5', '2027, 0, 1, 15, 12'), '오늘 오후 3시 20분');
+  assert.strictEqual(at('2027, 0, 1, 14, 5', '2027, 0, 2, 9, 0'), '내일 오전 9시');
+  assert.strictEqual(at('2027, 0, 1, 23, 55', '2027, 0, 2, 23, 54'), '모레 오전 12시');
+  p.close();
 });
 
 test('이야기 더 만들기: 고른 이야기의 단어는 빼고 묻고, 같은 단어라도 다른 이야기면 새 후보예요', async () => {
@@ -208,6 +261,7 @@ test('무료 한도 지키기: 지난 24시간 동안 쓴 양에 한 번의 최�
   // 23시간 전에 쓴 4,000이 빠지는 1시간 뒤부터 할 수 있어요
   assert.ok(Math.abs(a.p.json(`svFreeAt() - Date.now()`) - H) < 5000);
   assert.ok(/(오늘|내일) (오전|오후) \d+시( \d0분)? 뒤에/.test(a.p.run(`MK.err`)), a.p.run(`MK.err`));
+  await new Promise(r => setTimeout(r, 60)); // 화면 그리기(AI 상태 줄)가 끝난 뒤에 닫아요
   a.p.close();
   // 24시간이 지난 것은 세지 않아요
   const b = setup([{ content: ONE_KITCHEN }]);
