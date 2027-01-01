@@ -285,7 +285,7 @@ test('story server: PLAYGROUND.md (1) has the same rules as the server', async (
 
 test('story server: Qwen 3.8 27B is the default (2026-11-25, Nemotron retired), thinking low since 38판, always room to think', async () => {
   const w = await load();
-  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 45 });
+  assert.deepEqual(await (await w.fetch(new Request('https://s.example/'), fakeEnv().env)).json(), { ok: true, v: 46 });
   const { env, calls } = fakeEnv();
   const j = await (await w.fetch(req({ words: WORDS }), env)).json();
   assert.equal(j.model, '@cf/qwen/qwen3.8-27b');
@@ -568,6 +568,13 @@ test('story server v22: stream with gpt-oss is answered in one piece (JSON), not
   assert.equal(calls.length, 1);
   assert.equal(calls[0].input.stream, undefined);
   assert.ok(calls[0].input.instructions && calls[0].input.input, 'Responses 꼴');
+});
+
+// 46판 (2027-01-01): 단어를 고르는 줄에서 '더 흔한 말이 먼저 떠오르면 남겨요'. 점검표 항목은 그대로 5개예요
+test('story server v46: an awkward word is left out when choosing, the checklist does not grow', async () => {
+  const { grouper, groupAsk } = (await load())._, sys = grouper(4, true), ask = groupAsk([['mix', '섞다', 'v.']], '', '', 4, false, true);
+  assert.ok(sys.includes('더 흔한 말이 먼저 떠오르면 그 단어는 고르지 말고 다음 이야기로 남겨요'));
+  assert.ok(/^5\. /m.test(ask) && !/^6\. /m.test(ask));
 });
 
 // 45판 (2026-12-31): 끝 괄호를 빠뜨린 답도 읽고, 이야기 한 편 꼴과 옛 묶음 목록 꼴을 모두 읽어요

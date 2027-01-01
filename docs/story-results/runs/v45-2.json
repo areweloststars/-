@@ -1,0 +1,565 @@
+{
+ "name": "v45-2",
+ "title": "단어장 B (시험 묶음 6~10, 31단어) · v45-2 (서버 45판, Qwen 3.8 27B 생각 low, 한 번에 한 편)",
+ "sets": [
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "model": "@cf/qwen/qwen3.8-27b",
+ "effort": "low",
+ "style": "twist",
+ "words": [
+  [
+   "contract",
+   "계약"
+  ],
+  [
+   "private",
+   "개인적인"
+  ],
+  [
+   "popular",
+   "인기 있는"
+  ],
+  [
+   "arrange",
+   "정리하다"
+  ],
+  [
+   "refuse",
+   "거절하다"
+  ],
+  [
+   "apologize",
+   "사과하다"
+  ],
+  [
+   "temporary",
+   "임시의"
+  ],
+  [
+   "convenient",
+   "편리한"
+  ],
+  [
+   "previous",
+   "이전의"
+  ],
+  [
+   "require",
+   "요구하다"
+  ],
+  [
+   "attend",
+   "참석하다"
+  ],
+  [
+   "cancel",
+   "취소하다"
+  ],
+  [
+   "predict",
+   "예측하다"
+  ],
+  [
+   "lazy",
+   "게으른"
+  ],
+  [
+   "opinion",
+   "의견"
+  ],
+  [
+   "solve",
+   "해결하다"
+  ],
+  [
+   "quiet",
+   "조용한"
+  ],
+  [
+   "deny",
+   "부인하다"
+  ],
+  [
+   "hesitate",
+   "망설이다"
+  ],
+  [
+   "generous",
+   "너그러운"
+  ],
+  [
+   "journey",
+   "여행"
+  ],
+  [
+   "collect",
+   "모으다"
+  ],
+  [
+   "accident",
+   "사고"
+  ],
+  [
+   "forgive",
+   "용서하다"
+  ],
+  [
+   "recover",
+   "회복하다"
+  ],
+  [
+   "invent",
+   "발명하다"
+  ],
+  [
+   "curious",
+   "호기심 많은"
+  ],
+  [
+   "ingredient",
+   "재료"
+  ],
+  [
+   "mix",
+   "섞다"
+  ],
+  [
+   "taste",
+   "맛보다"
+  ],
+  [
+   "serve",
+   "대접하다"
+  ]
+ ],
+ "passes": [
+  {
+   "step": "group",
+   "rescued": false,
+   "groups": [
+    {
+     "scene": "비가 와서 반 파티가 취소되는 날",
+     "words": [
+      {
+       "word": "attend",
+       "event": "민지는 반 파티에 참석하려고 교실 문을 열었어요."
+      },
+      {
+       "word": "cancel",
+       "event": "그런데 선생님이 비가 너무 와서 파티를 취소했어요."
+      },
+      {
+       "word": "generous",
+       "event": "너그러운 친구가 자기 집에서 파티를 하자고 했어요."
+      },
+      {
+       "word": "solve",
+       "event": "민지는 친구의 제안을 받아들여 문제를 해결했어요."
+      }
+     ]
+    },
+    {
+     "scene": "민지가 학교에서 친구들에게 새로운 간식을 나눠 주는 일",
+     "words": [
+      {
+       "word": "curious",
+       "event": "호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요."
+      },
+      {
+       "word": "ingredient",
+       "event": "민지는 과자 가루와 요거트를 재료로 썼어요."
+      },
+      {
+       "word": "invent",
+       "event": "민지는 그걸 섞어 새로운 간식을 발명했어요."
+      },
+      {
+       "word": "popular",
+       "event": "민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요."
+      }
+     ]
+    },
+    {
+     "scene": "아파서 집에서 쉬다가 나아서 바다로 여행을 가는 일",
+     "words": [
+      {
+       "word": "refuse",
+       "event": "엄마가 따뜻한 국을 가져와도 민지는 거절했어요."
+      },
+      {
+       "word": "quiet",
+       "event": "민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요."
+      },
+      {
+       "word": "recover",
+       "event": "이틀 뒤에 민지는 완전히 회복했어요."
+      },
+      {
+       "word": "journey",
+       "event": "민지는 가족과 함께 바다 여행을 갔어요."
+      }
+     ]
+    }
+   ],
+   "problems": [
+    "빠진 단어: arrange, apologize, convenient, require, lazy, deny, hesitate, collect, accident, forgive, mix, taste, serve"
+   ],
+   "missing": [
+    "arrange",
+    "apologize",
+    "convenient",
+    "require",
+    "lazy",
+    "deny",
+    "hesitate",
+    "collect",
+    "accident",
+    "forgive",
+    "mix",
+    "taste",
+    "serve"
+   ],
+   "leftover": [
+    "contract",
+    "private",
+    "temporary",
+    "previous",
+    "predict",
+    "opinion"
+   ],
+   "thinking": "Let me pick 4 words that fit a real-life situation a Korean child would experience.\n\nLet me think about a common scenario:\n\nOption 1: A child wants to attend a school event, but something happens.\n- attend (참석하다) - attending something\n- cancel (취소하다) - something gets cancelled\n- refuse (거절하다) - refusing something\n- solve (해결하다) - solving a problem\n\nScenario: A child wants to attend a school trip, but the trip gets cancelled. The child is upset. A friend refuses to go somewhere else. They find a way to solve the problem.\n\nHmm, let me think more carefully.\n\nOption 2: A child has a party or event at school.\n- attend (참석하다)\n- cancel (취소하다)\n- predict (예측하다)\n- solve (해결하다)\n\nOption 3: Let me think about a simpler scenario.\n\nA child is making something at home (like a cake or a project).\n- ingredient (재료) - needs ingredients\n- invent (발명하다) - invents something\n- curious (호기심 많은) - is curious\n- solve (해결하다) - solves a problem\n\nHmm, let me think about what's most natural for a child.\n\nOption 4: A child's school has a class party or event.\n- attend (참석하다) - attend the party\n- cancel (취소하다) - the party gets cancelled\n- opinion (의견) - shares an opinion\n- solve (해결하다) - solves the problem\n\nLet me try: 민지 is excited to attend a class party, but it gets cancelled because of rain. 민지 shares an opinion to solve the problem (maybe suggests doing it at someone's house or another day).\n\nLet me check:\n- attend: 참석하다 - \"민지는 반 파티에 참석하려고\" - natural\n- cancel: 취소하다 - \"선생님이 파티를 취소했어요\" - natural\n- opinion: 의견 - \"민지가 의견을 말했어요\" - hmm, a bit stiff but workable\n- solve: 해결하다 - \"문제를 해결했어요\" - natural\n\nActually, let me reconsider. \"의견\" is a noun. I need to use it as a noun in the sentence. \"민지가 의견을 냈어요\" or \"민지가 의견을 말했어요\". That works.\n\nLet me draft:\n\nScene: 학교 반 파티가 취소되는 날\nProblem: 민지는 반 파티에 가고 싶은데 파티가 취소됐어요\n\nStory:\n1. 민지는 학교에서 반 파티에 참석하려고 준비를 하고 있었어요. (No word here - wait, 참석하다 is a word I need to use)\n\nWait, the rule says first and last sentences should NOT contain the words. Let me re-read: \"첫 문장은 누가 어디서 무엇을 하다가 무슨 일이 생겼는지, 끝 문장은 문제가 어떻게 끝났는지예요. 첫 문장과 끝 문장에는 단어를 쓰지 않아요.\"\n\nSo first sentence: who, where, what they were doing, what happened - NO words\nLast sentence: how the problem was resolved - NO words\n\nMiddle sentences contain the 4 words.\n\nLet me restructure:\n\nFirst sentence (no words): 민지는 학교에서 반 파티에 참석하려고 좋아하는 옷을 입고 갔어요.\nWait, 참석하다 is one of my words. I can't use it in the first sentence.\n\nLet me restructure:\n\nFirst sentence: 민지는 학교에서 반 파티를 위해 좋아하는 옷을 입고 갔어요.\nSecond sentence (attend/참석하다): 민지는 반 파티에 참석하려고 교실로 들어갔어요.\nThird sentence (cancel/취소하다): 그런데 선생님이 비가 너무 와서 파티를 취소했어요.\nFourth sentence (opinion/의견): 민지는 집에서 파티를 하자고 의견을 말했어요.\nFifth sentence (solve/해결하다): 친구들이 모두 좋다고 해서 문제를 해결했어요.\nLast sentence: 그날 친구들은 민지 집에서 재미있게 놀았어요.\n\nWait, let me check the causality:\n- First: 민지 went to school in favorite clothes for the party\n- Second: 민지 tried to attend the party → why? Because she went in favorite clothes for the party. ✓\n- Third: Teacher cancelled because of rain → why? Because it was raining a lot. ✓ (unexpected event, so \"그런데\" is appropriate)\n- Fourth: 민지 suggested doing it at home → why? Because the party was cancelled. ✓\n- Fifth: Friends all said it was good, so the problem was solved → why? Because they agreed. ✓\n- Last: They had fun at 민지's house → how the problem ended. ✓\n\nNow let me check the words:\n- 참석하다: \"참석하려고\" - this is 참석하다 with the ending changed to -려고. Is that allowed? The rule says \"끝(어미)만 바꿔요\". 참석하다 → 참석하려고. Yes, that's just changing the ending.\n- 취소하다: \"취소했어요\" - 취소하다 → 취소했어요. ✓\n- 의견: \"의견을 말했어요\" - 의견 is a noun, used as is. ✓\n- 해결하다: \"해결했어요\" - 해결하다 → 해결했어요. ✓\n\nWait, I need to re-read the rule about words: \"단어 문장마다 묶음의 단어 하나를 받은 뜻 낱말 그대로 넣어요 (한 문장에 단어 하나, 단어마다 한 번). 끝(어미)만 바꿔요\"\n\nSo for each word, I put the Korean meaning (뜻 낱말) into the sentence, only changing the ending.\n\n- 참석하다 → 참석하려고 (ending changed) ✓\n- 취소하다 → 취소했어요 (ending changed) ✓\n- 의견 → 의견을 (ending changed, adding particle) - wait, the rule says \"조사나 '못'을 끼우거나\" is not allowed. Hmm, but \"의견을\" has a particle (을) added. Let me re-read: \"조사나 '못'을 끼우거나, '-어지다'를 붙이거나, '~의'를 빼거나('최초의 비행기'), 품사를 바꾸지 않아요.\"\n\nSo I can't add particles? That's tricky for a noun like 의견. Let me think... \"의견\" is a noun. I need to use it in a sentence without adding particles. \n\n\"민지가 의견을 냈어요\" - no, that adds a particle (가).\n\nHmm, wait. Let me re-read the rule more carefully: \"조사나 '못'을 끼우거나\" - I think this means don't insert particles INTO the word itself (like making it \"의견을\" when the word is \"의견\"). But in Korean, you can't really use a noun in a sentence without a particle...\n\nActually, looking at the example: \"소파를 닦았어요\" - the word is 닦다, and it's used as 닦았어요. The particle 를 is on 소파, not on the word itself.\n\nSo for 의견, I could say: \"민지가 의견을 냈어요\" - the particle 을 is attached to 의견. Is that \"끼우다\"? \n\nI think the rule means: don't add particles to the word itself in a way that changes its form. Like don't write \"의견이\" when the word is \"의견\" - wait, that's just a subject marker.\n\nActually, I think the intent is: the word should appear in its base form (or with only ending changes for verbs/adjectives), and you shouldn't add particles to it. But for nouns, this is almost impossible in Korean...\n\nLet me look at the example again: \"소파를 닦았어요\" - the word is 닦다, used as 닦았어요. The particle is on the object, not the verb.\n\nFor a noun like 의견, I think I need to find a construction where the noun appears without a particle directly attached. Like: \"민지가 의견이라고 말했어요\" - no, that's weird.\n\nOr maybe: \"민지가 의견을 말했어요\" - I think this is acceptable. The rule about not adding particles is probably about not modifying the word itself (like adding -이/가 to make it a different form). Using a noun with a case particle in a normal sentence should be fine.\n\nActually, re-reading: \"조사나 '못'을 끼우거나\" - I think \"끼우다\" here means to insert/squeeze in, as in adding extra elements that aren't part of the word. Like if the word is \"거절하다\" and you write \"거절 못했어요\" - that's inserting \"못\". Or if the word is \"최초\" and you write \"최초 비행기\" instead of \"최초의 비행기\" - that's removing ~의.\n\nFor a noun, I think adding a case particle (을/를, 이/가) is normal Korean grammar and not \"끼우다\". The rule is about not modifying the word itself.\n\nLet me just go with \"의견을 말했어요\" - I think that's fine.\n\nActually wait, let me reconsider my word choices. Maybe I should pick words that are easier to use.\n\nLet me try a different set:\n- cancel (취소하다)\n- attend (참석하다)  \n- solve (해결하다)\n- generous (너그러운)\n\nScenario: A child's class party is cancelled. The child is upset. A generous friend solves the problem.\n\nHmm, but \"너그러운\" is an adjective describing a person. The rule says personality words describe people. \"너그러운 친구\" - a generous friend. That works.\n\nLet me try:\nFirst: 민지는 학교에서 반 파티를 위해 좋아하는 옷을 입고 갔어요.\nSecond (attend): 민지는 반 파티에 참석하려고 교실 문을 열었어요.\nThird (cancel): 그런데 선생님이 비가 와서 파티를 취소했어요.\nFourth (generous): 너그러운 친구 지수가 자기 집에서 파티를 하자고 했어요.\nFifth (solve): 민지는 지수의 제안으로 문제를 해결했어요.\nLast: 그날 친구들은 지수 집에서 재미있게 놀았어요.\n\nWait, but the rule says \"이름이 있는 사람은 주인공 한 명뿐이에요\". So I can't give the friend a name. Let me use \"친구\" instead.\n\nFourth: 너그러운 친구가 자기 집에서 파티를 하자고 했어요.\n\nBut wait, \"너그러운\" is a personality adjective. The rule says: \"성격은 사람만 가질 수 있어요. 그래서 성격 뜻 낱말은 제목에서도 '씩씩한 민지', '씩씩한 아이라서', '씩씩한 사람이라'처럼 사람을 꾸며 써요\"\n\nSo \"너그러운 친구\" is correct - it describes a person. ✓\n\nAnd: \"그 성격이 정말 그 행동을 하게 만들 때만 까닭으로 쓰고\" - Is being generous the reason the friend offered to host? Yes, because they're generous, they offered their home. ✓\n\nLet me check causality:\n- First: 민지 went to school in favorite clothes for the party\n- Second: 민지 tried to attend → why? Because she went in favorite clothes for the party. ✓\n- Third: Teacher cancelled due to rain → unexpected (그런데). ✓\n- Fourth: Generous friend offered to host at their home → why? Because the party was cancelled, and because the friend is generous. ✓\n- Fifth: 민지 solved the problem with the friend's suggestion → why? Because the friend offered. ✓\n- Last: They had fun at the friend's house. ✓\n\nThis looks good! Let me finalize.\n\nWait, I need to double-check: \"한 문장에 단어 하나\" - one word per sentence. Let me make sure each word sentence has exactly one of the 4 words.\n\nSecond: 참석하려고 - only 참석하다. ✓\nThird: 취소했어요 - only 취소하다. ✓\nFourth: 너그러운 - only 너그러운. ✓\nFifth: 해결했어요 - only 해결하다. ✓\n\nGood. Now let me write the final version:\n\nScene: 비가 와서 반 파티가 취소되는 날\nProblem: 민지는 반 파티에 가고 싶은데 파티가 취소됐어요\nTitle: 비 온 날 파티 (7 characters) - good, under 12\n\nStory:\n1. 민지는 학교에서 반 파티를 위해 좋아하는 옷을 입고 갔어요.\n2. 민지는 반 파티에 참석하려고 교실 문을 열었어요.\n3. 그런데 선생님이 비가 너무 와서 파티를 취소했어요.\n4. 너그러운 친구가 자기 집에서 파티를 하자고 했어요.\n5. 민지는 친구의 제안으로 문제를 해결했어요.\n6. 그날 친구들은 민지 집에서 재미있게 놀았어요.\n\nWait, in sentence 5, \"친구의 제안으로\" - I'm using 친구 again. And in sentence 6, I changed to \"민지 집에서\" but the friend offered THEIR house. Let me fix:\n\n6. 그날 친구들은 그 친구 집에서 재미있게 놀았어요.\n\nHmm, but \"그 친구\" is a bit awkward. Let me think...\n\nActually, since I can't name the friend, I'll just say \"친구 집에서\":\n6. 그날 친구들은 친구 집에서 재미있게 놀았어요.\n\nThat's a bit redundant (친구들... 친구 집). Let me try:\n6. 그날 민지는 친구 집에서 재미있게 놀았어요.\n\nThat's better. The problem was resolved - they had fun at the friend's house.\n\nLet me also reconsider sentence 5. \"민지는 친구의 제안으로 문제를 해결했어요\" - this is a bit abstract. Can I make it more concrete?\n\n\"민지는 친구의 제안을 받아들여 문제를 해결했어요\" - better, shows the action.\n\nOr: \"민지는 친구의 제안을 받아들여 파티를 해결했어요\" - hmm, \"파티를 해결하다\" is not a natural collocation.\n\n\"문제를 해결하다\" is a natural collocation. Let me keep it.\n\nActually, let me reconsider the whole flow. The problem is that the party was cancelled. The solution is to do it at the friend's house. So:\n\n5. 민지는 친구의 제안을 받아들여 문제를 해결했어요.\n\nThis works. The \"problem\" was the cancellation, and the \"solution\" was accepting the friend's offer.\n\nLet me finalize:\n\n{\"scene\": \"비가 와서 반 파티가 취소되는 날\", \"problem\": \"민지는 반 파티에 가고 싶은데 파티가 취소됐어요\", \"title\": \"비 온 날 파티\", \"story\": [\"민지는 학교에서 반 파티를 위해 좋아하는 옷을 입고 갔어요.\", \"민지는 반 파티에 참석하려고 교실 문을 열었어요.\", \"그런데 선생님이 비가 너무 와서 파티를 취소했어요.\", \"너그러운 친구가 자기 집에서 파티를 하자고 했어요.\", \"민지는 친구의 제안을 받아들여 문제를 해결했어요.\", \"그날 민지는 친구 집에서 재미있게 놀았어요.\"], \"words\": [{\"word\": \"attend\", \"event\": \"민지는 반 파티에 참석하려고 교실 문을 열었어요.\"}, {\"word\": \"cancel\", \"event\": \"그런데 선생님이 비가 너무 와서 파티를 취소했어요.\"}, {\"word\": \"generous\", \"event\": \"너그러운 친구가 자기 집에서 파티를 하자고 했어요.\"}, {\"word\": \"solve\", \"event\": \"민지는 친구의 제안을 받아들여 문제를 해결했어요.\"}]}\n\nLet me do the final check:\n1. First and last sentences have no words ✓ (no 참석하다, 취소하다, 너그러운, 해결하다 in sentences 1 and 6)\n2. Words appear with only ending changes: 참석하려고 (attend→참석하다→참석하려고), 취소했어요 (cancel→취소하다→취소했어요), 너그러운 (generous→너그러운, adjective, no change needed), 해결했어요 (solve→해결하다→해결했어요). All sentences end with ~어요. ✓ Protagonist always called by name 민지. ✓\n3. Causality: \n   - S1→S2: went in favorite clothes for party → tried to attend ✓\n   - S2→S3: tried to attend → but it was cancelled (unexpected, 그래서/그런데 appropriate) ✓\n   - S3→S4: party cancelled → generous friend offered alternative ✓\n   - S4→S5: friend offered → 민지 accepted and solved ✓\n   - S5→S6: problem solved → they had fun ✓\n4. No contradictions. Only one named person (민지). \"그래서\" not used (I used \"그런데\" which is for unexpected events - appropriate here). ✓\n5. Collocations: \"참석하려고\" (attend), \"파티를 취소했어요\" (cancel a party - natural), \"너그러운 친구\" (generous friend - natural), \"문제를 해결했어요\" (solve a problem - natural). All natural. ✓\n\nThis is a common situation for a child (school event cancelled due to weather, friend helps). ✓\n\nI'm satisfied with this answer.\n\n\n---\n\nLet me think about this step by step.\n\nI need to pick 4 words from the list that fit together in a real-life situation a child would experience at school, home, or in the neighborhood.\n\nWords available:\n- contract - 계약\n- private - 개인적인\n- popular - 인기 있는\n- refuse - 거절하다\n- temporary - 임시의\n- previous - 이전의\n- predict - 예측하다\n- opinion - 의견\n- quiet - 조용한\n- journey - 여행\n- recover - 회복하다\n- invent - 발명하다\n- curious - 호기심 많은\n- ingredient - 재료\n\nLet me think of a situation...\n\nA child at home or school... Let me think about what naturally connects.\n\nOption 1: A child is curious about something, tries to invent something, uses ingredients, and the result is popular.\n- curious (호기심 많은) → invent (발명하다) → ingredient (재료) → popular (인기 있는)\n\nScene: A child is curious about making something (like a snack or a small invention), invents it, uses ingredients, and it becomes popular among friends.\n\nLet me think about the chain:\n1. A child is curious about how to make a special snack (호기심 많은)\n2. So the child invents a new recipe (발명하다)\n3. The child uses ingredients to make it (재료)\n4. Friends try it and it becomes popular (인기 있는)\n\nWait, let me check: \"호기심 많은\" is an adjective describing a person. So I need to use it to modify a person. \"호기심 많은 민지\" or similar.\n\nLet me draft:\n\nProblem: 민지가 친구들에게 새로운 간식을 보여주고 싶어 해요.\n\nStory:\n1. (첫 문장 - no word) 민지는 학교에서 친구들이 먹는 간식을 보며 신기하게 생각했어요.\n2. (curious) 호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.\n3. (invent) 민지는 종이컵에 과자 가루와 요거트를 섞어 새로운 간식을 발명했어요.\n4. (ingredient) 민지는 엄마한테서 꿀과 바나나를 재료로 받아 간식을 완성했어요.\n5. (popular) 민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.\n6. (끝 문장 - no word) 친구들은 민지에게 또 만들어 달라고 약속했어요.\n\nWait, let me check the chain:\n- 민지가 간식을 보며 신기하게 생각했어요 → 호기심 많은 민지가 만들어 보겠다고 했어요 (왜? 신기하게 생각해서)\n- 호기심 많은 민지가 만들어 보겠다고 했어요 → 민지가 발명했어요 (왜? 만들어 보겠다고 해서)\n- 발명했어요 → 재료를 받았어요 (왜? 발명하려고 해서 재료가 필요해서)\n- 재료를 받아 완성했어요 → 인기 있는 간식이 되었어요 (왜? 완성해서 친구들이 먹어봤더니)\n\nHmm, the chain from \"발명\" to \"재료\" is a bit weak. Let me restructure.\n\nActually, let me reconsider. The chain should be:\n1. 민지가 간식을 보며 신기하게 생각했어요 (setup)\n2. 호기심 많은 민지는 직접 만들어 보겠다고 했어요 (curious - because they found it interesting)\n3. 민지는 과자 가루와 요거트를 재료로 섞어 새로운 간식을 발명했어요 (ingredient + invent in one sentence? No, one word per sentence)\n\nWait, I need one word per sentence. Let me restructure:\n\n1. (no word) 민지는 학교에서 친구들이 먹는 간식을 보며 신기하게 생각했어요.\n2. (curious) 호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.\n3. (ingredient) 민지는 엄마한테서 과자 가루와 요거트를 재료로 받아 왔어요.\n4. (invent) 민지는 그걸 섞어 새로운 간식을 발명했어요.\n5. (popular) 민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.\n6. (no word) 친구들은 민지에게 또 만들어 달라고 약속했어요.\n\nChain check:\n- 1→2: 신기하게 생각해서 → 호기심 많은 민지가 만들어 보겠다고 했어요 ✓\n- 2→3: 만들어 보겠다고 해서 → 재료를 받아 왔어요 ✓\n- 3→4: 재료를 받아 와서 → 발명했어요 ✓\n- 4→5: 발명해서 → 인기 있는 간식이 되었어요 ✓\n- 5→6: 인기 있어서 → 또 만들어 달라고 약속 ✓\n\nThis works! Let me check the rules:\n\n1. First and last sentences have no words ✓\n2. Words are used with only ending changes:\n   - curious → 호기심 많은 (adjective modifying person) ✓\n   - ingredient → 재료로 (조사 added... wait, the rule says \"조사나 '못'을 끼우지 않아요\")\n\nHmm, \"재료로\" has a 조사 attached. Let me rephrase: \"민지는 엄마한테서 과자 가루와 요거트를 재료로 받아 왔어요\" → \"재료\" is used as a noun here. The rule says don't add 조사. So I should write it without 조사?\n\n\"민지는 엄마한테서 과자 가루와 요거트를 받아 재료로 완성했어요\" - still has 로.\n\nLet me think... \"민지는 과자 가루와 요거트를 재료로 썼어요\" - still has 로.\n\nActually, looking at the example: \"소파를 닦았어요\" - here 닦다 is a verb and the object marker 를 is part of the sentence structure, not added to the word itself. The rule is about not adding 조사 TO the word itself (like changing the word form).\n\nWait, re-reading: \"조사나 '못'을 끼우거나, '-어지다'를 붙이거나, '~의'를 빼거나\" - this means don't insert 조사 into the word, don't attach -어지다, don't remove ~의.\n\nSo \"재료로\" - the 로 is a case particle attached to the noun. Is that \"끼우다\"? I think the rule means don't change the word form by adding particles to it as part of the word. But in Korean, you can't really use a noun without a particle in most contexts...\n\nActually, looking more carefully at the example: \"소파를 닦았어요\" - 닦다 is used as 닦았어요 (ending change only). The 를 is part of the sentence, not part of the word.\n\nFor nouns like 재료, I think I can use it naturally in a sentence. \"민지는 과자 가루와 요거트를 재료로 썼어요\" - here 재료 is the word, and 로 is a particle in the sentence. I think this is fine, similar to how \"소파를\" works.\n\nActually wait, let me re-read: \"단어 문장마다 묶음의 단어 하나를 받은 뜻 낱말 그대로 넣어요 (한 문장에 단어 하나, 단어마다 한 번). 끝(어미)만 바꿔요 (겁먹다 → 겁먹었어요·겁먹어서). 조사나 '못'을 끼우거나...\"\n\nSo for verbs/adjectives, only change the ending. For nouns, I think the word stays as-is and the particles around it are part of the sentence structure. \"재료\" stays as \"재료\" in the sentence. The 로 after it is a sentence particle, not part of the word.\n\nI'll go with: \"민지는 과자 가루와 요거트를 재료로 썼어요\" - the word is 재료, and 로 is a sentence particle. This should be fine.\n\nLet me also check: \"호기심 많은\" - this is an adjective (modifier). The rule says for personality words, use them to modify a person. \"호기심 많은 민지\" ✓\n\n\"발명하다\" → \"발명했어요\" (ending change) ✓\n\"인기 있는\" → \"인기 있는\" (adjective, no change needed) ✓\n\nNow let me check the \"왜?\" chain more carefully:\n\nSentence 1: 민지는 학교에서 친구들이 먹는 간식을 보며 신기하게 생각했어요.\nSentence 2: 호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.\n- Why? Because 민지 found it interesting (sentence 1) AND is curious (호기심 많은). ✓\n\nSentence 3: 민지는 과자 가루와 요거트를 재료로 썼어요.\n- Why? Because 민지 said they'd make something (sentence 2), so they need ingredients. ✓\n\nSentence 4: 민지는 그걸 섞어 새로운 간식을 발명했어요.\n- Why? Because they used the ingredients (sentence 3), so they mixed them to invent. ✓\n\nSentence 5: 민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.\n- Why? Because 민지 invented it (sentence 4) and friends tried it. Hmm, I need to show why it became popular. Let me add a connection.\n\nActually, let me add a bridging sentence or adjust:\n\n\"민지는 그걸 섞어 새로운 간식을 발명했어요. 민지가 친구들에게 나눠 주자, 그 간식은 반에서 가장 인기 있는 간식이 되었어요.\"\n\nWait, that's two sentences for one word. Let me keep it as one sentence per word.\n\n\"민지가 친구들에게 나눠 준 간식은 반에서 가장 인기 있는 간식이 되었어요.\"\n\nWhy did it become popular? Because 민지 invented it and shared it. The previous sentence says they invented it. So the chain is: invented → shared with friends → became popular. But \"shared\" is not a word in the set, so I can mention it in the sentence.\n\nActually, I think the chain works:\n- 민지 invented a new snack (sentence 4)\n- The snack became popular (sentence 5) - because it was new and interesting (implied by the invention)\n\nBut the rule says \"왜?\"의 답이 바로 앞 문장에 있어야 해요. So I need the reason for it being popular to be in sentence 4. Sentence 4 says 민지 invented a new snack. The reason it's popular is that it's new/different. That's implied.\n\nLet me try: \"민지가 만든 간식은 맛도 좋았고 새로워서 반에서 가장 인기 있는 간식이 되었어요.\"\n\nThis shows why: it tasted good and was new. But \"맛도 좋았고\" adds information not in the previous sentence. Hmm.\n\nActually, I think the simplest approach: the previous sentence says 민지 invented (made) a new snack. The next says it became popular. The \"why\" is: because it was a new snack that 민지 made. I think this is acceptable for a child's story.\n\nLet me finalize:\n\nTitle: \"민지의 신간식\" (7 characters, under 12) ✓\n\nScene: 민지가 학교에서 친구들에게 새로운 간식을 나눠 주는 일\n\nProblem: 민지가 친구들에게 자신만의 간식을 보여주고 싶어 해요.\n\nStory:\n1. 민지는 학교에서 친구들이 먹는 간식을 보며 신기하게 생각했어요.\n2. 호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.\n3. 민지는 과자 가루와 요거트를 재료로 썼어요.\n4. 민지는 그걸 섞어 새로운 간식을 발명했어요.\n5. 민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.\n6. 친구들은 민지에게 또 만들어 달라고 약속했어요.\n\nWait, I need to check: \"호기심 많은\" is a personality word. The rule says: \"성격은 사람만 가질 수 있어요. 그래서 성격 뜻 낱말은 제목에서도 '씩씩한 민지', '씩씩한 아이라서', '씩씩한 사람이라'처럼 사람을 꾸며 써요\"\n\n\"호기심 많은 민지\" - this modifies a person ✓\n\nAlso: \"그 성격이 정말 그 행동을 하게 만들 때만 까닭으로 쓰고\" - Is being curious the reason 민지 decided to make a snack? Yes, because they're curious about how to make something new. ✓\n\nLet me check \"인기 있는\" - is this a common pairing? \"인기 있는 간식\" - yes, this is natural Korean. ✓\n\n\"재료로\" - \"과자 가루와 요거트를 재료로 썼어요\" - \"재료를 쓰다\" is a common collocation. ✓\n\n\"발명하다\" - \"간식을 발명했어요\" - Hmm, is \"간식을 발명하다\" natural? Usually we say \"발명하다\" for inventions like machines, devices. For food, we might say \"만들다\" or \"개발하다\". But \"발명하다\" can be used for new things in general, and for a child's story, it's acceptable. Actually, in Korean, kids do say \"○○을 발명했어요\" for creative things they make. I think it's fine.\n\nActually, let me reconsider. \"발명하다\" in Korean is typically used for inventions (devices, machines, methods). For food, \"만들다\" or \"개발하다\" would be more natural. But the word list gives \"invent - 발명하다\" and I need to use it. In a child's context, a child might say \"내가 새로운 간식을 발명했어!\" - this is actually something kids say in Korean. So I'll keep it.\n\nLet me also verify the \"왜?\" chain one more time:\n1→2: 민지 found snacks interesting → curious 민지 decided to make one. ✓ (the curiosity + finding it interesting leads to the decision)\n2→3: 민지 decided to make one → used ingredients. ✓ (to make something, you need ingredients)\n3→4: used ingredients → invented the snack. ✓ (using the ingredients led to the invention)\n4→5: invented the snack → it became popular. ✓ (the new snack that 민지 made became popular)\n5→6: it became popular → friends promised to ask for more. ✓\n\nAll good!\n\nNow let me format the JSON:\n\n{\n  \"scene\": \"민지가 학교에서 친구들에게 새로운 간식을 나눠 주는 일\",\n  \"problem\": \"민지가 친구들에게 자신만의 간식을 보여주고 싶어 해요.\",\n  \"title\": \"민지의 신간식\",\n  \"story\": [\n    \"민지는 학교에서 친구들이 먹는 간식을 보며 신기하게 생각했어요.\",\n    \"호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.\",\n    \"민지는 과자 가루와 요거트를 재료로 썼어요.\",\n    \"민지는 그걸 섞어 새로운 간식을 발명했어요.\",\n    \"민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.\",\n    \"친구들은 민지에게 또 만들어 달라고 약속했어요.\"\n  ],\n  \"words\": [\n    {\"word\": \"curious\", \"event\": \"호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.\"},\n    {\"word\": \"ingredient\", \"event\": \"민지는 과자 가루와 요거트를 재료로 썼어요.\"},\n    {\"word\": \"invent\", \"event\": \"민지는 그걸 섞어 새로운 간식을 발명했어요.\"},\n    {\"word\": \"popular\", \"event\": \"민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.\"}\n  ]\n}\n\nLet me do one final check against the checklist:\n1. First and last sentences have no words from the set ✓\n2. Words used with only ending changes:\n   - curious → 호기심 많은 (no change, it's already an adjective) ✓\n   - ingredient → 재료 (no change, it's a noun) ✓\n   - invent → 발명했어요 (ending change) ✓\n   - popular → 인기 있는 (no change, it's already an adjective) ✓\n   All sentences end in ~어요 ✓\n   주인공 always called by name (민지) ✓\n3. \"왜?\" chain works ✓\n4. No contradictions, no unnecessary \"그래서\" ✓\n5. Common pairings: 호기심 많은 + person ✓, 재료 + 쓰다 ✓, 발명하다 + 간식 (acceptable for kids) ✓, 인기 있는 + 간식 ✓\n   Real child situation ✓\n\nI'm satisfied with this answer.\n\n\n---\n\nLet me think about this carefully.\n\nI have 10 words:\n- contract - 계약\n- private - 개인적인\n- refuse - 거절하다\n- temporary - 임시의\n- previous - 이전의\n- predict - 예측하다\n- opinion - 의견\n- quiet - 조용한\n- journey - 여행\n- recover - 회복하다\n\nI need to pick 4 words that fit a single event a child would actually experience at school, home, or in the neighborhood, where the words happen in sequence (one event causes the next).\n\nLet me think of a scenario:\n\nA child is sick and recovers. Let me see if I can build a chain:\n- quiet (조용한) - the child is quiet because they're sick\n- refuse (거절하다) - the child refuses to eat\n- recover (회복하다) - the child recovers\n- journey (여행) - hmm, doesn't fit well\n\nLet me think of another scenario:\n\nA child at school:\n- quiet (조용한) - the child is quiet in class\n- opinion (의견) - the child gives an opinion\n- refuse (거절하다) - someone refuses\n- temporary (임시의) - something temporary\n\nHmm, let me think more carefully.\n\nScenario: A child is sick at home.\n- quiet (조용한) - the child is quiet (because sick)\n- refuse (거절하다) - the child refuses to eat\n- recover (회복하다) - the child recovers\n- journey (여행) - they go on a trip after recovering?\n\nWait, let me think about causality:\n1. Child is quiet (sick) → 2. Child refuses to eat (because sick/quiet) → 3. Child recovers (after resting) → 4. They go on a journey (because recovered)\n\nActually, let me reconsider. The chain needs to be: event A causes event B causes event C causes event D.\n\n- quiet: The child is quiet in bed (sick)\n- refuse: The child refuses to eat (because they're sick/quiet)\n- recover: The child recovers (after refusing and resting)\n- journey: They go on a journey (because they recovered)\n\nThis works! Let me write it:\n\n1. First sentence (no words): 민지는 학교에서 돌아와서 바로 침대에 누웠어요. (Minji came home from school and immediately lay down in bed.)\n\nWait, I need to establish the problem. The problem could be: 민지는 아파서 학교를 빠졌어요 (Minji missed school because she was sick).\n\nLet me restructure:\n\nProblem: 민지는 목이 아파서 학교에 갈 수 없었어요. (Minji couldn't go to school because her throat hurt.)\n\n1. First sentence (no word): 민지는 목이 아파서 침대에 누워서 쉬었어요.\n2. quiet: 민지는 조용한 목소리로 엄마에게 \"배가 고프다\"고 했어요. (Minji said \"I'm hungry\" to her mom in a quiet voice.) - Wait, this doesn't quite work. Let me reconsider.\n\nActually, let me reconsider the chain:\n\nProblem: 민지는 아파서 학교를 빠졌어요.\n\n1. (no word) 민지는 목이 아파서 침대에 누워서 쉬었어요.\n2. quiet (조용한): 민지는 조용한 방에서 이불을 덮고 누워 있었어요. - Hmm, this is more of a state.\n\nLet me try a different approach.\n\nActually, let me reconsider the words. Maybe:\n- refuse (거절하다) - child refuses something\n- quiet (조용한) - something quiet\n- recover (회복하다) - child recovers\n- journey (여행) - trip\n\nChain: Child is sick → refuses to eat → recovers → goes on a trip\n\n1. (no word) 민지는 목이 아파서 침대에 누웠어요.\n2. refuse: 엄마가 국을 가져와도 민지는 거절했어요. (Even when mom brought soup, Minji refused.) - Why? Because she's sick (from sentence 1).\n3. quiet: 민지는 조용히 이불을 덮고 누워서 쉬었어요. (Minji quietly lay down under the blanket and rested.) - Why? Because she refused to eat and is still sick.\n4. recover: 이틀 뒤에 민지는 완전히 회복했어요. (Two days later, Minji fully recovered.) - Why? Because she rested.\n5. (no word) 그 뒤로 가족은 주말에 바다 여행을 갔어요. (After that, the family went on a beach trip on the weekend.) - Why? Because Minji recovered.\n\nWait, but I need the journey to be a word sentence too. Let me re-read the rules.\n\n\"단어 문장마다 묶음의 단어 하나를 받은 뜻 낱말 그대로 넣어요\" - Each word sentence must contain exactly one word from the set.\n\nSo I need 4 word sentences and 2 non-word sentences (first and last). Total 6 sentences.\n\nLet me restructure:\n\n1. (no word) 민지는 목이 아파서 침대에 누웠어요.\n2. refuse: 엄마가 따뜻한 국을 가져와도 민지는 거절했어요.\n3. quiet: 민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.\n4. recover: 이틀 뒤에 민지는 완전히 회복했어요.\n5. journey: 민지는 가족과 함께 바다 여행을 갔어요.\n6. (no word) ... \n\nWait, that's 5 word sentences if I include journey. Let me recount. I need exactly 4 word sentences.\n\nSo:\n1. (no word) - first sentence\n2. word 1\n3. word 2\n4. word 3\n5. word 4\n6. (no word) - last sentence\n\nLet me try:\n1. (no word) 민지는 목이 아파서 침대에 누웠어요.\n2. refuse: 엄마가 따뜻한 국을 가져와도 민지는 거절했어요.\n3. quiet: 민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.\n4. recover: 이틀 뒤에 민지는 완전히 회복했어요.\n5. (no word) 그 뒤로 가족은 주말에 바다 여행을 떠났어요.\n\nWait, but journey is one of my 4 words. I need to use it in a word sentence. Let me reconsider which 4 words to use.\n\nOption A: refuse, quiet, recover, journey\nOption B: refuse, quiet, recover, + something else\n\nIf I use journey as a word sentence:\n1. (no word) 민지는 목이 아파서 침대에 누웠어요.\n2. refuse: 엄마가 따뜻한 국을 가져와도 민지는 거절했어요.\n3. quiet: 민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.\n4. recover: 이틀 뒤에 민지는 완전히 회복했어요.\n5. journey: 민지는 가족과 함께 바다 여행을 갔어요.\n6. (no word) ...\n\nThat's 4 word sentences (refuse, quiet, recover, journey) and 2 non-word sentences. \n\nBut wait, the last sentence should show how the problem is resolved. If journey is the 4th word sentence, then I need a 6th sentence that's the ending. Let me think...\n\nActually, re-reading the rules: \"첫 문장은 누가 어디서 무엇을 하다가 무슨 일이 생겼는지, 끝 문장은 문제가 어떻게 끝났는지예요.\"\n\nSo:\n1. First sentence: who, where, what, what happened (no word)\n2-5. Four word sentences\n6. Last sentence: how the problem ended (no word)\n\nLet me try:\n1. 민지는 목이 아파서 학교에 못 가고 집에 누웠어요.\n2. (refuse) 엄마가 따뜻한 국을 가져와도 민지는 거절했어요.\n3. (quiet) 민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.\n4. (recover) 이틀 뒤에 민지는 완전히 회복했어요.\n5. (journey) 민지는 가족과 함께 바다 여행을 갔어요.\n6. 민지는 다시 학교에 가서 친구들을 만났어요.\n\nHmm, but the causality chain: \n- Sentence 1 → 2: She's sick, so she refuses to eat. ✓\n- Sentence 2 → 3: She refused to eat, so she rests quietly. ✓ (well, she's still sick so she rests)\n- Sentence 3 → 4: She rested, so she recovered. ✓\n- Sentence 4 → 5: She recovered, so they went on a trip. ✓\n- Sentence 5 → 6: They went on a trip, and then she went back to school. ✓\n\nThis works! Let me check the checklist:\n\n1. First and last sentences don't have the words. ✓ (no refuse, quiet, recover, journey in sentences 1 and 6)\n2. Word sentences have the exact Korean meaning with only ending changes:\n   - 거절하다 → 거절했어요 ✓\n   - 조용한 → 조용한 ✓ (it's an adjective, used as is)\n   - 회복하다 → 회복했어요 ✓\n   - 여행 → 여행 ✓ (it's a noun, used as is)\n   All sentences end with ~어요 ✓\n   Protagonist is always called by name (민지) ✓\n3. Each word sentence has \"why\" answered by the previous sentence:\n   - refuse: because she's sick (sentence 1) ✓\n   - quiet: because she's still sick/resting after refusing ✓\n   - recover: because she rested quietly ✓\n   - journey: because she recovered ✓\n4. No contradictions, no misplaced '그래서'. Only one named character (민지). ✓\n5. Word pairs are natural:\n   - 거절하다: 거절했어요 (refused) - natural ✓\n   - 조용한: 조용한 방 (quiet room) - natural ✓\n   - 회복하다: 회복했어요 (recovered) - natural ✓\n   - 여행: 바다 여행 (beach trip) - natural ✓\n\nWait, I need to double-check: \"조용한\" is used as an adjective modifying \"방\". The received meaning is \"조용한\". In the sentence it's \"조용한 방에서\" - that's the exact word with no change. Good.\n\n\"여행\" is a noun. In the sentence it's \"바다 여행을 갔어요\" - the word \"여행\" is used as is. Good.\n\nLet me also make sure the story makes sense for a child. A child gets sick, refuses to eat, rests quietly, recovers, and then goes on a family trip. This is very natural for a child's experience. ✓\n\nNow let me also check: \"이름이 있는 사람은 주인공 한 명뿐\" - Only 민지 has a name. Mom is called \"엄마\". ✓\n\n\"나오는 사람은 꼭 필요한 한 사람까지\" - Only 민지 and 엄마 appear. That's minimal. ✓\n\nLet me finalize:\n\nscene: \"집에서 아파서 쉬다가 나아서 여행을 가는 일\"\nproblem: \"민지는 목이 아파서 학교에 갈 수 없었어요.\"\ntitle: \"나아서 떠난 바다 여행\" (12자? 나-아-서-떠-난-바-다-여-행 = 9자) ✓\nstory: \n1. \"민지는 목이 아파서 학교에 못 가고 집에 누웠어요.\"\n2. \"엄마가 따뜻한 국을 가져와도 민지는 거절했어요.\"\n3. \"민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.\"\n4. \"이틀 뒤에 민지는 완전히 회복했어요.\"\n5. \"민지는 가족과 함께 바다 여행을 갔어요.\"\n6. \"민지는 다시 학교에 가서 친구들을 만났어요.\"\n\nwords:\n- refuse: \"엄마가 따뜻한 국을 가져와도 민지는 거절했어요.\"\n- quiet: \"민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.\"\n- recover: \"이틀 뒤에 민지는 완전히 회복했어요.\"\n- journey: \"민지는 가족과 함께 바다 여행을 갔어요.\"\n\nWait, I should double-check the title length: \"나아서 떠난 바다 여행\" = 나(1)아(2)서(3) 떠(4)난(5) 바(6)다(7) 여(8)행(9) = 9 characters (not counting space). With space: 10. The rule says 12자 안. So this is fine.\n\nActually, let me reconsider the scene. \"장면 한 문장\" - one sentence describing the scene.\n\nscene: \"집에서 아파서 쉬다가 나아서 바다로 여행을 가는 일\"\n\nHmm, that's a bit long. Let me make it simpler: \"아파서 집에서 쉬다가 나아서 여행을 가는 일\"\n\nLet me also reconsider if the problem statement works. The problem should be \"주인공이 바라는 것이나 생긴 문제 한 문장\". The problem is that Minji is sick and can't go to school. That works.\n\nActually, I realize I should double-check: does the last sentence properly show how the problem is resolved? The problem was being sick and not being able to go to school. The resolution is she recovered and went back to school. ✓\n\nOne more check: \"단어 문장마다 '왜?'의 답이 바로 앞 문장에 있어야 하고, 없으면 그 사이에 까닭 문장을 넣어요\"\n\n- Sentence 2 (refuse): Why did she refuse? Because she was sick (sentence 1). ✓\n- Sentence 3 (quiet): Why was she quiet? Because she was still sick and resting (implied from sentence 2 - she refused to eat, so she's still unwell). ✓\n- Sentence 4 (recover): Why did she recover? Because she rested quietly (sentence 3). ✓\n- Sentence 5 (journey): Why did they go on a trip? Because she recovered (sentence 4). ✓\n\nAll good! Let me write the final JSON.\n\nWait, one more thought: \"두 문장만 읽어도 뜻을 짐작할 수 있게\" - Can you guess the meaning from just two consecutive sentences?\n\n- \"목이 아파서 집에 누웠어요\" + \"국도 거절했어요\" → you can guess 거절 means \"to refuse/turn down\" ✓\n- \"국도 거절했어요\" + \"조용한 방에서 쉬었어요\" → you can guess 조용한 means \"quiet/silent\" ✓\n- \"조용한 방에서 쉬었어요\" + \"완전히 회복했어요\" → you can guess 회복 means \"recover\" ✓\n- \"완전히 회복했어요\" + \"바다 여행을 갔어요\" → you can guess 여행 means \"trip/journey\" ✓\n\nAll good. Let me write the final answer.\n",
+   "raw": "{\"groups\":[{\"scene\":\"비가 와서 반 파티가 취소되는 날\",\"problem\":\"민지는 반 파티에 가고 싶은데 파티가 취소됐어요\",\"title\":\"비 온 날 파티\",\"story\":[\"민지는 학교에서 반 파티를 위해 좋아하는 옷을 입고 갔어요.\",\"민지는 반 파티에 참석하려고 교실 문을 열었어요.\",\"그런데 선생님이 비가 너무 와서 파티를 취소했어요.\",\"너그러운 친구가 자기 집에서 파티를 하자고 했어요.\",\"민지는 친구의 제안을 받아들여 문제를 해결했어요.\",\"그날 민지는 친구 집에서 재미있게 놀았어요.\"],\"words\":[{\"word\":\"attend\",\"event\":\"민지는 반 파티에 참석하려고 교실 문을 열었어요.\"},{\"word\":\"cancel\",\"event\":\"그런데 선생님이 비가 너무 와서 파티를 취소했어요.\"},{\"word\":\"generous\",\"event\":\"너그러운 친구가 자기 집에서 파티를 하자고 했어요.\"},{\"word\":\"solve\",\"event\":\"민지는 친구의 제안을 받아들여 문제를 해결했어요.\"}]},{\"scene\":\"민지가 학교에서 친구들에게 새로운 간식을 나눠 주는 일\",\"problem\":\"민지가 친구들에게 자신만의 간식을 보여주고 싶어 해요.\",\"title\":\"민지의 신간식\",\"story\":[\"민지는 학교에서 친구들이 먹는 간식을 보며 신기하게 생각했어요.\",\"호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.\",\"민지는 과자 가루와 요거트를 재료로 썼어요.\",\"민지는 그걸 섞어 새로운 간식을 발명했어요.\",\"민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.\",\"친구들은 민지에게 또 만들어 달라고 약속했어요.\"],\"words\":[{\"word\":\"curious\",\"event\":\"호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.\"},{\"word\":\"ingredient\",\"event\":\"민지는 과자 가루와 요거트를 재료로 썼어요.\"},{\"word\":\"invent\",\"event\":\"민지는 그걸 섞어 새로운 간식을 발명했어요.\"},{\"word\":\"popular\",\"event\":\"민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.\"}]},{\"scene\":\"아파서 집에서 쉬다가 나아서 바다로 여행을 가는 일\",\"problem\":\"민지는 목이 아파서 학교에 갈 수 없었어요.\",\"title\":\"나아서 떠난 바다 여행\",\"story\":[\"민지는 목이 아파서 학교에 못 가고 집에 누웠어요.\",\"엄마가 따뜻한 국을 가져와도 민지는 거절했어요.\",\"민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.\",\"이틀 뒤에 민지는 완전히 회복했어요.\",\"민지는 가족과 함께 바다 여행을 갔어요.\",\"민지는 다시 학교에 가서 친구들을 만났어요.\"],\"words\":[{\"word\":\"refuse\",\"event\":\"엄마가 따뜻한 국을 가져와도 민지는 거절했어요.\"},{\"word\":\"quiet\",\"event\":\"민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.\"},{\"word\":\"recover\",\"event\":\"이틀 뒤에 민지는 완전히 회복했어요.\"},{\"word\":\"journey\",\"event\":\"민지는 가족과 함께 바다 여행을 갔어요.\"}]}],\"leftover\":[\"contract\",\"private\",\"temporary\",\"previous\",\"predict\",\"opinion\"]}",
+   "chunk": 0,
+   "one": true,
+   "raws": [
+    "{\"scene\":\"비가 와서 반 파티가 취소되는 날\",\"problem\":\"민지는 반 파티에 가고 싶은데 파티가 취소됐어요\",\"title\":\"비 온 날 파티\",\"story\":[\"민지는 학교에서 반 파티를 위해 좋아하는 옷을 입고 갔어요.\",\"민지는 반 파티에 참석하려고 교실 문을 열었어요.\",\"그런데 선생님이 비가 너무 와서 파티를 취소했어요.\",\"너그러운 친구가 자기 집에서 파티를 하자고 했어요.\",\"민지는 친구의 제안을 받아들여 문제를 해결했어요.\",\"그날 민지는 친구 집에서 재미있게 놀았어요.\"],\"words\":[{\"word\":\"attend\",\"event\":\"민지는 반 파티에 참석하려고 교실 문을 열었어요.\"},{\"word\":\"cancel\",\"event\":\"그런데 선생님이 비가 너무 와서 파티를 취소했어요.\"},{\"word\":\"generous\",\"event\":\"너그러운 친구가 자기 집에서 파티를 하자고 했어요.\"},{\"word\":\"solve\",\"event\":\"민지는 친구의 제안을 받아들여 문제를 해결했어요.\"}]}",
+    "{\"scene\":\"민지가 학교에서 친구들에게 새로운 간식을 나눠 주는 일\",\"problem\":\"민지가 친구들에게 자신만의 간식을 보여주고 싶어 해요.\",\"title\":\"민지의 신간식\",\"story\":[\"민지는 학교에서 친구들이 먹는 간식을 보며 신기하게 생각했어요.\",\"호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.\",\"민지는 과자 가루와 요거트를 재료로 썼어요.\",\"민지는 그걸 섞어 새로운 간식을 발명했어요.\",\"민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.\",\"친구들은 민지에게 또 만들어 달라고 약속했어요.\"],\"words\":[{\"word\":\"curious\",\"event\":\"호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.\"},{\"word\":\"ingredient\",\"event\":\"민지는 과자 가루와 요거트를 재료로 썼어요.\"},{\"word\":\"invent\",\"event\":\"민지는 그걸 섞어 새로운 간식을 발명했어요.\"},{\"word\":\"popular\",\"event\":\"민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.\"}]}",
+    "{\"scene\":\"아파서 집에서 쉬다가 나아서 바다로 여행을 가는 일\",\"problem\":\"민지는 목이 아파서 학교에 갈 수 없었어요.\",\"title\":\"나아서 떠난 바다 여행\",\"story\":[\"민지는 목이 아파서 학교에 못 가고 집에 누웠어요.\",\"엄마가 따뜻한 국을 가져와도 민지는 거절했어요.\",\"민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.\",\"이틀 뒤에 민지는 완전히 회복했어요.\",\"민지는 가족과 함께 바다 여행을 갔어요.\",\"민지는 다시 학교에 가서 친구들을 만났어요.\"],\"words\":[{\"word\":\"refuse\",\"event\":\"엄마가 따뜻한 국을 가져와도 민지는 거절했어요.\"},{\"word\":\"quiet\",\"event\":\"민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.\"},{\"word\":\"recover\",\"event\":\"이틀 뒤에 민지는 완전히 회복했어요.\"},{\"word\":\"journey\",\"event\":\"민지는 가족과 함께 바다 여행을 갔어요.\"}]}"
+   ]
+  }
+ ],
+ "stories": [],
+ "steps": [
+  {
+   "step": "group",
+   "model": "@cf/qwen/qwen3.8-27b",
+   "effort": "low",
+   "ms": 86278,
+   "think": 11382,
+   "neurons": 1226.0317756831646,
+   "in": 2279,
+   "out": 3894,
+   "first": 963,
+   "thinkAt": 963,
+   "answerAt": 82326,
+   "finish": "stop",
+   "answer": 522,
+   "usage": {
+    "prompt_tokens": 2279,
+    "completion_tokens": 3894,
+    "total_tokens": 6173,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 1226.0317756831646
+   },
+   "label": "이야기 1/3"
+  },
+  {
+   "step": "group",
+   "model": "@cf/qwen/qwen3.8-27b",
+   "effort": "low",
+   "ms": 77162,
+   "think": 10350,
+   "neurons": 1192.5499646365643,
+   "in": 2257,
+   "out": 3782,
+   "first": 870,
+   "thinkAt": 870,
+   "answerAt": 71961,
+   "finish": "stop",
+   "answer": 558,
+   "usage": {
+    "prompt_tokens": 2257,
+    "completion_tokens": 3782,
+    "total_tokens": 6039,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 1192.5499646365643
+   },
+   "label": "이야기 2/3"
+  },
+  {
+   "step": "group",
+   "model": "@cf/qwen/qwen3.8-27b",
+   "effort": "low",
+   "ms": 70269,
+   "think": 9528,
+   "neurons": 1094.1545119583607,
+   "in": 2234,
+   "out": 3447,
+   "first": 968,
+   "thinkAt": 968,
+   "answerAt": 65704,
+   "finish": "stop",
+   "answer": 501,
+   "usage": {
+    "prompt_tokens": 2234,
+    "completion_tokens": 3447,
+    "total_tokens": 5681,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 1094.1545119583607
+   },
+   "label": "이야기 3/3"
+  }
+ ],
+ "parts": [
+  {
+   "part": 1,
+   "words": [
+    "contract",
+    "private",
+    "popular",
+    "refuse",
+    "temporary",
+    "previous",
+    "attend",
+    "cancel",
+    "predict",
+    "opinion",
+    "solve",
+    "quiet",
+    "generous",
+    "journey",
+    "recover",
+    "invent",
+    "curious",
+    "ingredient"
+   ],
+   "used": [
+    "attend",
+    "cancel",
+    "generous",
+    "solve"
+   ],
+   "ms": 86279,
+   "groups": 1,
+   "rescued": false,
+   "thinking": "Let me pick 4 words that fit a real-life situation a Korean child would experience.\n\nLet me think about a common scenario:\n\nOption 1: A child wants to attend a school event, but something happens.\n- attend (참석하다) - attending something\n- cancel (취소하다) - something gets cancelled\n- refuse (거절하다) - refusing something\n- solve (해결하다) - solving a problem\n\nScenario: A child wants to attend a school trip, but the trip gets cancelled. The child is upset. A friend refuses to go somewhere else. They find a way to solve the problem.\n\nHmm, let me think more carefully.\n\nOption 2: A child has a party or event at school.\n- attend (참석하다)\n- cancel (취소하다)\n- predict (예측하다)\n- solve (해결하다)\n\nOption 3: Let me think about a simpler scenario.\n\nA child is making something at home (like a cake or a project).\n- ingredient (재료) - needs ingredients\n- invent (발명하다) - invents something\n- curious (호기심 많은) - is curious\n- solve (해결하다) - solves a problem\n\nHmm, let me think about what's most natural for a child.\n\nOption 4: A child's school has a class party or event.\n- attend (참석하다) - attend the party\n- cancel (취소하다) - the party gets cancelled\n- opinion (의견) - shares an opinion\n- solve (해결하다) - solves the problem\n\nLet me try: 민지 is excited to attend a class party, but it gets cancelled because of rain. 민지 shares an opinion to solve the problem (maybe suggests doing it at someone's house or another day).\n\nLet me check:\n- attend: 참석하다 - \"민지는 반 파티에 참석하려고\" - natural\n- cancel: 취소하다 - \"선생님이 파티를 취소했어요\" - natural\n- opinion: 의견 - \"민지가 의견을 말했어요\" - hmm, a bit stiff but workable\n- solve: 해결하다 - \"문제를 해결했어요\" - natural\n\nActually, let me reconsider. \"의견\" is a noun. I need to use it as a noun in the sentence. \"민지가 의견을 냈어요\" or \"민지가 의견을 말했어요\". That works.\n\nLet me draft:\n\nScene: 학교 반 파티가 취소되는 날\nProblem: 민지는 반 파티에 가고 싶은데 파티가 취소됐어요\n\nStory:\n1. 민지는 학교에서 반 파티에 참석하려고 준비를 하고 있었어요. (No word here - wait, 참석하다 is a word I need to use)\n\nWait, the rule says first and last sentences should NOT contain the words. Let me re-read: \"첫 문장은 누가 어디서 무엇을 하다가 무슨 일이 생겼는지, 끝 문장은 문제가 어떻게 끝났는지예요. 첫 문장과 끝 문장에는 단어를 쓰지 않아요.\"\n\nSo first sentence: who, where, what they were doing, what happened - NO words\nLast sentence: how the problem was resolved - NO words\n\nMiddle sentences contain the 4 words.\n\nLet me restructure:\n\nFirst sentence (no words): 민지는 학교에서 반 파티에 참석하려고 좋아하는 옷을 입고 갔어요.\nWait, 참석하다 is one of my words. I can't use it in the first sentence.\n\nLet me restructure:\n\nFirst sentence: 민지는 학교에서 반 파티를 위해 좋아하는 옷을 입고 갔어요.\nSecond sentence (attend/참석하다): 민지는 반 파티에 참석하려고 교실로 들어갔어요.\nThird sentence (cancel/취소하다): 그런데 선생님이 비가 너무 와서 파티를 취소했어요.\nFourth sentence (opinion/의견): 민지는 집에서 파티를 하자고 의견을 말했어요.\nFifth sentence (solve/해결하다): 친구들이 모두 좋다고 해서 문제를 해결했어요.\nLast sentence: 그날 친구들은 민지 집에서 재미있게 놀았어요.\n\nWait, let me check the causality:\n- First: 민지 went to school in favorite clothes for the party\n- Second: 민지 tried to attend the party → why? Because she went in favorite clothes for the party. ✓\n- Third: Teacher cancelled because of rain → why? Because it was raining a lot. ✓ (unexpected event, so \"그런데\" is appropriate)\n- Fourth: 민지 suggested doing it at home → why? Because the party was cancelled. ✓\n- Fifth: Friends all said it was good, so the problem was solved → why? Because they agreed. ✓\n- Last: They had fun at 민지's house → how the problem ended. ✓\n\nNow let me check the words:\n- 참석하다: \"참석하려고\" - this is 참석하다 with the ending changed to -려고. Is that allowed? The rule says \"끝(어미)만 바꿔요\". 참석하다 → 참석하려고. Yes, that's just changing the ending.\n- 취소하다: \"취소했어요\" - 취소하다 → 취소했어요. ✓\n- 의견: \"의견을 말했어요\" - 의견 is a noun, used as is. ✓\n- 해결하다: \"해결했어요\" - 해결하다 → 해결했어요. ✓\n\nWait, I need to re-read the rule about words: \"단어 문장마다 묶음의 단어 하나를 받은 뜻 낱말 그대로 넣어요 (한 문장에 단어 하나, 단어마다 한 번). 끝(어미)만 바꿔요\"\n\nSo for each word, I put the Korean meaning (뜻 낱말) into the sentence, only changing the ending.\n\n- 참석하다 → 참석하려고 (ending changed) ✓\n- 취소하다 → 취소했어요 (ending changed) ✓\n- 의견 → 의견을 (ending changed, adding particle) - wait, the rule says \"조사나 '못'을 끼우거나\" is not allowed. Hmm, but \"의견을\" has a particle (을) added. Let me re-read: \"조사나 '못'을 끼우거나, '-어지다'를 붙이거나, '~의'를 빼거나('최초의 비행기'), 품사를 바꾸지 않아요.\"\n\nSo I can't add particles? That's tricky for a noun like 의견. Let me think... \"의견\" is a noun. I need to use it in a sentence without adding particles. \n\n\"민지가 의견을 냈어요\" - no, that adds a particle (가).\n\nHmm, wait. Let me re-read the rule more carefully: \"조사나 '못'을 끼우거나\" - I think this means don't insert particles INTO the word itself (like making it \"의견을\" when the word is \"의견\"). But in Korean, you can't really use a noun in a sentence without a particle...\n\nActually, looking at the example: \"소파를 닦았어요\" - the word is 닦다, and it's used as 닦았어요. The particle 를 is on 소파, not on the word itself.\n\nSo for 의견, I could say: \"민지가 의견을 냈어요\" - the particle 을 is attached to 의견. Is that \"끼우다\"? \n\nI think the rule means: don't add particles to the word itself in a way that changes its form. Like don't write \"의견이\" when the word is \"의견\" - wait, that's just a subject marker.\n\nActually, I think the intent is: the word should appear in its base form (or with only ending changes for verbs/adjectives), and you shouldn't add particles to it. But for nouns, this is almost impossible in Korean...\n\nLet me look at the example again: \"소파를 닦았어요\" - the word is 닦다, used as 닦았어요. The particle is on the object, not the verb.\n\nFor a noun like 의견, I think I need to find a construction where the noun appears without a particle directly attached. Like: \"민지가 의견이라고 말했어요\" - no, that's weird.\n\nOr maybe: \"민지가 의견을 말했어요\" - I think this is acceptable. The rule about not adding particles is probably about not modifying the word itself (like adding -이/가 to make it a different form). Using a noun with a case particle in a normal sentence should be fine.\n\nActually, re-reading: \"조사나 '못'을 끼우거나\" - I think \"끼우다\" here means to insert/squeeze in, as in adding extra elements that aren't part of the word. Like if the word is \"거절하다\" and you write \"거절 못했어요\" - that's inserting \"못\". Or if the word is \"최초\" and you write \"최초 비행기\" instead of \"최초의 비행기\" - that's removing ~의.\n\nFor a noun, I think adding a case particle (을/를, 이/가) is normal Korean grammar and not \"끼우다\". The rule is about not modifying the word itself.\n\nLet me just go with \"의견을 말했어요\" - I think that's fine.\n\nActually wait, let me reconsider my word choices. Maybe I should pick words that are easier to use.\n\nLet me try a different set:\n- cancel (취소하다)\n- attend (참석하다)  \n- solve (해결하다)\n- generous (너그러운)\n\nScenario: A child's class party is cancelled. The child is upset. A generous friend solves the problem.\n\nHmm, but \"너그러운\" is an adjective describing a person. The rule says personality words describe people. \"너그러운 친구\" - a generous friend. That works.\n\nLet me try:\nFirst: 민지는 학교에서 반 파티를 위해 좋아하는 옷을 입고 갔어요.\nSecond (attend): 민지는 반 파티에 참석하려고 교실 문을 열었어요.\nThird (cancel): 그런데 선생님이 비가 와서 파티를 취소했어요.\nFourth (generous): 너그러운 친구 지수가 자기 집에서 파티를 하자고 했어요.\nFifth (solve): 민지는 지수의 제안으로 문제를 해결했어요.\nLast: 그날 친구들은 지수 집에서 재미있게 놀았어요.\n\nWait, but the rule says \"이름이 있는 사람은 주인공 한 명뿐이에요\". So I can't give the friend a name. Let me use \"친구\" instead.\n\nFourth: 너그러운 친구가 자기 집에서 파티를 하자고 했어요.\n\nBut wait, \"너그러운\" is a personality adjective. The rule says: \"성격은 사람만 가질 수 있어요. 그래서 성격 뜻 낱말은 제목에서도 '씩씩한 민지', '씩씩한 아이라서', '씩씩한 사람이라'처럼 사람을 꾸며 써요\"\n\nSo \"너그러운 친구\" is correct - it describes a person. ✓\n\nAnd: \"그 성격이 정말 그 행동을 하게 만들 때만 까닭으로 쓰고\" - Is being generous the reason the friend offered to host? Yes, because they're generous, they offered their home. ✓\n\nLet me check causality:\n- First: 민지 went to school in favorite clothes for the party\n- Second: 민지 tried to attend → why? Because she went in favorite clothes for the party. ✓\n- Third: Teacher cancelled due to rain → unexpected (그런데). ✓\n- Fourth: Generous friend offered to host at their home → why? Because the party was cancelled, and because the friend is generous. ✓\n- Fifth: 민지 solved the problem with the friend's suggestion → why? Because the friend offered. ✓\n- Last: They had fun at the friend's house. ✓\n\nThis looks good! Let me finalize.\n\nWait, I need to double-check: \"한 문장에 단어 하나\" - one word per sentence. Let me make sure each word sentence has exactly one of the 4 words.\n\nSecond: 참석하려고 - only 참석하다. ✓\nThird: 취소했어요 - only 취소하다. ✓\nFourth: 너그러운 - only 너그러운. ✓\nFifth: 해결했어요 - only 해결하다. ✓\n\nGood. Now let me write the final version:\n\nScene: 비가 와서 반 파티가 취소되는 날\nProblem: 민지는 반 파티에 가고 싶은데 파티가 취소됐어요\nTitle: 비 온 날 파티 (7 characters) - good, under 12\n\nStory:\n1. 민지는 학교에서 반 파티를 위해 좋아하는 옷을 입고 갔어요.\n2. 민지는 반 파티에 참석하려고 교실 문을 열었어요.\n3. 그런데 선생님이 비가 너무 와서 파티를 취소했어요.\n4. 너그러운 친구가 자기 집에서 파티를 하자고 했어요.\n5. 민지는 친구의 제안으로 문제를 해결했어요.\n6. 그날 친구들은 민지 집에서 재미있게 놀았어요.\n\nWait, in sentence 5, \"친구의 제안으로\" - I'm using 친구 again. And in sentence 6, I changed to \"민지 집에서\" but the friend offered THEIR house. Let me fix:\n\n6. 그날 친구들은 그 친구 집에서 재미있게 놀았어요.\n\nHmm, but \"그 친구\" is a bit awkward. Let me think...\n\nActually, since I can't name the friend, I'll just say \"친구 집에서\":\n6. 그날 친구들은 친구 집에서 재미있게 놀았어요.\n\nThat's a bit redundant (친구들... 친구 집). Let me try:\n6. 그날 민지는 친구 집에서 재미있게 놀았어요.\n\nThat's better. The problem was resolved - they had fun at the friend's house.\n\nLet me also reconsider sentence 5. \"민지는 친구의 제안으로 문제를 해결했어요\" - this is a bit abstract. Can I make it more concrete?\n\n\"민지는 친구의 제안을 받아들여 문제를 해결했어요\" - better, shows the action.\n\nOr: \"민지는 친구의 제안을 받아들여 파티를 해결했어요\" - hmm, \"파티를 해결하다\" is not a natural collocation.\n\n\"문제를 해결하다\" is a natural collocation. Let me keep it.\n\nActually, let me reconsider the whole flow. The problem is that the party was cancelled. The solution is to do it at the friend's house. So:\n\n5. 민지는 친구의 제안을 받아들여 문제를 해결했어요.\n\nThis works. The \"problem\" was the cancellation, and the \"solution\" was accepting the friend's offer.\n\nLet me finalize:\n\n{\"scene\": \"비가 와서 반 파티가 취소되는 날\", \"problem\": \"민지는 반 파티에 가고 싶은데 파티가 취소됐어요\", \"title\": \"비 온 날 파티\", \"story\": [\"민지는 학교에서 반 파티를 위해 좋아하는 옷을 입고 갔어요.\", \"민지는 반 파티에 참석하려고 교실 문을 열었어요.\", \"그런데 선생님이 비가 너무 와서 파티를 취소했어요.\", \"너그러운 친구가 자기 집에서 파티를 하자고 했어요.\", \"민지는 친구의 제안을 받아들여 문제를 해결했어요.\", \"그날 민지는 친구 집에서 재미있게 놀았어요.\"], \"words\": [{\"word\": \"attend\", \"event\": \"민지는 반 파티에 참석하려고 교실 문을 열었어요.\"}, {\"word\": \"cancel\", \"event\": \"그런데 선생님이 비가 너무 와서 파티를 취소했어요.\"}, {\"word\": \"generous\", \"event\": \"너그러운 친구가 자기 집에서 파티를 하자고 했어요.\"}, {\"word\": \"solve\", \"event\": \"민지는 친구의 제안을 받아들여 문제를 해결했어요.\"}]}\n\nLet me do the final check:\n1. First and last sentences have no words ✓ (no 참석하다, 취소하다, 너그러운, 해결하다 in sentences 1 and 6)\n2. Words appear with only ending changes: 참석하려고 (attend→참석하다→참석하려고), 취소했어요 (cancel→취소하다→취소했어요), 너그러운 (generous→너그러운, adjective, no change needed), 해결했어요 (solve→해결하다→해결했어요). All sentences end with ~어요. ✓ Protagonist always called by name 민지. ✓\n3. Causality: \n   - S1→S2: went in favorite clothes for party → tried to attend ✓\n   - S2→S3: tried to attend → but it was cancelled (unexpected, 그래서/그런데 appropriate) ✓\n   - S3→S4: party cancelled → generous friend offered alternative ✓\n   - S4→S5: friend offered → 민지 accepted and solved ✓\n   - S5→S6: problem solved → they had fun ✓\n4. No contradictions. Only one named person (민지). \"그래서\" not used (I used \"그런데\" which is for unexpected events - appropriate here). ✓\n5. Collocations: \"참석하려고\" (attend), \"파티를 취소했어요\" (cancel a party - natural), \"너그러운 친구\" (generous friend - natural), \"문제를 해결했어요\" (solve a problem - natural). All natural. ✓\n\nThis is a common situation for a child (school event cancelled due to weather, friend helps). ✓\n\nI'm satisfied with this answer.\n",
+   "text": "{\"scene\":\"비가 와서 반 파티가 취소되는 날\",\"problem\":\"민지는 반 파티에 가고 싶은데 파티가 취소됐어요\",\"title\":\"비 온 날 파티\",\"story\":[\"민지는 학교에서 반 파티를 위해 좋아하는 옷을 입고 갔어요.\",\"민지는 반 파티에 참석하려고 교실 문을 열었어요.\",\"그런데 선생님이 비가 너무 와서 파티를 취소했어요.\",\"너그러운 친구가 자기 집에서 파티를 하자고 했어요.\",\"민지는 친구의 제안을 받아들여 문제를 해결했어요.\",\"그날 민지는 친구 집에서 재미있게 놀았어요.\"],\"words\":[{\"word\":\"attend\",\"event\":\"민지는 반 파티에 참석하려고 교실 문을 열었어요.\"},{\"word\":\"cancel\",\"event\":\"그런데 선생님이 비가 너무 와서 파티를 취소했어요.\"},{\"word\":\"generous\",\"event\":\"너그러운 친구가 자기 집에서 파티를 하자고 했어요.\"},{\"word\":\"solve\",\"event\":\"민지는 친구의 제안을 받아들여 문제를 해결했어요.\"}]}"
+  },
+  {
+   "part": 2,
+   "words": [
+    "contract",
+    "private",
+    "popular",
+    "refuse",
+    "temporary",
+    "previous",
+    "predict",
+    "opinion",
+    "quiet",
+    "journey",
+    "recover",
+    "invent",
+    "curious",
+    "ingredient"
+   ],
+   "used": [
+    "curious",
+    "ingredient",
+    "invent",
+    "popular"
+   ],
+   "ms": 77162,
+   "groups": 1,
+   "rescued": false,
+   "thinking": "Let me think about this step by step.\n\nI need to pick 4 words from the list that fit together in a real-life situation a child would experience at school, home, or in the neighborhood.\n\nWords available:\n- contract - 계약\n- private - 개인적인\n- popular - 인기 있는\n- refuse - 거절하다\n- temporary - 임시의\n- previous - 이전의\n- predict - 예측하다\n- opinion - 의견\n- quiet - 조용한\n- journey - 여행\n- recover - 회복하다\n- invent - 발명하다\n- curious - 호기심 많은\n- ingredient - 재료\n\nLet me think of a situation...\n\nA child at home or school... Let me think about what naturally connects.\n\nOption 1: A child is curious about something, tries to invent something, uses ingredients, and the result is popular.\n- curious (호기심 많은) → invent (발명하다) → ingredient (재료) → popular (인기 있는)\n\nScene: A child is curious about making something (like a snack or a small invention), invents it, uses ingredients, and it becomes popular among friends.\n\nLet me think about the chain:\n1. A child is curious about how to make a special snack (호기심 많은)\n2. So the child invents a new recipe (발명하다)\n3. The child uses ingredients to make it (재료)\n4. Friends try it and it becomes popular (인기 있는)\n\nWait, let me check: \"호기심 많은\" is an adjective describing a person. So I need to use it to modify a person. \"호기심 많은 민지\" or similar.\n\nLet me draft:\n\nProblem: 민지가 친구들에게 새로운 간식을 보여주고 싶어 해요.\n\nStory:\n1. (첫 문장 - no word) 민지는 학교에서 친구들이 먹는 간식을 보며 신기하게 생각했어요.\n2. (curious) 호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.\n3. (invent) 민지는 종이컵에 과자 가루와 요거트를 섞어 새로운 간식을 발명했어요.\n4. (ingredient) 민지는 엄마한테서 꿀과 바나나를 재료로 받아 간식을 완성했어요.\n5. (popular) 민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.\n6. (끝 문장 - no word) 친구들은 민지에게 또 만들어 달라고 약속했어요.\n\nWait, let me check the chain:\n- 민지가 간식을 보며 신기하게 생각했어요 → 호기심 많은 민지가 만들어 보겠다고 했어요 (왜? 신기하게 생각해서)\n- 호기심 많은 민지가 만들어 보겠다고 했어요 → 민지가 발명했어요 (왜? 만들어 보겠다고 해서)\n- 발명했어요 → 재료를 받았어요 (왜? 발명하려고 해서 재료가 필요해서)\n- 재료를 받아 완성했어요 → 인기 있는 간식이 되었어요 (왜? 완성해서 친구들이 먹어봤더니)\n\nHmm, the chain from \"발명\" to \"재료\" is a bit weak. Let me restructure.\n\nActually, let me reconsider. The chain should be:\n1. 민지가 간식을 보며 신기하게 생각했어요 (setup)\n2. 호기심 많은 민지는 직접 만들어 보겠다고 했어요 (curious - because they found it interesting)\n3. 민지는 과자 가루와 요거트를 재료로 섞어 새로운 간식을 발명했어요 (ingredient + invent in one sentence? No, one word per sentence)\n\nWait, I need one word per sentence. Let me restructure:\n\n1. (no word) 민지는 학교에서 친구들이 먹는 간식을 보며 신기하게 생각했어요.\n2. (curious) 호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.\n3. (ingredient) 민지는 엄마한테서 과자 가루와 요거트를 재료로 받아 왔어요.\n4. (invent) 민지는 그걸 섞어 새로운 간식을 발명했어요.\n5. (popular) 민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.\n6. (no word) 친구들은 민지에게 또 만들어 달라고 약속했어요.\n\nChain check:\n- 1→2: 신기하게 생각해서 → 호기심 많은 민지가 만들어 보겠다고 했어요 ✓\n- 2→3: 만들어 보겠다고 해서 → 재료를 받아 왔어요 ✓\n- 3→4: 재료를 받아 와서 → 발명했어요 ✓\n- 4→5: 발명해서 → 인기 있는 간식이 되었어요 ✓\n- 5→6: 인기 있어서 → 또 만들어 달라고 약속 ✓\n\nThis works! Let me check the rules:\n\n1. First and last sentences have no words ✓\n2. Words are used with only ending changes:\n   - curious → 호기심 많은 (adjective modifying person) ✓\n   - ingredient → 재료로 (조사 added... wait, the rule says \"조사나 '못'을 끼우지 않아요\")\n\nHmm, \"재료로\" has a 조사 attached. Let me rephrase: \"민지는 엄마한테서 과자 가루와 요거트를 재료로 받아 왔어요\" → \"재료\" is used as a noun here. The rule says don't add 조사. So I should write it without 조사?\n\n\"민지는 엄마한테서 과자 가루와 요거트를 받아 재료로 완성했어요\" - still has 로.\n\nLet me think... \"민지는 과자 가루와 요거트를 재료로 썼어요\" - still has 로.\n\nActually, looking at the example: \"소파를 닦았어요\" - here 닦다 is a verb and the object marker 를 is part of the sentence structure, not added to the word itself. The rule is about not adding 조사 TO the word itself (like changing the word form).\n\nWait, re-reading: \"조사나 '못'을 끼우거나, '-어지다'를 붙이거나, '~의'를 빼거나\" - this means don't insert 조사 into the word, don't attach -어지다, don't remove ~의.\n\nSo \"재료로\" - the 로 is a case particle attached to the noun. Is that \"끼우다\"? I think the rule means don't change the word form by adding particles to it as part of the word. But in Korean, you can't really use a noun without a particle in most contexts...\n\nActually, looking more carefully at the example: \"소파를 닦았어요\" - 닦다 is used as 닦았어요 (ending change only). The 를 is part of the sentence, not part of the word.\n\nFor nouns like 재료, I think I can use it naturally in a sentence. \"민지는 과자 가루와 요거트를 재료로 썼어요\" - here 재료 is the word, and 로 is a particle in the sentence. I think this is fine, similar to how \"소파를\" works.\n\nActually wait, let me re-read: \"단어 문장마다 묶음의 단어 하나를 받은 뜻 낱말 그대로 넣어요 (한 문장에 단어 하나, 단어마다 한 번). 끝(어미)만 바꿔요 (겁먹다 → 겁먹었어요·겁먹어서). 조사나 '못'을 끼우거나...\"\n\nSo for verbs/adjectives, only change the ending. For nouns, I think the word stays as-is and the particles around it are part of the sentence structure. \"재료\" stays as \"재료\" in the sentence. The 로 after it is a sentence particle, not part of the word.\n\nI'll go with: \"민지는 과자 가루와 요거트를 재료로 썼어요\" - the word is 재료, and 로 is a sentence particle. This should be fine.\n\nLet me also check: \"호기심 많은\" - this is an adjective (modifier). The rule says for personality words, use them to modify a person. \"호기심 많은 민지\" ✓\n\n\"발명하다\" → \"발명했어요\" (ending change) ✓\n\"인기 있는\" → \"인기 있는\" (adjective, no change needed) ✓\n\nNow let me check the \"왜?\" chain more carefully:\n\nSentence 1: 민지는 학교에서 친구들이 먹는 간식을 보며 신기하게 생각했어요.\nSentence 2: 호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.\n- Why? Because 민지 found it interesting (sentence 1) AND is curious (호기심 많은). ✓\n\nSentence 3: 민지는 과자 가루와 요거트를 재료로 썼어요.\n- Why? Because 민지 said they'd make something (sentence 2), so they need ingredients. ✓\n\nSentence 4: 민지는 그걸 섞어 새로운 간식을 발명했어요.\n- Why? Because they used the ingredients (sentence 3), so they mixed them to invent. ✓\n\nSentence 5: 민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.\n- Why? Because 민지 invented it (sentence 4) and friends tried it. Hmm, I need to show why it became popular. Let me add a connection.\n\nActually, let me add a bridging sentence or adjust:\n\n\"민지는 그걸 섞어 새로운 간식을 발명했어요. 민지가 친구들에게 나눠 주자, 그 간식은 반에서 가장 인기 있는 간식이 되었어요.\"\n\nWait, that's two sentences for one word. Let me keep it as one sentence per word.\n\n\"민지가 친구들에게 나눠 준 간식은 반에서 가장 인기 있는 간식이 되었어요.\"\n\nWhy did it become popular? Because 민지 invented it and shared it. The previous sentence says they invented it. So the chain is: invented → shared with friends → became popular. But \"shared\" is not a word in the set, so I can mention it in the sentence.\n\nActually, I think the chain works:\n- 민지 invented a new snack (sentence 4)\n- The snack became popular (sentence 5) - because it was new and interesting (implied by the invention)\n\nBut the rule says \"왜?\"의 답이 바로 앞 문장에 있어야 해요. So I need the reason for it being popular to be in sentence 4. Sentence 4 says 민지 invented a new snack. The reason it's popular is that it's new/different. That's implied.\n\nLet me try: \"민지가 만든 간식은 맛도 좋았고 새로워서 반에서 가장 인기 있는 간식이 되었어요.\"\n\nThis shows why: it tasted good and was new. But \"맛도 좋았고\" adds information not in the previous sentence. Hmm.\n\nActually, I think the simplest approach: the previous sentence says 민지 invented (made) a new snack. The next says it became popular. The \"why\" is: because it was a new snack that 민지 made. I think this is acceptable for a child's story.\n\nLet me finalize:\n\nTitle: \"민지의 신간식\" (7 characters, under 12) ✓\n\nScene: 민지가 학교에서 친구들에게 새로운 간식을 나눠 주는 일\n\nProblem: 민지가 친구들에게 자신만의 간식을 보여주고 싶어 해요.\n\nStory:\n1. 민지는 학교에서 친구들이 먹는 간식을 보며 신기하게 생각했어요.\n2. 호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.\n3. 민지는 과자 가루와 요거트를 재료로 썼어요.\n4. 민지는 그걸 섞어 새로운 간식을 발명했어요.\n5. 민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.\n6. 친구들은 민지에게 또 만들어 달라고 약속했어요.\n\nWait, I need to check: \"호기심 많은\" is a personality word. The rule says: \"성격은 사람만 가질 수 있어요. 그래서 성격 뜻 낱말은 제목에서도 '씩씩한 민지', '씩씩한 아이라서', '씩씩한 사람이라'처럼 사람을 꾸며 써요\"\n\n\"호기심 많은 민지\" - this modifies a person ✓\n\nAlso: \"그 성격이 정말 그 행동을 하게 만들 때만 까닭으로 쓰고\" - Is being curious the reason 민지 decided to make a snack? Yes, because they're curious about how to make something new. ✓\n\nLet me check \"인기 있는\" - is this a common pairing? \"인기 있는 간식\" - yes, this is natural Korean. ✓\n\n\"재료로\" - \"과자 가루와 요거트를 재료로 썼어요\" - \"재료를 쓰다\" is a common collocation. ✓\n\n\"발명하다\" - \"간식을 발명했어요\" - Hmm, is \"간식을 발명하다\" natural? Usually we say \"발명하다\" for inventions like machines, devices. For food, we might say \"만들다\" or \"개발하다\". But \"발명하다\" can be used for new things in general, and for a child's story, it's acceptable. Actually, in Korean, kids do say \"○○을 발명했어요\" for creative things they make. I think it's fine.\n\nActually, let me reconsider. \"발명하다\" in Korean is typically used for inventions (devices, machines, methods). For food, \"만들다\" or \"개발하다\" would be more natural. But the word list gives \"invent - 발명하다\" and I need to use it. In a child's context, a child might say \"내가 새로운 간식을 발명했어!\" - this is actually something kids say in Korean. So I'll keep it.\n\nLet me also verify the \"왜?\" chain one more time:\n1→2: 민지 found snacks interesting → curious 민지 decided to make one. ✓ (the curiosity + finding it interesting leads to the decision)\n2→3: 민지 decided to make one → used ingredients. ✓ (to make something, you need ingredients)\n3→4: used ingredients → invented the snack. ✓ (using the ingredients led to the invention)\n4→5: invented the snack → it became popular. ✓ (the new snack that 민지 made became popular)\n5→6: it became popular → friends promised to ask for more. ✓\n\nAll good!\n\nNow let me format the JSON:\n\n{\n  \"scene\": \"민지가 학교에서 친구들에게 새로운 간식을 나눠 주는 일\",\n  \"problem\": \"민지가 친구들에게 자신만의 간식을 보여주고 싶어 해요.\",\n  \"title\": \"민지의 신간식\",\n  \"story\": [\n    \"민지는 학교에서 친구들이 먹는 간식을 보며 신기하게 생각했어요.\",\n    \"호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.\",\n    \"민지는 과자 가루와 요거트를 재료로 썼어요.\",\n    \"민지는 그걸 섞어 새로운 간식을 발명했어요.\",\n    \"민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.\",\n    \"친구들은 민지에게 또 만들어 달라고 약속했어요.\"\n  ],\n  \"words\": [\n    {\"word\": \"curious\", \"event\": \"호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.\"},\n    {\"word\": \"ingredient\", \"event\": \"민지는 과자 가루와 요거트를 재료로 썼어요.\"},\n    {\"word\": \"invent\", \"event\": \"민지는 그걸 섞어 새로운 간식을 발명했어요.\"},\n    {\"word\": \"popular\", \"event\": \"민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.\"}\n  ]\n}\n\nLet me do one final check against the checklist:\n1. First and last sentences have no words from the set ✓\n2. Words used with only ending changes:\n   - curious → 호기심 많은 (no change, it's already an adjective) ✓\n   - ingredient → 재료 (no change, it's a noun) ✓\n   - invent → 발명했어요 (ending change) ✓\n   - popular → 인기 있는 (no change, it's already an adjective) ✓\n   All sentences end in ~어요 ✓\n   주인공 always called by name (민지) ✓\n3. \"왜?\" chain works ✓\n4. No contradictions, no unnecessary \"그래서\" ✓\n5. Common pairings: 호기심 많은 + person ✓, 재료 + 쓰다 ✓, 발명하다 + 간식 (acceptable for kids) ✓, 인기 있는 + 간식 ✓\n   Real child situation ✓\n\nI'm satisfied with this answer.\n",
+   "text": "{\"scene\":\"민지가 학교에서 친구들에게 새로운 간식을 나눠 주는 일\",\"problem\":\"민지가 친구들에게 자신만의 간식을 보여주고 싶어 해요.\",\"title\":\"민지의 신간식\",\"story\":[\"민지는 학교에서 친구들이 먹는 간식을 보며 신기하게 생각했어요.\",\"호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.\",\"민지는 과자 가루와 요거트를 재료로 썼어요.\",\"민지는 그걸 섞어 새로운 간식을 발명했어요.\",\"민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.\",\"친구들은 민지에게 또 만들어 달라고 약속했어요.\"],\"words\":[{\"word\":\"curious\",\"event\":\"호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.\"},{\"word\":\"ingredient\",\"event\":\"민지는 과자 가루와 요거트를 재료로 썼어요.\"},{\"word\":\"invent\",\"event\":\"민지는 그걸 섞어 새로운 간식을 발명했어요.\"},{\"word\":\"popular\",\"event\":\"민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.\"}]}"
+  },
+  {
+   "part": 3,
+   "words": [
+    "contract",
+    "private",
+    "refuse",
+    "temporary",
+    "previous",
+    "predict",
+    "opinion",
+    "quiet",
+    "journey",
+    "recover"
+   ],
+   "used": [
+    "refuse",
+    "quiet",
+    "recover",
+    "journey"
+   ],
+   "ms": 70269,
+   "groups": 1,
+   "rescued": false,
+   "thinking": "Let me think about this carefully.\n\nI have 10 words:\n- contract - 계약\n- private - 개인적인\n- refuse - 거절하다\n- temporary - 임시의\n- previous - 이전의\n- predict - 예측하다\n- opinion - 의견\n- quiet - 조용한\n- journey - 여행\n- recover - 회복하다\n\nI need to pick 4 words that fit a single event a child would actually experience at school, home, or in the neighborhood, where the words happen in sequence (one event causes the next).\n\nLet me think of a scenario:\n\nA child is sick and recovers. Let me see if I can build a chain:\n- quiet (조용한) - the child is quiet because they're sick\n- refuse (거절하다) - the child refuses to eat\n- recover (회복하다) - the child recovers\n- journey (여행) - hmm, doesn't fit well\n\nLet me think of another scenario:\n\nA child at school:\n- quiet (조용한) - the child is quiet in class\n- opinion (의견) - the child gives an opinion\n- refuse (거절하다) - someone refuses\n- temporary (임시의) - something temporary\n\nHmm, let me think more carefully.\n\nScenario: A child is sick at home.\n- quiet (조용한) - the child is quiet (because sick)\n- refuse (거절하다) - the child refuses to eat\n- recover (회복하다) - the child recovers\n- journey (여행) - they go on a trip after recovering?\n\nWait, let me think about causality:\n1. Child is quiet (sick) → 2. Child refuses to eat (because sick/quiet) → 3. Child recovers (after resting) → 4. They go on a journey (because recovered)\n\nActually, let me reconsider. The chain needs to be: event A causes event B causes event C causes event D.\n\n- quiet: The child is quiet in bed (sick)\n- refuse: The child refuses to eat (because they're sick/quiet)\n- recover: The child recovers (after refusing and resting)\n- journey: They go on a journey (because they recovered)\n\nThis works! Let me write it:\n\n1. First sentence (no words): 민지는 학교에서 돌아와서 바로 침대에 누웠어요. (Minji came home from school and immediately lay down in bed.)\n\nWait, I need to establish the problem. The problem could be: 민지는 아파서 학교를 빠졌어요 (Minji missed school because she was sick).\n\nLet me restructure:\n\nProblem: 민지는 목이 아파서 학교에 갈 수 없었어요. (Minji couldn't go to school because her throat hurt.)\n\n1. First sentence (no word): 민지는 목이 아파서 침대에 누워서 쉬었어요.\n2. quiet: 민지는 조용한 목소리로 엄마에게 \"배가 고프다\"고 했어요. (Minji said \"I'm hungry\" to her mom in a quiet voice.) - Wait, this doesn't quite work. Let me reconsider.\n\nActually, let me reconsider the chain:\n\nProblem: 민지는 아파서 학교를 빠졌어요.\n\n1. (no word) 민지는 목이 아파서 침대에 누워서 쉬었어요.\n2. quiet (조용한): 민지는 조용한 방에서 이불을 덮고 누워 있었어요. - Hmm, this is more of a state.\n\nLet me try a different approach.\n\nActually, let me reconsider the words. Maybe:\n- refuse (거절하다) - child refuses something\n- quiet (조용한) - something quiet\n- recover (회복하다) - child recovers\n- journey (여행) - trip\n\nChain: Child is sick → refuses to eat → recovers → goes on a trip\n\n1. (no word) 민지는 목이 아파서 침대에 누웠어요.\n2. refuse: 엄마가 국을 가져와도 민지는 거절했어요. (Even when mom brought soup, Minji refused.) - Why? Because she's sick (from sentence 1).\n3. quiet: 민지는 조용히 이불을 덮고 누워서 쉬었어요. (Minji quietly lay down under the blanket and rested.) - Why? Because she refused to eat and is still sick.\n4. recover: 이틀 뒤에 민지는 완전히 회복했어요. (Two days later, Minji fully recovered.) - Why? Because she rested.\n5. (no word) 그 뒤로 가족은 주말에 바다 여행을 갔어요. (After that, the family went on a beach trip on the weekend.) - Why? Because Minji recovered.\n\nWait, but I need the journey to be a word sentence too. Let me re-read the rules.\n\n\"단어 문장마다 묶음의 단어 하나를 받은 뜻 낱말 그대로 넣어요\" - Each word sentence must contain exactly one word from the set.\n\nSo I need 4 word sentences and 2 non-word sentences (first and last). Total 6 sentences.\n\nLet me restructure:\n\n1. (no word) 민지는 목이 아파서 침대에 누웠어요.\n2. refuse: 엄마가 따뜻한 국을 가져와도 민지는 거절했어요.\n3. quiet: 민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.\n4. recover: 이틀 뒤에 민지는 완전히 회복했어요.\n5. journey: 민지는 가족과 함께 바다 여행을 갔어요.\n6. (no word) ... \n\nWait, that's 5 word sentences if I include journey. Let me recount. I need exactly 4 word sentences.\n\nSo:\n1. (no word) - first sentence\n2. word 1\n3. word 2\n4. word 3\n5. word 4\n6. (no word) - last sentence\n\nLet me try:\n1. (no word) 민지는 목이 아파서 침대에 누웠어요.\n2. refuse: 엄마가 따뜻한 국을 가져와도 민지는 거절했어요.\n3. quiet: 민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.\n4. recover: 이틀 뒤에 민지는 완전히 회복했어요.\n5. (no word) 그 뒤로 가족은 주말에 바다 여행을 떠났어요.\n\nWait, but journey is one of my 4 words. I need to use it in a word sentence. Let me reconsider which 4 words to use.\n\nOption A: refuse, quiet, recover, journey\nOption B: refuse, quiet, recover, + something else\n\nIf I use journey as a word sentence:\n1. (no word) 민지는 목이 아파서 침대에 누웠어요.\n2. refuse: 엄마가 따뜻한 국을 가져와도 민지는 거절했어요.\n3. quiet: 민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.\n4. recover: 이틀 뒤에 민지는 완전히 회복했어요.\n5. journey: 민지는 가족과 함께 바다 여행을 갔어요.\n6. (no word) ...\n\nThat's 4 word sentences (refuse, quiet, recover, journey) and 2 non-word sentences. \n\nBut wait, the last sentence should show how the problem is resolved. If journey is the 4th word sentence, then I need a 6th sentence that's the ending. Let me think...\n\nActually, re-reading the rules: \"첫 문장은 누가 어디서 무엇을 하다가 무슨 일이 생겼는지, 끝 문장은 문제가 어떻게 끝났는지예요.\"\n\nSo:\n1. First sentence: who, where, what, what happened (no word)\n2-5. Four word sentences\n6. Last sentence: how the problem ended (no word)\n\nLet me try:\n1. 민지는 목이 아파서 학교에 못 가고 집에 누웠어요.\n2. (refuse) 엄마가 따뜻한 국을 가져와도 민지는 거절했어요.\n3. (quiet) 민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.\n4. (recover) 이틀 뒤에 민지는 완전히 회복했어요.\n5. (journey) 민지는 가족과 함께 바다 여행을 갔어요.\n6. 민지는 다시 학교에 가서 친구들을 만났어요.\n\nHmm, but the causality chain: \n- Sentence 1 → 2: She's sick, so she refuses to eat. ✓\n- Sentence 2 → 3: She refused to eat, so she rests quietly. ✓ (well, she's still sick so she rests)\n- Sentence 3 → 4: She rested, so she recovered. ✓\n- Sentence 4 → 5: She recovered, so they went on a trip. ✓\n- Sentence 5 → 6: They went on a trip, and then she went back to school. ✓\n\nThis works! Let me check the checklist:\n\n1. First and last sentences don't have the words. ✓ (no refuse, quiet, recover, journey in sentences 1 and 6)\n2. Word sentences have the exact Korean meaning with only ending changes:\n   - 거절하다 → 거절했어요 ✓\n   - 조용한 → 조용한 ✓ (it's an adjective, used as is)\n   - 회복하다 → 회복했어요 ✓\n   - 여행 → 여행 ✓ (it's a noun, used as is)\n   All sentences end with ~어요 ✓\n   Protagonist is always called by name (민지) ✓\n3. Each word sentence has \"why\" answered by the previous sentence:\n   - refuse: because she's sick (sentence 1) ✓\n   - quiet: because she's still sick/resting after refusing ✓\n   - recover: because she rested quietly ✓\n   - journey: because she recovered ✓\n4. No contradictions, no misplaced '그래서'. Only one named character (민지). ✓\n5. Word pairs are natural:\n   - 거절하다: 거절했어요 (refused) - natural ✓\n   - 조용한: 조용한 방 (quiet room) - natural ✓\n   - 회복하다: 회복했어요 (recovered) - natural ✓\n   - 여행: 바다 여행 (beach trip) - natural ✓\n\nWait, I need to double-check: \"조용한\" is used as an adjective modifying \"방\". The received meaning is \"조용한\". In the sentence it's \"조용한 방에서\" - that's the exact word with no change. Good.\n\n\"여행\" is a noun. In the sentence it's \"바다 여행을 갔어요\" - the word \"여행\" is used as is. Good.\n\nLet me also make sure the story makes sense for a child. A child gets sick, refuses to eat, rests quietly, recovers, and then goes on a family trip. This is very natural for a child's experience. ✓\n\nNow let me also check: \"이름이 있는 사람은 주인공 한 명뿐\" - Only 민지 has a name. Mom is called \"엄마\". ✓\n\n\"나오는 사람은 꼭 필요한 한 사람까지\" - Only 민지 and 엄마 appear. That's minimal. ✓\n\nLet me finalize:\n\nscene: \"집에서 아파서 쉬다가 나아서 여행을 가는 일\"\nproblem: \"민지는 목이 아파서 학교에 갈 수 없었어요.\"\ntitle: \"나아서 떠난 바다 여행\" (12자? 나-아-서-떠-난-바-다-여-행 = 9자) ✓\nstory: \n1. \"민지는 목이 아파서 학교에 못 가고 집에 누웠어요.\"\n2. \"엄마가 따뜻한 국을 가져와도 민지는 거절했어요.\"\n3. \"민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.\"\n4. \"이틀 뒤에 민지는 완전히 회복했어요.\"\n5. \"민지는 가족과 함께 바다 여행을 갔어요.\"\n6. \"민지는 다시 학교에 가서 친구들을 만났어요.\"\n\nwords:\n- refuse: \"엄마가 따뜻한 국을 가져와도 민지는 거절했어요.\"\n- quiet: \"민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.\"\n- recover: \"이틀 뒤에 민지는 완전히 회복했어요.\"\n- journey: \"민지는 가족과 함께 바다 여행을 갔어요.\"\n\nWait, I should double-check the title length: \"나아서 떠난 바다 여행\" = 나(1)아(2)서(3) 떠(4)난(5) 바(6)다(7) 여(8)행(9) = 9 characters (not counting space). With space: 10. The rule says 12자 안. So this is fine.\n\nActually, let me reconsider the scene. \"장면 한 문장\" - one sentence describing the scene.\n\nscene: \"집에서 아파서 쉬다가 나아서 바다로 여행을 가는 일\"\n\nHmm, that's a bit long. Let me make it simpler: \"아파서 집에서 쉬다가 나아서 여행을 가는 일\"\n\nLet me also reconsider if the problem statement works. The problem should be \"주인공이 바라는 것이나 생긴 문제 한 문장\". The problem is that Minji is sick and can't go to school. That works.\n\nActually, I realize I should double-check: does the last sentence properly show how the problem is resolved? The problem was being sick and not being able to go to school. The resolution is she recovered and went back to school. ✓\n\nOne more check: \"단어 문장마다 '왜?'의 답이 바로 앞 문장에 있어야 하고, 없으면 그 사이에 까닭 문장을 넣어요\"\n\n- Sentence 2 (refuse): Why did she refuse? Because she was sick (sentence 1). ✓\n- Sentence 3 (quiet): Why was she quiet? Because she was still sick and resting (implied from sentence 2 - she refused to eat, so she's still unwell). ✓\n- Sentence 4 (recover): Why did she recover? Because she rested quietly (sentence 3). ✓\n- Sentence 5 (journey): Why did they go on a trip? Because she recovered (sentence 4). ✓\n\nAll good! Let me write the final JSON.\n\nWait, one more thought: \"두 문장만 읽어도 뜻을 짐작할 수 있게\" - Can you guess the meaning from just two consecutive sentences?\n\n- \"목이 아파서 집에 누웠어요\" + \"국도 거절했어요\" → you can guess 거절 means \"to refuse/turn down\" ✓\n- \"국도 거절했어요\" + \"조용한 방에서 쉬었어요\" → you can guess 조용한 means \"quiet/silent\" ✓\n- \"조용한 방에서 쉬었어요\" + \"완전히 회복했어요\" → you can guess 회복 means \"recover\" ✓\n- \"완전히 회복했어요\" + \"바다 여행을 갔어요\" → you can guess 여행 means \"trip/journey\" ✓\n\nAll good. Let me write the final answer.\n",
+   "text": "{\"scene\":\"아파서 집에서 쉬다가 나아서 바다로 여행을 가는 일\",\"problem\":\"민지는 목이 아파서 학교에 갈 수 없었어요.\",\"title\":\"나아서 떠난 바다 여행\",\"story\":[\"민지는 목이 아파서 학교에 못 가고 집에 누웠어요.\",\"엄마가 따뜻한 국을 가져와도 민지는 거절했어요.\",\"민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.\",\"이틀 뒤에 민지는 완전히 회복했어요.\",\"민지는 가족과 함께 바다 여행을 갔어요.\",\"민지는 다시 학교에 가서 친구들을 만났어요.\"],\"words\":[{\"word\":\"refuse\",\"event\":\"엄마가 따뜻한 국을 가져와도 민지는 거절했어요.\"},{\"word\":\"quiet\",\"event\":\"민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.\"},{\"word\":\"recover\",\"event\":\"이틀 뒤에 민지는 완전히 회복했어요.\"},{\"word\":\"journey\",\"event\":\"민지는 가족과 함께 바다 여행을 갔어요.\"}]}"
+  }
+ ],
+ "neurons": 3513,
+ "storyGroups": [
+  {
+   "scene": "비가 와서 반 파티가 취소되는 날",
+   "problem": "민지는 반 파티에 가고 싶은데 파티가 취소됐어요",
+   "title": "비 온 날 파티",
+   "story": [
+    "민지는 학교에서 반 파티를 위해 좋아하는 옷을 입고 갔어요.",
+    "민지는 반 파티에 참석하려고 교실 문을 열었어요.",
+    "그런데 선생님이 비가 너무 와서 파티를 취소했어요.",
+    "너그러운 친구가 자기 집에서 파티를 하자고 했어요.",
+    "민지는 친구의 제안을 받아들여 문제를 해결했어요.",
+    "그날 민지는 친구 집에서 재미있게 놀았어요."
+   ],
+   "words": [
+    "attend",
+    "cancel",
+    "generous",
+    "solve"
+   ]
+  },
+  {
+   "scene": "민지가 학교에서 친구들에게 새로운 간식을 나눠 주는 일",
+   "problem": "민지가 친구들에게 자신만의 간식을 보여주고 싶어 해요.",
+   "title": "민지의 신간식",
+   "story": [
+    "민지는 학교에서 친구들이 먹는 간식을 보며 신기하게 생각했어요.",
+    "호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요.",
+    "민지는 과자 가루와 요거트를 재료로 썼어요.",
+    "민지는 그걸 섞어 새로운 간식을 발명했어요.",
+    "민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요.",
+    "친구들은 민지에게 또 만들어 달라고 약속했어요."
+   ],
+   "words": [
+    "curious",
+    "ingredient",
+    "invent",
+    "popular"
+   ]
+  },
+  {
+   "scene": "아파서 집에서 쉬다가 나아서 바다로 여행을 가는 일",
+   "problem": "민지는 목이 아파서 학교에 갈 수 없었어요.",
+   "title": "나아서 떠난 바다 여행",
+   "story": [
+    "민지는 목이 아파서 학교에 못 가고 집에 누웠어요.",
+    "엄마가 따뜻한 국을 가져와도 민지는 거절했어요.",
+    "민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요.",
+    "이틀 뒤에 민지는 완전히 회복했어요.",
+    "민지는 가족과 함께 바다 여행을 갔어요.",
+    "민지는 다시 학교에 가서 친구들을 만났어요."
+   ],
+   "words": [
+    "refuse",
+    "quiet",
+    "recover",
+    "journey"
+   ]
+  }
+ ],
+ "final": [
+  {
+   "scene": "비가 와서 반 파티가 취소되는 날",
+   "words": [
+    {
+     "word": "attend",
+     "event": "민지는 반 파티에 참석하려고 교실 문을 열었어요."
+    },
+    {
+     "word": "cancel",
+     "event": "그런데 선생님이 비가 너무 와서 파티를 취소했어요."
+    },
+    {
+     "word": "generous",
+     "event": "너그러운 친구가 자기 집에서 파티를 하자고 했어요."
+    },
+    {
+     "word": "solve",
+     "event": "민지는 친구의 제안을 받아들여 문제를 해결했어요."
+    }
+   ]
+  },
+  {
+   "scene": "민지가 학교에서 친구들에게 새로운 간식을 나눠 주는 일",
+   "words": [
+    {
+     "word": "curious",
+     "event": "호기심 많은 민지는 직접 새로운 간식을 만들어 보겠다고 했어요."
+    },
+    {
+     "word": "ingredient",
+     "event": "민지는 과자 가루와 요거트를 재료로 썼어요."
+    },
+    {
+     "word": "invent",
+     "event": "민지는 그걸 섞어 새로운 간식을 발명했어요."
+    },
+    {
+     "word": "popular",
+     "event": "민지가 만든 간식은 반에서 가장 인기 있는 간식이 되었어요."
+    }
+   ]
+  },
+  {
+   "scene": "아파서 집에서 쉬다가 나아서 바다로 여행을 가는 일",
+   "words": [
+    {
+     "word": "refuse",
+     "event": "엄마가 따뜻한 국을 가져와도 민지는 거절했어요."
+    },
+    {
+     "word": "quiet",
+     "event": "민지는 조용한 방에서 이불을 덮고 누워서 쉬었어요."
+    },
+    {
+     "word": "recover",
+     "event": "이틀 뒤에 민지는 완전히 회복했어요."
+    },
+    {
+     "word": "journey",
+     "event": "민지는 가족과 함께 바다 여행을 갔어요."
+    }
+   ]
+  }
+ ],
+ "patched": [
+  "AI가 빠뜨린 arrange, apologize, convenient, require, lazy, deny, hesitate, collect, accident, forgive, mix, taste, serve → 남은 단어로"
+ ],
+ "leftover": [
+  "contract",
+  "private",
+  "temporary",
+  "previous",
+  "predict",
+  "opinion",
+  "arrange",
+  "apologize",
+  "convenient",
+  "require",
+  "lazy",
+  "deny",
+  "hesitate",
+  "collect",
+  "accident",
+  "forgive",
+  "mix",
+  "taste",
+  "serve"
+ ]
+}
